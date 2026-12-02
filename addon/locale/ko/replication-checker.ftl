@@ -411,6 +411,17 @@ pref-stats-refresh = 통계 새로 고침
 pref-stats-no-originals = 라이브러리에서 추적된 원본 논문을 찾을 수 없습니다. 먼저 복제 연구 확인을 실행하세요.
 pref-stats-open-atlas = FLoRA Atlas에서 열기 ↗
 pref-stats-view-flora = FLoRA 데이터베이스 보기 →
+pref-stats-library = 라이브러리:
+pref-stats-no-doi-note =
+    { $count ->
+        [one] 추적된 항목 1개에 사용 가능한 DOI가 없습니다 — 위 통계에 포함되지 않으며 Atlas로 전송되지 않습니다
+       *[other] 추적된 항목 { $count }개에 사용 가능한 DOI가 없습니다 — 위 통계에 포함되지 않으며 Atlas로 전송되지 않습니다
+    }
+pref-stats-atlas-clipboard =
+    { $count ->
+        [one] DOI 1개를 복사했습니다 — Atlas의 DOI 검색 필드에 붙여넣으세요
+       *[other] DOI { $count }개를 복사했습니다 — Atlas의 DOI 검색 필드에 붙여넣으세요
+    }
 
 pref-blacklist-title = 차단된 복제 연구
 pref-blacklist-description = 라이브러리에 표시되지 않도록 차단한 복제 연구 관리

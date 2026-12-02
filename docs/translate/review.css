@@ -156,6 +156,8 @@ input[type="search"] {
   width: 100%;
   border: 1px solid var(--line);
   resize: vertical;
+  /* Grow with wrapped text so no part of a message is hidden (Chromium; others scroll). */
+  field-sizing: content;
   background: #fff;
   color: inherit;
 }
