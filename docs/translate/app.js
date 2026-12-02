@@ -1,7 +1,7 @@
 // Translation review page. Reads the locale files straight from GitHub, keeps
 // the reviewer's work in localStorage, and sends it to the Worker in
 // site/translation-review-worker, which opens a pull request.
-/* global document, window, location, history, navigator, localStorage, fetch, Blob, URL, URLSearchParams, setTimeout */
+/* global document, window, location, history, navigator, localStorage, fetch, Blob, URL, URLSearchParams, setTimeout, alert */
 import { apply, issues, parse, reviewHash } from "./ftl.js";
 
 // Filled in once the Worker and its Turnstile widget exist (see the Worker's
@@ -39,6 +39,9 @@ const el = (tag, cls, text) => {
 
 let lang = "";
 let en = new Map();
+// The left column's language. English stays the source of truth for checks.
+let refCode = "en-US";
+let ref = new Map();
 let tr = new Map();
 let trText = "";
 let reviewed = {};
@@ -69,7 +72,9 @@ function matches(key) {
   const part = $("part").value;
   if (part && en.get(key).section !== part) return false;
   const q = $("search").value.trim().toLowerCase();
-  const text = [key, en.get(key).value, current(key)].join("\n").toLowerCase();
+  const text = [key, en.get(key).value, ref.get(key)?.value ?? "", current(key)]
+    .join("\n")
+    .toLowerCase();
   return !q || text.includes(q);
 }
 
@@ -98,10 +103,25 @@ function card(key) {
   head.append(el("code", "key", key), status);
 
   const left = el("div", "col");
-  left.append(
-    el("span", "label", "English"),
-    el("pre", "english", en.get(key).value),
-  );
+  const english = en.get(key).value;
+  const other = refCode === "en-US" ? null : ref.get(key)?.value;
+  if (other != null) {
+    const pre = el("pre", "english", other);
+    pre.lang = refCode;
+    pre.dir = RTL.has(refCode) ? "rtl" : "ltr";
+    left.append(
+      el("span", "label", LANGUAGES[refCode]),
+      pre,
+      el("span", "label source-label", "English (source)"),
+      el("pre", "english source", english),
+    );
+  } else {
+    const note = refCode === "en-US" ? "" : ` (not in ${LANGUAGES[refCode]})`;
+    left.append(
+      el("span", "label", `English${note}`),
+      el("pre", "english", english),
+    );
+  }
   const right = el("label", "col");
   const area = el("textarea", "translation");
   area.value = current(key);
@@ -197,19 +217,32 @@ function updateCounts() {
   $("download").disabled = !n;
 }
 
+async function get(url) {
+  const res = await fetch(url, { cache: "no-cache" });
+  if (!res.ok) throw new Error(`${url}: ${res.status}`);
+  return res.text();
+}
+
+async function loadRef(code) {
+  refCode = code;
+  ref = code === "en-US" ? new Map() : parse(await get(ftlUrl(code)));
+}
+
+function setUrl() {
+  const q = new URLSearchParams({ lang });
+  if (refCode !== "en-US") q.set("ref", refCode);
+  history.replaceState(null, "", `?${q}`);
+}
+
 async function load(code) {
   lang = code;
   $("list").replaceChildren(el("p", "empty", "Loading…"));
-  const get = async (url) => {
-    const res = await fetch(url, { cache: "no-cache" });
-    if (!res.ok) throw new Error(`${url}: ${res.status}`);
-    return res.text();
-  };
   try {
     const [enText, text, rev] = await Promise.all([
       get(ftlUrl("en-US")),
       get(ftlUrl(lang)),
       get(REVIEWED_URL),
+      loadRef(refCode),
     ]);
     en = parse(enText);
     tr = parse(text);
@@ -235,7 +268,7 @@ async function load(code) {
   const all = el("option", null, "All parts");
   all.value = "";
   $("part").replaceChildren(all, ...parts.map((p) => el("option", null, p)));
-  history.replaceState(null, "", `?lang=${lang}`);
+  setUrl();
   render();
 }
 
@@ -352,6 +385,28 @@ for (const [code, name] of Object.entries(LANGUAGES)) {
   o.value = code;
   $("lang").append(o);
 }
+for (const [code, name] of [
+  ["en-US", "English"],
+  ...Object.entries(LANGUAGES),
+]) {
+  const o = el("option", null, name);
+  o.value = code;
+  $("ref").append(o);
+}
+const askedRef = new URLSearchParams(location.search).get("ref");
+refCode = askedRef in LANGUAGES ? askedRef : "en-US";
+$("ref").value = refCode;
+$("ref").addEventListener("change", async () => {
+  try {
+    await loadRef($("ref").value);
+  } catch (err) {
+    $("ref").value = refCode = "en-US";
+    ref = new Map();
+    alert(`Could not load that language (${err.message}).`);
+  }
+  setUrl();
+  render();
+});
 const asked = new URLSearchParams(location.search).get("lang");
 const browser = navigator.languages
   .flatMap((l) => [l, l.split("-")[0]])
