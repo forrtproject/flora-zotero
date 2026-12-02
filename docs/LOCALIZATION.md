@@ -173,8 +173,8 @@ addon/locale/
 Use the review page: https://forrtproject.github.io/flora-zotero/translate/.
 It shows English and your language side by side, matched by key, and flags
 missing placeholders and button text that is too long. It lists every message,
-with **Looks good** already ticked on the ones verified before; the **Needs
-review** filter shows only those that are new or changed since. Edit what
+with **Looks good** already ticked on the ones verified before; tick **Only
+show what needs review** to see just those that are new or changed since. Edit what
 reads wrong, tick **Looks good** on what is right, and send: the page opens a
 pull request for you, with no GitHub account needed. How it works is in
 `site/translation-review-worker/README.md`.

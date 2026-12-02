@@ -6,9 +6,9 @@ Reviewers need no GitHub account. Each review they send becomes a pull request,
 opened by the `flora-zotero-translation-review` GitHub App, that updates:
 
 - `addon/locale/<lang>/replication-checker.ftl` with the reviewer's edits, and
-- `docs/translate/reviewed.json` with the messages they approved. The page's
-  **Needs review** filter hides these until the English or the translation
-  changes.
+- `docs/translate/reviewed.json` with the messages they approved. The page
+  shows these with **Looks good** ticked (and its **Only show what needs
+  review** box hides them) until the English or the translation changes.
 
 Adapted from forrt-ore's `site/translation-feedback-worker`. That one posts
 reviews as issue comments for a maintainer to import by hand. This one opens
@@ -28,7 +28,7 @@ they reach GitHub.
 Check the diff like any other PR, especially placeholders (`{ $count }`) and
 `*[other]` variants. The page warns reviewers about these, but doesn't stop
 them sending. A message listed as "English changed after the reviewer read it"
-is not marked reviewed, so it stays in that language's **Needs review** list.
+is not marked reviewed, so validators of that language still see it unticked.
 
 ## Setup (once)
 

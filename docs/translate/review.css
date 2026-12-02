@@ -68,6 +68,21 @@ code {
   font-size: 0.85rem;
   color: var(--muted);
 }
+.controls .todo-only {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-end;
+  padding-bottom: 0.4rem;
+  font-size: 1rem;
+  color: var(--neutral);
+  cursor: pointer;
+}
+.todo-only input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--primary);
+}
 select,
 input,
 textarea,

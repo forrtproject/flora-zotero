@@ -65,10 +65,7 @@ const isReviewed = (key) =>
 const problemsOf = (key) => issues(key, en.get(key).value, current(key));
 
 function matches(key) {
-  const f = $("filter").value;
-  if (f === "todo" && isReviewed(key)) return false;
-  if (f === "problems" && !problemsOf(key).length) return false;
-  if (f === "mine" && !work[key]) return false;
+  if ($("todo-only").checked && isReviewed(key)) return false;
   const part = $("part").value;
   if (part && en.get(key).section !== part) return false;
   const q = $("search").value.trim().toLowerCase();
@@ -181,7 +178,7 @@ function render() {
   $("list").replaceChildren(
     ...(keys.length
       ? keys.map(card)
-      : [el("p", "empty", "Nothing to show here. Try another filter.")]),
+      : [el("p", "empty", "Nothing to show here. Try clearing the filters.")]),
   );
   updateCounts();
 }
@@ -191,6 +188,7 @@ function updateCounts() {
   const done = keys.filter(isReviewed).length;
   $("progress").textContent =
     `${done} of ${keys.length} messages reviewed in ${LANGUAGES[lang]}.`;
+  $("todo-count").textContent = `(${keys.length - done})`;
   const n = Object.keys(work).length;
   $("pending").textContent = n
     ? `${n} unsent change${n === 1 ? "" : "s"}`
@@ -360,7 +358,8 @@ const browser = navigator.languages
   .find((l) => l in LANGUAGES);
 $("lang").value = (asked in LANGUAGES && asked) || browser || "de";
 $("lang").addEventListener("change", () => load($("lang").value));
-for (const id of ["filter", "part"]) $(id).addEventListener("change", render);
+for (const id of ["todo-only", "part"])
+  $(id).addEventListener("change", render);
 $("search").addEventListener("input", render);
 $("download").addEventListener("click", download);
 $("send").hidden = !RELAY;

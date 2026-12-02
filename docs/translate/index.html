@@ -33,19 +33,14 @@
           <select id="lang"></select
         ></label>
         <label
-          >Show
-          <select id="filter">
-            <option value="all">Everything</option>
-            <option value="todo">Needs review</option>
-            <option value="problems">Possible problems</option>
-            <option value="mine">My changes</option>
-          </select>
-        </label>
-        <label
           >Part
           <select id="part"></select
         ></label>
         <label>Search <input id="search" type="search" /></label>
+        <label class="todo-only"
+          ><input id="todo-only" type="checkbox" /> Only show what needs review
+          <span id="todo-count"></span
+        ></label>
       </form>
       <p id="progress" class="progress" aria-live="polite"></p>
     </header>
