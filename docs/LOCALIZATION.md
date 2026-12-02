@@ -168,6 +168,16 @@ addon/locale/
     └── replication-checker.ftl
 ```
 
+## Reviewing an Existing Translation
+
+Use the review page: https://forrtproject.github.io/flora-zotero/translate/.
+It shows English and your language side by side, matched by key, and flags
+missing placeholders and button text that is too long. By default it lists only
+messages that are new or have changed since they were last reviewed. Edit what
+reads wrong, tick **Looks good** on what is right, and send: the page opens a
+pull request for you, with no GitHub account needed. How it works is in
+`site/translation-review-worker/README.md`.
+
 ## Contributing Translations
 
 We welcome translations! To contribute:
