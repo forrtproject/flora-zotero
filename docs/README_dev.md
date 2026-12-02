@@ -112,7 +112,12 @@ flora-zotero/
 │   ├── README_dev.md                # This file
 │   ├── Release.md                   # Release notes draft (cleared after each release)
 │   ├── LOCALIZATION.md              # How to add or update translations
+│   ├── translate/                   # Translation review page (static; served at /translate/)
+│   │   ├── ftl.js                   # FTL parse/apply helpers, shared with the Worker
+│   │   └── reviewed.json            # Which messages validators have approved, per language
 │   └── Website.md                   # Markdown source for the public documentation page
+│
+├── site/translation-review-worker/  # Cloudflare Worker: turns a review into a PR (see its README)
 │
 ├── .github/
 │   ├── workflows/
