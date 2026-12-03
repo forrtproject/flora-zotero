@@ -13,7 +13,18 @@ export interface Env {
   LIMITER?: {
     limit(options: { key: string }): Promise<{ success: boolean }>;
   };
+  // Reviewers' emails, never posted to GitHub: "pr:<number>" -> contact.
+  CONTACTS: {
+    put(
+      key: string,
+      value: string,
+      options?: { expirationTtl?: number; metadata?: unknown },
+    ): Promise<void>;
+  };
 }
+
+export const CONTACT_TTL_SECONDS = 365 * 24 * 60 * 60;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const LANGUAGES: Record<string, string> = {
   ar: "Arabic",
@@ -42,6 +53,7 @@ export interface ReviewEntry {
 export interface Review {
   language: string;
   name: string;
+  email: string;
   message: string;
   turnstileToken: string;
   entries: Record<string, ReviewEntry>;
@@ -52,7 +64,7 @@ export function validate(
 ): { ok: true; value: Review } | { ok: false; error: string } {
   if (!input || typeof input !== "object")
     return { ok: false, error: "Invalid request." };
-  const { language, name, message, website, turnstileToken, entries } =
+  const { language, name, email, message, website, turnstileToken, entries } =
     input as Record<string, unknown>;
   if (typeof website === "string" && website.trim())
     return { ok: false, error: "Invalid request." };
@@ -60,6 +72,12 @@ export function validate(
     return { ok: false, error: "Choose a language." };
   if (typeof name !== "string" || !name.trim() || name.trim().length > 80)
     return { ok: false, error: "Enter your name (up to 80 characters)." };
+  if (
+    typeof email !== "string" ||
+    email.trim().length > 254 ||
+    !EMAIL.test(email.trim())
+  )
+    return { ok: false, error: "Enter a valid email address." };
   if (message != null && (typeof message !== "string" || message.length > 4000))
     return { ok: false, error: "Keep the message under 4,000 characters." };
   if (typeof turnstileToken !== "string" || !turnstileToken)
@@ -102,6 +120,7 @@ export function validate(
     value: {
       language,
       name: name.trim(),
+      email: email.trim(),
       message: typeof message === "string" ? message.trim() : "",
       turnstileToken,
       entries: clean,
@@ -434,7 +453,7 @@ async function openPullRequest(
     method: "POST",
     body: JSON.stringify({ ref: `refs/heads/${branch}`, sha: commit.sha }),
   });
-  const pr = await gh<{ html_url: string }>(`/pulls`, {
+  const pr = await gh<{ html_url: string; number: number }>(`/pulls`, {
     method: "POST",
     body: JSON.stringify({
       title,
@@ -443,6 +462,24 @@ async function openPullRequest(
       body: prBody(review, change, pageUrl),
     }),
   });
+  const contact = {
+    name: review.name,
+    email: review.email,
+    language: review.language,
+    pr: pr.html_url,
+    sent: new Date().toISOString(),
+  };
+  try {
+    await env.CONTACTS.put(`pr:${pr.number}`, JSON.stringify(contact), {
+      expirationTtl: CONTACT_TTL_SECONDS,
+      metadata: contact,
+    });
+  } catch (err) {
+    // The PR is already open; losing the email must not fail the review.
+    console.error(
+      `contact not stored for PR ${pr.number}: ${(err as Error).message}`,
+    );
+  }
   return { url: pr.html_url };
 }
 

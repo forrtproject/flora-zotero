@@ -20,6 +20,7 @@ const en = parse(EN).get(KEY)!.value;
 const review = (entries: Review["entries"]): Review => ({
   language: "de",
   name: "Ada",
+  email: "ada@example.org",
   message: "",
   turnstileToken: "t",
   entries,
@@ -31,10 +32,16 @@ describe("translation review worker", function () {
     const base = {
       language: "de",
       name: "Ada",
+      email: " ada@example.org ",
       turnstileToken: "t",
       entries: { [KEY]: entry },
     };
-    assert.isTrue(validate(base).ok);
+    const ok = validate(base);
+    assert.isTrue(ok.ok);
+    assert.equal(ok.ok && ok.value.email, "ada@example.org");
+    assert.isFalse(validate({ ...base, email: "" }).ok);
+    assert.isFalse(validate({ ...base, email: "not-an-email" }).ok);
+    assert.isFalse(validate({ ...base, email: undefined }).ok);
     assert.isFalse(validate({ ...base, website: "spam" }).ok);
     assert.isFalse(validate({ ...base, language: "xx" }).ok);
     assert.isFalse(validate({ ...base, entries: { "bad key!": entry } }).ok);
@@ -95,5 +102,6 @@ describe("translation review worker", function () {
     const body = prBody(r, buildChange(r, EN, DE, REVIEWED), "https://x/");
     assert.notMatch(body, /@(ada|team|someone)/);
     assert.notMatch(body, /#12/);
+    assert.notInclude(body, "example.org"); // emails stay out of GitHub
   });
 });

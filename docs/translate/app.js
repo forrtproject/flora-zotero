@@ -20,6 +20,7 @@ const LANGUAGES = {
   "zh-CN": "简体中文 (Chinese, Simplified)",
 };
 const RTL = new Set(["ar"]);
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // same check as the Worker
 // Served from the repo root locally, read the working tree; on the site read
 // main, so reviewers always see the latest files.
 const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
@@ -314,6 +315,7 @@ async function openSend() {
   $("send-summary").textContent =
     `${edited} edited, ${approved} approved. The team checks and merges the pull request.`;
   $("send-name").value ||= localStorage.getItem("flora-translate:name") ?? "";
+  $("send-email").value ||= localStorage.getItem("flora-translate:email") ?? "";
   $("send-form").hidden = false;
   $("send-done").hidden = true;
   showError("");
@@ -336,6 +338,9 @@ async function submit(event) {
   event.preventDefault();
   const name = $("send-name").value.trim();
   if (!name) return showError("Please enter your name.");
+  const email = $("send-email").value.trim();
+  if (!EMAIL.test(email))
+    return showError("Please enter a valid email address so we can reach you.");
   if (!token)
     return showError(
       "Please wait for the check that you are not a bot to finish.",
@@ -349,6 +354,7 @@ async function submit(event) {
       body: JSON.stringify({
         language: lang,
         name,
+        email,
         message: $("send-message").value,
         website: $("send-website").value,
         turnstileToken: token,
@@ -361,6 +367,7 @@ async function submit(event) {
         data.error || "This could not be sent. Please try again.",
       );
     localStorage.setItem("flora-translate:name", name);
+    localStorage.setItem("flora-translate:email", email);
     work = {};
     save();
     $("send-link").href = data.url;

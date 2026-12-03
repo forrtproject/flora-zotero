@@ -11,8 +11,11 @@ opened by the `flora-zotero-translation-review` GitHub App, that updates:
   review** box hides them) until the English or the translation changes.
 
 Adapted from forrt-ore's `site/translation-feedback-worker`. That one posts
-reviews as issue comments for a maintainer to import by hand. This one opens
-the pull request itself, so no storage (KV) and no email collection are needed.
+reviews as issue comments for a maintainer to import by hand; this one opens
+the pull request itself.
+
+The reviewer's name goes in the PR. Their email never does: it is stored in the
+`CONTACTS` KV namespace under `pr:<PR number>` and expires after a year.
 
 | Endpoint       | What it does                                                     |
 | -------------- | ---------------------------------------------------------------- |
@@ -30,6 +33,18 @@ Check the diff like any other PR, especially placeholders (`{ $count }`) and
 them sending. A message listed as "English changed after the reviewer read it"
 is not marked reviewed, so validators of that language still see it unticked.
 
+## Finding who sent a review
+
+From this folder, with the PR number:
+
+```sh
+npx wrangler kv key get --binding CONTACTS --remote "pr:<number>"
+npx wrangler kv key list --binding CONTACTS --remote   # everyone, with name, email and language
+```
+
+To delete someone's details on request:
+`npx wrangler kv key delete --binding CONTACTS --remote "pr:<number>"`.
+
 ## Setup (once)
 
 1. **GitHub App** (owner: forrtproject). Permissions: Contents read and write,
@@ -40,7 +55,9 @@ is not marked reviewed, so validators of that language still see it unticked.
 2. **Turnstile** widget for `forrtproject.github.io` (managed mode). Store its
    secret with `npx wrangler secret put TURNSTILE_SECRET`, and put its site key
    in `TURNSTILE_SITEKEY` in `docs/translate/app.js`.
-3. `npx wrangler deploy` from this folder, then put the Worker URL in `RELAY`
+3. **KV** for emails: `npx wrangler kv namespace create CONTACTS`, then put the
+   id it prints in `wrangler.toml` in place of `REPLACE_WITH_CONTACTS_NAMESPACE_ID`.
+4. `npx wrangler deploy` from this folder, then put the Worker URL in `RELAY`
    in `docs/translate/app.js`. The **Send review** button appears once `RELAY`
    is set. Until then reviewers can only **Download** the corrected file.
 
