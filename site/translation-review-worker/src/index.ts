@@ -18,18 +18,10 @@ export interface Env {
   LIMITER?: {
     limit(options: { key: string }): Promise<{ success: boolean }>;
   };
-  // Reviewers' emails, never posted to GitHub: "pr:<number>" -> contact.
-  CONTACTS: {
-    put(
-      key: string,
-      value: string,
-      options?: { expirationTtl?: number; metadata?: unknown },
-    ): Promise<void>;
-  };
 }
 
-export const CONTACT_TTL_SECONDS = 365 * 24 * 60 * 60;
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// No backticks: the email is shown in inline code in the PR.
+const EMAIL = /^[^\s@`]+@[^\s@`]+\.[^\s@`]+$/;
 
 export const LANGUAGES: Record<string, string> = {
   ar: "Arabic",
@@ -238,7 +230,7 @@ export function prBody(
   ];
   const parts = [
     reviewMarker(review.language, touched),
-    `**${LANGUAGES[review.language]} review by ${plainName(review.name)}**: ${change.edited.length} edited, ${change.approved.length} approved${notes}.`,
+    `**${LANGUAGES[review.language]} review by ${plainName(review.name)}** (\`${review.email}\`): ${change.edited.length} edited, ${change.approved.length} approved${notes}.`,
     `<sub>Sent from the [translation review page](${pageUrl}?lang=${review.language}). Check the placeholders before merging.</sub>`,
   ];
   if (review.message)
@@ -472,24 +464,6 @@ async function openPullRequest(
       body: prBody(review, change, pageUrl),
     }),
   });
-  const contact = {
-    name: review.name,
-    email: review.email,
-    language: review.language,
-    pr: pr.html_url,
-    sent: new Date().toISOString(),
-  };
-  try {
-    await env.CONTACTS.put(`pr:${pr.number}`, JSON.stringify(contact), {
-      expirationTtl: CONTACT_TTL_SECONDS,
-      metadata: contact,
-    });
-  } catch (err) {
-    // The PR is already open; losing the email must not fail the review.
-    console.error(
-      `contact not stored for PR ${pr.number}: ${(err as Error).message}`,
-    );
-  }
   return { url: pr.html_url };
 }
 

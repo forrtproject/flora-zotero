@@ -41,6 +41,7 @@ describe("translation review worker", function () {
     assert.equal(ok.ok && ok.value.email, "ada@example.org");
     assert.isFalse(validate({ ...base, email: "" }).ok);
     assert.isFalse(validate({ ...base, email: "not-an-email" }).ok);
+    assert.isFalse(validate({ ...base, email: "a`b@example.org" }).ok);
     assert.isFalse(validate({ ...base, email: undefined }).ok);
     assert.isFalse(validate({ ...base, website: "spam" }).ok);
     assert.isFalse(validate({ ...base, language: "xx" }).ok);
@@ -102,7 +103,7 @@ describe("translation review worker", function () {
     const body = prBody(r, buildChange(r, EN, DE, REVIEWED), "https://x/");
     assert.notMatch(body, /@(ada|team|someone)/);
     assert.notMatch(body, /#12/);
-    assert.notInclude(body, "example.org"); // emails stay out of GitHub
+    assert.include(body, "(`ada@example.org`)"); // in code, so no mention
   });
 
   it("lists edited and approved messages in the PR's hidden marker", function () {

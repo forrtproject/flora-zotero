@@ -6,12 +6,6 @@ compatibility_date = "2026-11-01"
 ALLOWED_ORIGINS = "https://forrtproject.github.io"
 GITHUB_REPO = "forrtproject/flora-zotero"
 
-# Reviewers' emails. Create with `npx wrangler kv namespace create CONTACTS`
-# and replace the id below with the one it prints.
-[[kv_namespaces]]
-binding = "CONTACTS"
-id = "REPLACE_WITH_CONTACTS_NAMESPACE_ID"
-
 # 5 reviews a minute per IP. namespace_id is any number unique in the account.
 [[ratelimits]]
 name = "LIMITER"

@@ -14,8 +14,9 @@ Adapted from forrt-ore's `site/translation-feedback-worker`. That one posts
 reviews as issue comments for a maintainer to import by hand; this one opens
 the pull request itself.
 
-The reviewer's name goes in the PR. Their email never does: it is stored in the
-`CONTACTS` KV namespace under `pr:<PR number>` and expires after a year.
+The reviewer's name and email are in the first line of the PR description, so
+you can see who sent each review and reply to them. The page tells reviewers
+that both are shown publicly on GitHub.
 
 | Endpoint       | What it does                                                     |
 | -------------- | ---------------------------------------------------------------- |
@@ -40,18 +41,6 @@ public API, and shows those messages as **In open review**, so a second
 validator skips them. Leave that line in place; merging or closing the PR
 clears the marks.
 
-## Finding who sent a review
-
-From this folder, with the PR number:
-
-```sh
-npx wrangler kv key get --binding CONTACTS --remote "pr:<number>"
-npx wrangler kv key list --binding CONTACTS --remote   # everyone, with name, email and language
-```
-
-To delete someone's details on request:
-`npx wrangler kv key delete --binding CONTACTS --remote "pr:<number>"`.
-
 ## Setup (once)
 
 1. **GitHub App** (owner: forrtproject). Permissions: Contents read and write,
@@ -62,9 +51,7 @@ To delete someone's details on request:
 2. **Turnstile** widget for `forrtproject.github.io` (managed mode). Store its
    secret with `npx wrangler secret put TURNSTILE_SECRET`, and put its site key
    in `TURNSTILE_SITEKEY` in `docs/translate/app.js`.
-3. **KV** for emails: `npx wrangler kv namespace create CONTACTS`, then put the
-   id it prints in `wrangler.toml` in place of `REPLACE_WITH_CONTACTS_NAMESPACE_ID`.
-4. `npx wrangler deploy` from this folder, then put the Worker URL in `RELAY`
+3. `npx wrangler deploy` from this folder, then put the Worker URL in `RELAY`
    in `docs/translate/app.js`. The **Send review** button appears once `RELAY`
    is set. Until then reviewers can only **Download** the corrected file.
 
