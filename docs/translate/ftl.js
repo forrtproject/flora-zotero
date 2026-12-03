@@ -113,6 +113,22 @@ export function issues(key, english, translation) {
   return out;
 }
 
+/** Hidden line in a review PR's description listing the messages it changes or approves. */
+export const reviewMarker = (lang, keys) =>
+  `<!-- translation-review ${lang}: ${keys.join(" ")} -->`;
+
+/** The message keys a review PR's description lists for this language. */
+export function markerKeys(body, lang) {
+  const line = `<!-- translation-review ${lang}: `;
+  const start = (body || "").indexOf(line);
+  if (start < 0) return [];
+  const end = body.indexOf(" -->", start);
+  return body
+    .slice(start + line.length, end < 0 ? undefined : end)
+    .split(" ")
+    .filter((k) => /^[a-zA-Z][a-zA-Z0-9_-]*$/.test(k));
+}
+
 /** FNV-1a over English + translation, so the page and the Worker agree on what was reviewed. */
 export function reviewHash(english, translation) {
   let h = 0x811c9dc5;

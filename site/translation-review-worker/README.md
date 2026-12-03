@@ -33,6 +33,13 @@ Check the diff like any other PR, especially placeholders (`{ $count }`) and
 them sending. A message listed as "English changed after the reviewer read it"
 is not marked reviewed, so validators of that language still see it unticked.
 
+The first line of each PR description is a hidden comment,
+`<!-- translation-review <lang>: <keys> -->`, listing the messages it edits or
+approves. While the PR is open, the review page reads it, through GitHub's
+public API, and shows those messages as **In open review**, so a second
+validator skips them. Leave that line in place; merging or closing the PR
+clears the marks.
+
 ## Finding who sent a review
 
 From this folder, with the PR number:

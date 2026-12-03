@@ -1,7 +1,7 @@
 import { assert } from "chai";
 import { readFileSync } from "fs";
 import { join } from "path";
-import { parse, reviewHash } from "../../docs/translate/ftl.js";
+import { markerKeys, parse, reviewHash } from "../../docs/translate/ftl.js";
 import {
   buildChange,
   prBody,
@@ -103,5 +103,13 @@ describe("translation review worker", function () {
     assert.notMatch(body, /@(ada|team|someone)/);
     assert.notMatch(body, /#12/);
     assert.notInclude(body, "example.org"); // emails stay out of GitHub
+  });
+
+  it("lists edited and approved messages in the PR's hidden marker", function () {
+    const r = review({
+      [KEY]: { message: "Neu", source: en, approved: true },
+    });
+    const body = prBody(r, buildChange(r, EN, DE, REVIEWED), "https://x/");
+    assert.deepEqual(markerKeys(body, "de"), [KEY]);
   });
 });

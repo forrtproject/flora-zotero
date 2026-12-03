@@ -2,7 +2,7 @@
 // the reviewer's work in localStorage, and sends it to the Worker in
 // site/translation-review-worker, which opens a pull request.
 /* global document, window, location, history, navigator, localStorage, fetch, Blob, URL, URLSearchParams, setTimeout, alert */
-import { apply, issues, parse, reviewHash } from "./ftl.js";
+import { apply, issues, markerKeys, parse, reviewHash } from "./ftl.js";
 
 // Filled in once the Worker and its Turnstile widget exist (see the Worker's
 // README). Until then the page offers Download only.
@@ -29,6 +29,11 @@ const SRC = LOCAL
   : "https://raw.githubusercontent.com/forrtproject/flora-zotero/main";
 const ftlUrl = (code) => `${SRC}/addon/locale/${code}/replication-checker.ftl`;
 const REVIEWED_URL = `${SRC}/docs/translate/reviewed.json`;
+const REPO = "forrtproject/flora-zotero";
+// shortcut: unauthenticated GitHub API, 60 requests an hour per visitor and
+// only the 100 newest open PRs; the page works without it, just without the
+// "In open review" marks.
+const PULLS_URL = `https://api.github.com/repos/${REPO}/pulls?state=open&per_page=100`;
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => {
@@ -48,6 +53,25 @@ let trText = "";
 let reviewed = {};
 /** key -> { message, source, approved, note? }: unsent work, also what /review takes. */
 let work = {};
+/** key -> { number, url } of an open review PR that already covers it. */
+let pending = new Map();
+const inOpenReview = (key) => !work[key] && pending.has(key);
+
+async function loadPending() {
+  pending = new Map();
+  try {
+    const pulls = await (await fetch(PULLS_URL)).json();
+    for (const p of pulls) {
+      // Only branches the Worker pushes to this repo, not forks.
+      if (p.head?.repo?.full_name !== REPO) continue;
+      if (!p.head.ref.startsWith(`translation-review/${lang}-`)) continue;
+      for (const k of markerKeys(p.body, lang))
+        pending.set(k, { number: p.number, url: p.html_url });
+    }
+  } catch {
+    /* offline or rate-limited: show no "In open review" marks */
+  }
+}
 
 const storeKey = () => `flora-translate:${lang}`;
 function save() {
@@ -69,7 +93,8 @@ const isReviewed = (key) =>
 const problemsOf = (key) => issues(key, en.get(key).value, current(key));
 
 function matches(key) {
-  if ($("todo-only").checked && isReviewed(key)) return false;
+  if ($("todo-only").checked && (isReviewed(key) || inOpenReview(key)))
+    return false;
   const part = $("part").value;
   if (part && en.get(key).section !== part) return false;
   const q = $("search").value.trim().toLowerCase();
@@ -154,15 +179,24 @@ function card(key) {
   c.append(head, cols, problems, actions, note);
 
   const refresh = () => {
-    status.textContent =
-      onMain(key) == null && !work[key]
-        ? "Not translated yet"
-        : isReviewed(key)
-          ? "Reviewed"
-          : work[key] && work[key].message.trim() !== (onMain(key) ?? "")
-            ? "Edited, not approved"
-            : "Needs review";
-    status.dataset.state = isReviewed(key) ? "ok" : "todo";
+    const open = inOpenReview(key) && !isReviewed(key);
+    if (open) {
+      const { number, url } = pending.get(key);
+      const link = el("a", null, `In open review #${number}`);
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      status.replaceChildren(link);
+    } else
+      status.textContent =
+        onMain(key) == null && !work[key]
+          ? "Not translated yet"
+          : isReviewed(key)
+            ? "Reviewed"
+            : work[key] && work[key].message.trim() !== (onMain(key) ?? "")
+              ? "Edited, not approved"
+              : "Needs review";
+    status.dataset.state = open ? "pending" : isReviewed(key) ? "ok" : "todo";
     ok.checked = isReviewed(key);
     undo.hidden = !work[key];
     problems.replaceChildren(...problemsOf(key).map((p) => el("li", null, p)));
@@ -207,9 +241,11 @@ function render() {
 function updateCounts() {
   const keys = [...en.keys()];
   const done = keys.filter(isReviewed).length;
+  const waiting = keys.filter((k) => !isReviewed(k) && inOpenReview(k)).length;
   $("progress").textContent =
-    `${done} of ${keys.length} messages reviewed in ${LANGUAGES[lang]}.`;
-  $("todo-count").textContent = `(${keys.length - done})`;
+    `${done} of ${keys.length} messages reviewed in ${LANGUAGES[lang]}.` +
+    (waiting ? ` ${waiting} more are in open review pull requests.` : "");
+  $("todo-count").textContent = `(${keys.length - done - waiting})`;
   const n = Object.keys(work).length;
   $("pending").textContent = n
     ? `${n} unsent change${n === 1 ? "" : "s"}`
@@ -244,6 +280,7 @@ async function load(code) {
       get(ftlUrl(lang)),
       get(REVIEWED_URL),
       loadRef(refCode),
+      loadPending(),
     ]);
     en = parse(enText);
     tr = parse(text);

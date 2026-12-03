@@ -2,7 +2,12 @@
 // into a pull request that updates addon/locale/<lang>/replication-checker.ftl
 // and docs/translate/reviewed.json. Ported from forrt-ore's
 // site/translation-feedback-worker (Keegan's), minus the issue-comment flow.
-import { apply, parse, reviewHash } from "../../../docs/translate/ftl.js";
+import {
+  apply,
+  parse,
+  reviewHash,
+  reviewMarker,
+} from "../../../docs/translate/ftl.js";
 
 export interface Env {
   ALLOWED_ORIGINS: string;
@@ -227,7 +232,12 @@ export function prBody(
   const notes = change.notes.length
     ? `, ${change.notes.length} with notes`
     : "";
+  // Lets the review page show these messages as "in open review" until merged.
+  const touched = [
+    ...new Set([...change.edited.map((e) => e.key), ...change.approved]),
+  ];
   const parts = [
+    reviewMarker(review.language, touched),
     `**${LANGUAGES[review.language]} review by ${plainName(review.name)}**: ${change.edited.length} edited, ${change.approved.length} approved${notes}.`,
     `<sub>Sent from the [translation review page](${pageUrl}?lang=${review.language}). Check the placeholders before merging.</sub>`,
   ];

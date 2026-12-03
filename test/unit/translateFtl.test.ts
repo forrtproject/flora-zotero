@@ -4,8 +4,10 @@ import { join } from "path";
 import {
   apply,
   issues,
+  markerKeys,
   parse,
   reviewHash,
+  reviewMarker,
   variables,
 } from "../../docs/translate/ftl.js";
 
@@ -80,6 +82,18 @@ describe("translation review FTL helpers", function () {
       /may not fit/,
     );
     assert.deepEqual(issues("x-body", "Add", "Ajouter tous les originaux"), []);
+  });
+
+  it("round-trips the open-review marker and only for its own language", function () {
+    const body = `${reviewMarker("pt-BR", ["a-b", "c"])}\n**Portuguese review**`;
+    assert.deepEqual(markerKeys(body, "pt-BR"), ["a-b", "c"]);
+    assert.deepEqual(markerKeys(body, "pt-PT"), []);
+    assert.deepEqual(markerKeys(null, "de"), []);
+    // Anything that is not a message key is dropped.
+    assert.deepEqual(
+      markerKeys('<!-- translation-review de: ok <script> x" -->', "de"),
+      ["ok"],
+    );
   });
 
   it("hashes English and translation together", function () {

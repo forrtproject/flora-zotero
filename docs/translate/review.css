@@ -130,6 +130,9 @@ input[type="search"] {
 .status[data-state="ok"] {
   color: var(--ok);
 }
+.status[data-state="pending"] a {
+  color: var(--primary);
+}
 .cols {
   display: grid;
   grid-template-columns: 1fr 1fr;
