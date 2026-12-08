@@ -4,10 +4,10 @@
 /* global document, window, location, history, navigator, localStorage, fetch, Blob, URL, URLSearchParams, setTimeout, alert */
 import { apply, issues, markerKeys, parse, reviewHash } from "./ftl.js";
 
-// Filled in once the Worker and its Turnstile widget exist (see the Worker's
-// README). Until then the page offers Download only.
-const RELAY = "";
-const TURNSTILE_SITEKEY = "";
+// The Worker in site/translation-review-worker and its Turnstile widget (see the
+// Worker's README). With RELAY empty the page offers Download only.
+const RELAY = "https://ore-translation-feedback.translation-feedback-worker.workers.dev";
+const TURNSTILE_SITEKEY = "0x4AAAAAAGHA58g-Hyf0_z7d";
 
 const LANGUAGES = {
   ar: "العربية (Arabic)",
