@@ -32,7 +32,7 @@ replication-checker-alert-no-collection = 이 확인을 실행하기 전에 컬�
 replication-checker-alert-no-originals-available = 이 복제 연구에 사용 가능한 원본 연구가 없습니다.
 replication-checker-alert-no-doi = 선택한 항목에 DOI가 없습니다.
 replication-checker-add-original-success = "{ $title }"이(가) "{ $folderName }"에 성공적으로 추가되었습니다.
-replication-checker-add-original-exists = "{ $title }"은(는) 이미 라이브러리에 있습니다 — "{ $folderName }"에서 태그, 메모 및 관계가 업데이트되었습니다.
+replication-checker-add-original-exists = "{ $title }"은(는) 이미 라이브러리에 있습니다 — "{ $folderName }"에서 태그, 노트 및 관계가 업데이트되었습니다.
 replication-checker-add-original-add-all-btn = 모든 원본 추가
 replication-checker-add-original-confirm =
     { $count ->
@@ -52,8 +52,8 @@ replication-checker-add-original-batch-new-only =
     }
 replication-checker-add-original-batch-exists-only =
     { $count ->
-        [one] 원본 연구 1개가 이미 라이브러리에 있습니다 — "{ $folderName }"에서 태그, 메모 및 관계가 업데이트되었습니다.
-       *[other] { $count }개의 원본 연구가 이미 라이브러리에 있습니다 — "{ $folderName }"에서 태그, 메모 및 관계가 업데이트되었습니다.
+        [one] 원본 연구 1개가 이미 라이브러리에 있습니다 — "{ $folderName }"에서 태그, 노트 및 관계가 업데이트되었습니다.
+       *[other] { $count }개의 원본 연구가 이미 라이브러리에 있습니다 — "{ $folderName }"에서 태그, 노트 및 관계가 업데이트되었습니다.
     }
 replication-checker-error-title = Replication Checker - 오류
 replication-checker-error-api = API에서 데이터를 가져올 수 없습니다 - 인터넷 연결을 확인하거나 나중에 다시 시도하세요.
@@ -112,8 +112,8 @@ replication-checker-notif-replication-new =
     }
 replication-checker-notif-replication-exists =
     { $count ->
-        [one] 복제 연구 1개가 이미 라이브러리에 있습니다 — "{ $folderName }"에서 태그, 메모 및 관계가 업데이트되었습니다.
-       *[other] { $count }개의 복제 연구가 이미 라이브러리에 있습니다 — "{ $folderName }"에서 태그, 메모 및 관계가 업데이트되었습니다.
+        [one] 복제 연구 1개가 이미 라이브러리에 있습니다 — "{ $folderName }"에서 태그, 노트 및 관계가 업데이트되었습니다.
+       *[other] { $count }개의 복제 연구가 이미 라이브러리에 있습니다 — "{ $folderName }"에서 태그, 노트 및 관계가 업데이트되었습니다.
     }
 replication-checker-notif-replication-mixed =
     { $newCount ->
@@ -164,7 +164,7 @@ replication-checker-results-reproductions-found =
        *[other] { $count }개의 항목에 재현 연구가 있으며 "{ $folderName }"에 저장되었습니다.
     }
 replication-checker-results-reproductions-none = 재현 연구를 찾을 수 없습니다.
-replication-checker-results-footer = 세부 정보는 메모를 확인하거나 항목을 선택하여 다시 확인하세요.
+replication-checker-results-footer = 세부 정보는 노트를 확인하거나 항목을 선택하여 다시 확인하세요.
 
 ## Tags
 replication-checker-tag = 복제됨
@@ -181,7 +181,7 @@ replication-checker-tag-in-flora = FLoRA에 수록됨
 
 ## Note Template
 replication-checker-note-title = 복제 연구 발견
-replication-checker-note-warning = 이 메모는 자동으로 생성됩니다. 편집하면 다음 확인 시 새 메모가 생성되고 이 버전은 그대로 유지됩니다.
+replication-checker-note-warning = 이 노트는 자동으로 생성됩니다. 편집하면 다음 확인 시 새 노트가 생성되고 이 버전은 그대로 유지됩니다.
 replication-checker-note-intro = 이 연구는 복제되었습니다:
 replication-checker-note-feedback = 이 결과가 유용하셨나요? <a href="{ $url }" target="_blank">여기</a>에서 피드백을 남겨주세요!
 replication-checker-note-data-issues = 데이터에서 문제를 발견하셨나요? <a href="{ $url }" target="_blank">여기</a>에 신고해 주세요!
@@ -231,7 +231,7 @@ onboarding-results-notes-body = 반복 연구와 재현 연구 노트에 각 연
 onboarding-results-tags-title = 태그
 onboarding-results-tags-body = 논문의 유형과 반복 또는 재현 결과로 필터링하세요.
 onboarding-results-links-title = 양방향 연결
-onboarding-results-links-body = 원본과 반복 또는 재현 연구가 서로 관련 항목으로 표시됩니다.
+onboarding-results-links-body = 원본과 반복 또는 재현 연구가 서로 연관 항목으로 표시됩니다.
 onboarding-features-title = 연구자의 작업 방식에 맞게
 onboarding-features-lead = 시작하기 전에 알아 두면 좋은 내용입니다.
 onboarding-features-privacy-title = 개인정보 보호 중심
@@ -298,7 +298,7 @@ reproduction-checker-tag-multiple-originals = 재현 연구: 여러 원본
 
 ## Reproduction Feature - Note Template
 reproduction-checker-note-title = 재현 연구 발견
-reproduction-checker-note-warning = 이 메모는 자동으로 생성됩니다. 편집하면 다음 확인 시 새 메모가 생성되고 이 버전은 그대로 유지됩니다.
+reproduction-checker-note-warning = 이 노트는 자동으로 생성됩니다. 편집하면 다음 확인 시 새 노트가 생성되고 이 버전은 그대로 유지됩니다.
 reproduction-checker-note-intro = 이 연구는 재현되었습니다:
 reproduction-checker-note-feedback = 이 결과가 유용하셨나요? <a href="{ $url }" target="_blank">여기</a>에서 피드백을 남겨주세요!
 reproduction-checker-note-data-issues = 데이터에서 문제를 발견하셨나요? <a href="{ $url }" target="_blank">여기</a>에 신고해 주세요!
