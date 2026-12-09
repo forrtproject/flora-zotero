@@ -138,3 +138,25 @@ export function reviewHash(english, translation) {
   }
   return h.toString(16).padStart(8, "0");
 }
+
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * Zotero interface words in an English message, each with Zotero's official
+ * translation and whether the translation uses it.
+ * @param {{terms: Array<{id: string, en: string, match: string, caseSensitive?: boolean, official: Record<string, string>, forms?: Record<string, string>}>}} glossary
+ *   docs/translate/zotero-terms.json
+ * @returns {Array<{id: string, en: string, official: string, used: boolean}>}
+ */
+export function zoteroTerms(glossary, lang, english, translation) {
+  const out = [];
+  for (const t of glossary.terms) {
+    const official = t.official[lang];
+    if (!official) continue;
+    if (!new RegExp(t.match, t.caseSensitive ? "u" : "iu").test(english))
+      continue;
+    const forms = new RegExp(t.forms?.[lang] ?? escapeRe(official), "iu");
+    out.push({ id: t.id, en: t.en, official, used: forms.test(translation) });
+  }
+  return out;
+}

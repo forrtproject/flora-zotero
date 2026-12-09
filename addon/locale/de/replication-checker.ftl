@@ -138,12 +138,12 @@ replication-checker-readonly-dialog-message =
     Möchten Sie die Originalartikel und ihre Replikationen in den "Replikationsordner" Ihrer persönlichen Bibliothek kopieren?
 
 ## Shared Group Library Handling
-replication-checker-group-dialog-title = Zur geteilten Gruppenbibliothek hinzufügen?
+replication-checker-group-dialog-title = Zur geteilten Gruppen-Bibliothek hinzufügen?
 replication-checker-group-dialog-message =
-    FLoRA hat Replikationen oder Reproduktionen für { $itemCount } Eintrag/Einträge in der Gruppenbibliothek „{ $libraryName }“ gefunden.
+    FLoRA hat Replikationen oder Reproduktionen für { $itemCount } Eintrag/Einträge in der Gruppen-Bibliothek „{ $libraryName }“ gefunden.
 
     Beim Hinzufügen entstehen Einträge, Notizen und Tags, die alle Mitglieder dieser Gruppe sehen. Sie können die Originalartikel mit ihren Replikationen und Reproduktionen stattdessen in Ihre persönliche Bibliothek kopieren.
-replication-checker-group-dialog-add-btn = Zur Gruppenbibliothek hinzufügen
+replication-checker-group-dialog-add-btn = Zur Gruppen-Bibliothek hinzufügen
 replication-checker-group-dialog-copy-btn = In meine Bibliothek kopieren
 
 ## Results Messages
@@ -206,7 +206,7 @@ replication-checker-prompt-first-run =
     Möchten Sie Ihre Bibliothek jetzt auf Replikationen scannen?
 
     • Klicken Sie "OK", um den Scan zu starten (dies kann einige Minuten dauern)
-    • Klicken Sie "Abbrechen", um zu überspringen - Sie können später jederzeit über das Menü scannen
+    • Klicken Sie "Abbrechen", um zu überspringen - Sie können später jederzeit über das Menü „Werkzeuge“ scannen
 
 reproduction-checker-readonly-dialog-title = Schreibgeschützte Bibliothek erkannt
 reproduction-checker-readonly-dialog-message =
@@ -236,11 +236,11 @@ onboarding-features-title = Gemacht für die Arbeitsweise von Forschenden
 onboarding-features-lead = Noch ein paar Dinge, die Sie vor dem Start wissen sollten.
 onboarding-features-privacy-title = Datenschutz von Anfang an
 onboarding-features-privacy-body = Ihre DOIs werden nicht übertragen. Nur die ersten 3 Zeichen eines verschlüsselten Codes verlassen Ihren Computer, der Abgleich erfolgt lokal.
-onboarding-features-groups-title = Geteilte Gruppenbibliotheken
+onboarding-features-groups-title = Geteilte Gruppen-Bibliotheken
 onboarding-features-new = Neu
 onboarding-features-groups-body = Sie entscheiden in den Einstellungen: zuerst fragen, immer hinzufügen oder nur Tags und Notizen.
 onboarding-features-autocheck-title = Geplante Prüfungen
-onboarding-features-autocheck-body = Täglich, wöchentlich oder monatlich, für Ihre persönliche Bibliothek, Gruppenbibliotheken oder beide.
+onboarding-features-autocheck-body = Täglich, wöchentlich oder monatlich, für Ihre persönliche Bibliothek, Gruppen-Bibliotheken oder beide.
 onboarding-features-readonly-title = Schreibgeschützte Bibliotheken
 onboarding-features-readonly-body = Das Plugin fragt und kopiert dann Originale und Studien in Ihre persönliche Bibliothek.
 onboarding-features-banned-title = Sperrliste
@@ -391,14 +391,14 @@ pref-collections-error-duplicate = Eine andere FLoRA-Sammlung verwendet diesen N
 pref-collections-error-save = Die Sammlung konnte nicht umbenannt werden. Bitte versuchen Sie es erneut.
 pref-autocheck-libraries-title = Bibliotheken für geplante Prüfungen
 pref-autocheck-libraries-personal = Nur persönliche Bibliothek (empfohlen)
-pref-autocheck-libraries-groups = Nur Gruppenbibliotheken
+pref-autocheck-libraries-groups = Nur Gruppen-Bibliotheken
 pref-autocheck-libraries-all = Alle Bibliotheken
-pref-autocheck-libraries-hint = Gruppenbibliotheken, die Sie nur lesen können, werden übersprungen, da dort nichts hinzugefügt werden kann.
-pref-group-add-title = Einträge zu Gruppenbibliotheken hinzufügen
+pref-autocheck-libraries-hint = Gruppen-Bibliotheken, die Sie nur lesen können, werden übersprungen, da dort nichts hinzugefügt werden kann.
+pref-group-add-title = Einträge zu Gruppen-Bibliotheken hinzufügen
 pref-group-add-ask = Jedes Mal fragen (empfohlen)
 pref-group-add-always = Einträge immer hinzufügen
 pref-group-add-tags = Nur Tags und Notizen hinzufügen, keine neuen Einträge
-pref-group-add-hint = Gilt für Gruppenbibliotheken, die Sie bearbeiten können. Bei schreibgeschützten Bibliotheken fragt das Plugin immer, bevor es in Ihre persönliche Bibliothek kopiert.
+pref-group-add-hint = Gilt für Gruppen-Bibliotheken, die Sie bearbeiten können. Bei schreibgeschützten Bibliotheken fragt das Plugin immer, bevor es in Ihre persönliche Bibliothek kopiert.
 
 ## Stats Pane
 pref-stats-title = Ihre FLoRA-Statistiken

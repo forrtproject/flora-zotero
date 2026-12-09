@@ -13,26 +13,26 @@ replication-checker-progress-checking-library = Vérification des réplications
 replication-checker-progress-checking-collection = Vérification des réplications dans la collection
 replication-checker-progress-scanning-library = Analyse de la bibliothèque...
 replication-checker-progress-scanning-collection = Analyse de la collection...
-replication-checker-progress-found-dois = { $itemCount } éléments avec des DOI trouvés ({ $uniqueCount } uniques)
+replication-checker-progress-found-dois = { $itemCount } documents avec des DOI trouvés ({ $uniqueCount } uniques)
 replication-checker-progress-checking-database = Consultation de la base de données de réplication...
-replication-checker-progress-no-dois = Aucun élément avec des DOI trouvé dans la collection
+replication-checker-progress-no-dois = Aucun document avec des DOI trouvé dans la collection
 replication-checker-progress-complete = Vérification terminée
 replication-checker-progress-failed = Vérification échouée
 replication-checker-progress-match-count =
     { $count ->
-        [one] 1 élément avec des réplications trouvé
-       *[other] { $count } éléments avec des réplications trouvés
+        [one] 1 document avec des réplications trouvé
+       *[other] { $count } documents avec des réplications trouvés
     }
-replication-checker-progress-copying-readonly = Copie des éléments de la bibliothèque en lecture seule vers la bibliothèque personnelle...
+replication-checker-progress-copying-readonly = Copie des documents de la bibliothèque en lecture seule vers la bibliothèque personnelle...
 
 ## Alerts
 replication-checker-alert-title = Zotero Replication Checker
-replication-checker-alert-no-dois-selected = Aucun DOI trouvé dans les éléments sélectionnés.
+replication-checker-alert-no-dois-selected = Aucun DOI trouvé dans les documents sélectionnés.
 replication-checker-alert-no-collection = Veuillez sélectionner une collection avant d'exécuter cette vérification.
 replication-checker-alert-no-originals-available = Aucune étude originale disponible pour cette réplication.
-replication-checker-alert-no-doi = L'élément sélectionné n'a pas de DOI.
+replication-checker-alert-no-doi = Le document sélectionné n'a pas de DOI.
 replication-checker-add-original-success = "{ $title }" ajouté avec succès dans "{ $folderName }".
-replication-checker-add-original-exists = "{ $title }" est déjà dans votre bibliothèque — étiquettes, notes et relations mises à jour dans "{ $folderName }".
+replication-checker-add-original-exists = "{ $title }" est déjà dans votre bibliothèque — marqueurs, notes et relations mis à jour dans "{ $folderName }".
 replication-checker-add-original-add-all-btn = Ajouter tous les originaux
 replication-checker-add-original-confirm =
     { $count ->
@@ -52,8 +52,8 @@ replication-checker-add-original-batch-new-only =
     }
 replication-checker-add-original-batch-exists-only =
     { $count ->
-        [one] 1 étude originale déjà dans votre bibliothèque — étiquettes, notes et relations mises à jour dans "{ $folderName }".
-       *[other] { $count } études originales déjà dans votre bibliothèque — étiquettes, notes et relations mises à jour dans "{ $folderName }".
+        [one] 1 étude originale déjà dans votre bibliothèque — marqueurs, notes et relations mis à jour dans "{ $folderName }".
+       *[other] { $count } études originales déjà dans votre bibliothèque — marqueurs, notes et relations mis à jour dans "{ $folderName }".
     }
 replication-checker-error-title = Replication Checker - Erreur
 replication-checker-error-api = Impossible de récupérer les données depuis l'API - vérifiez votre connexion Internet ou réessayez plus tard.
@@ -64,7 +64,7 @@ replication-checker-error-body =
 
     Impossible de récupérer les données depuis l'API - vérifiez votre connexion Internet ou réessayez plus tard.
 replication-checker-target-library = la bibliothèque actuelle
-replication-checker-target-selected = les éléments sélectionnés
+replication-checker-target-selected = les documents sélectionnés
 replication-checker-target-collection = la collection sélectionnée
 
 ## Ban Feature
@@ -75,13 +75,13 @@ replication-checker-ban-confirm =
        *[other] Êtes-vous sûr de vouloir exclure { $count } réplications ?
     }
 
-    Ces éléments seront déplacés vers la corbeille et ne seront pas rajoutés lors des vérifications futures.
+    Ces documents seront déplacés vers la corbeille et ne seront pas rajoutés lors des vérifications futures.
 replication-checker-ban-success =
     { $count ->
         [one] 1 réplication exclue avec succès.
        *[other] { $count } réplications exclues avec succès.
     }
-replication-checker-alert-no-replications-selected = Aucun élément de réplication sélectionné.
+replication-checker-alert-no-replications-selected = Aucun document de réplication sélectionné.
 
 ## Dialog
 replication-checker-dialog-title = Études de réplication trouvées
@@ -112,8 +112,8 @@ replication-checker-notif-replication-new =
     }
 replication-checker-notif-replication-exists =
     { $count ->
-        [one] 1 réplication déjà dans votre bibliothèque — étiquettes, notes et relations mises à jour dans "{ $folderName }".
-       *[other] { $count } réplications déjà dans votre bibliothèque — étiquettes, notes et relations mises à jour dans "{ $folderName }".
+        [one] 1 réplication déjà dans votre bibliothèque — marqueurs, notes et relations mis à jour dans "{ $folderName }".
+       *[other] { $count } réplications déjà dans votre bibliothèque — marqueurs, notes et relations mis à jour dans "{ $folderName }".
     }
 replication-checker-notif-replication-mixed =
     { $newCount ->
@@ -131,8 +131,8 @@ replication-checker-dialog-is-replication-message =
 replication-checker-readonly-dialog-title = Bibliothèque en lecture seule détectée
 replication-checker-readonly-dialog-message =
     { $replicationCount ->
-        [one] Cette bibliothèque est en lecture seule. Nous avons trouvé { $itemCount } élément(s) avec 1 réplication.
-       *[other] Cette bibliothèque est en lecture seule. Nous avons trouvé { $itemCount } élément(s) avec { $replicationCount } réplications.
+        [one] Cette bibliothèque est en lecture seule. Nous avons trouvé { $itemCount } document(s) avec 1 réplication.
+       *[other] Cette bibliothèque est en lecture seule. Nous avons trouvé { $itemCount } document(s) avec { $replicationCount } réplications.
     }
 
     Souhaitez-vous copier les articles originaux et leurs réplications dans le "dossier réplications" de votre bibliothèque personnelle ?
@@ -148,23 +148,23 @@ replication-checker-group-dialog-copy-btn = Copier dans ma bibliothèque
 
 ## Results Messages
 replication-checker-results-title-library = Analyse de la bibliothèque terminée
-replication-checker-results-title-selected = Analyse des éléments sélectionnés terminée
+replication-checker-results-title-selected = Analyse des documents sélectionnés terminée
 replication-checker-results-title-collection = Analyse de la collection terminée
-replication-checker-results-total = Total des éléments vérifiés : { $count }
-replication-checker-results-dois = Éléments avec des DOI : { $count }
+replication-checker-results-total = Total des documents vérifiés : { $count }
+replication-checker-results-dois = Documents avec des DOI : { $count }
 replication-checker-results-found =
     { $count ->
-        [one] 1 élément a des réplications, stocké dans "{ $folderName }".
-       *[other] { $count } éléments ont des réplications, stockés dans "{ $folderName }".
+        [one] 1 document a des réplications, stocké dans "{ $folderName }".
+       *[other] { $count } documents ont des réplications, stockés dans "{ $folderName }".
     }
 replication-checker-results-none = Aucune réplication trouvée.
 replication-checker-results-reproductions-found =
     { $count ->
-        [one] 1 élément a des reproductions, stocké dans "{ $folderName }".
-       *[other] { $count } éléments ont des reproductions, stockés dans "{ $folderName }".
+        [one] 1 document a des reproductions, stocké dans "{ $folderName }".
+       *[other] { $count } documents ont des reproductions, stockés dans "{ $folderName }".
     }
 replication-checker-results-reproductions-none = Aucune reproduction trouvée.
-replication-checker-results-footer = Consultez les notes pour plus de détails ou sélectionnez des éléments à revérifier.
+replication-checker-results-footer = Consultez les notes pour plus de détails ou sélectionnez des documents à revérifier.
 
 ## Tags
 replication-checker-tag = A été répliqué
@@ -201,7 +201,7 @@ replication-checker-prompt-title = Bienvenue dans Zotero Replication Checker !
 replication-checker-prompt-first-run =
     Merci d'avoir installé Zotero Replication Checker !
 
-    Ce plugin vous aide à découvrir des études de réplication en vérifiant automatiquement vos éléments de bibliothèque avec FLoRA (FORRT Library of Reproduction and Replication Attempts).
+    Ce plugin vous aide à découvrir des études de réplication en vérifiant automatiquement vos documents de bibliothèque avec FLoRA (FORRT Library of Reproduction and Replication Attempts).
 
     Souhaitez-vous analyser votre bibliothèque pour les réplications maintenant ?
 
@@ -314,7 +314,7 @@ reproduction-checker-li-outcome = Résultat de la reproduction :
 reproduction-checker-li-link = Cette étude a un rapport lié :
 
 ## Reproduction Feature - Alerts
-reproduction-checker-alert-no-reproductions-selected = Aucun élément de reproduction sélectionné.
+reproduction-checker-alert-no-reproductions-selected = Aucun document de reproduction sélectionné.
 reproduction-checker-ban-title = Exclure les reproductions
 reproduction-checker-ban-confirm =
     { $count ->
@@ -322,7 +322,7 @@ reproduction-checker-ban-confirm =
        *[other] Êtes-vous sûr de vouloir exclure { $count } reproductions ?
     }
 
-    Ces éléments seront déplacés vers la corbeille et ne seront pas rajoutés lors des vérifications futures.
+    Ces documents seront déplacés vers la corbeille et ne seront pas rajoutés lors des vérifications futures.
 reproduction-checker-ban-success =
     { $count ->
         [one] 1 reproduction exclue avec succès.
@@ -360,8 +360,8 @@ reproduction-checker-dialog-progress-line = Informations de reproduction ajouté
 ## Reproduction Feature - Progress
 reproduction-checker-progress-reproductions-found =
     { $count ->
-        [one] 1 élément avec des reproductions trouvé
-       *[other] { $count } éléments avec des reproductions trouvés
+        [one] 1 document avec des reproductions trouvé
+       *[other] { $count } documents avec des reproductions trouvés
     }
 
 ## Preference Pane
@@ -371,7 +371,7 @@ pref-autocheck-disabled = Désactivé (vérification manuelle uniquement)
 pref-autocheck-daily = Quotidien (vérifier toutes les 24 heures)
 pref-autocheck-weekly = Hebdomadaire (vérifier tous les 7 jours)
 pref-autocheck-monthly = Mensuel (vérifier tous les 30 jours)
-pref-autocheck-new-items = Vérifier automatiquement les nouveaux éléments ajoutés à la bibliothèque (recommandé)
+pref-autocheck-new-items = Vérifier automatiquement les nouveaux documents ajoutés à la bibliothèque (recommandé)
 pref-autocheck-new-items-hint = Désactivez cette option si vous préférez effectuer toutes les vérifications de réplication manuellement.
 pref-autocheck-note = La vérification automatique s'exécute en arrière-plan lorsque Zotero est ouvert. Vous pouvez toujours vérifier manuellement depuis le menu Outils.
 pref-folder-title = Nom du dossier de réplication
@@ -414,8 +414,8 @@ pref-stats-view-flora = Voir la base de données FLoRA →
 pref-stats-library = Bibliothèque :
 pref-stats-no-doi-note =
     { $count ->
-        [one] 1 élément suivi n'a pas de DOI utilisable — il n'est pas compté ci-dessus et n'est pas envoyé à l'Atlas
-       *[other] { $count } éléments suivis n'ont pas de DOI utilisable — ils ne sont pas comptés ci-dessus et ne sont pas envoyés à l'Atlas
+        [one] 1 document suivi n'a pas de DOI utilisable — il n'est pas compté ci-dessus et n'est pas envoyé à l'Atlas
+       *[other] { $count } documents suivis n'ont pas de DOI utilisable — ils ne sont pas comptés ci-dessus et ne sont pas envoyés à l'Atlas
     }
 pref-stats-atlas-clipboard =
     { $count ->
