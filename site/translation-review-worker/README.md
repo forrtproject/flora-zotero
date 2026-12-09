@@ -1,7 +1,7 @@
 # Translation review relay
 
 Cloudflare Worker behind the translation review page,
-https://forrtproject.github.io/flora-zotero/translate/ (`docs/translate/`).
+https://forrt.org/flora-zotero/translate/ (`docs/translate/`).
 Reviewers need no GitHub account. Each review they send becomes a pull request,
 opened by the `flora-zotero-translation-review` GitHub App, that updates:
 
@@ -48,7 +48,7 @@ clears the marks.
    `flora-zotero`. Store its ID and private key, then delete the `.pem`:
    `npx wrangler secret put GITHUB_APP_ID` and
    `npx wrangler secret put GITHUB_APP_PRIVATE_KEY < key.pem`.
-2. **Turnstile** widget for `forrtproject.github.io` (managed mode). Store its
+2. **Turnstile** widget for `forrt.org` (managed mode). Store its
    secret with `npx wrangler secret put TURNSTILE_SECRET`, and put its site key
    in `TURNSTILE_SITEKEY` in `docs/translate/app.js`.
 3. `npx wrangler deploy` from this folder, then put the Worker URL in `RELAY`
