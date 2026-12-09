@@ -201,6 +201,8 @@ The plugin follows your Zotero language setting. It is available in:
 
 Menus, dialogs, progress messages, tags, notes and the settings pane are translated, although a few newer messages and the "Original Articles" note are still in English.
 
+To check or correct a translation, use the [translation review page](https://forrtproject.github.io/flora-zotero/translate/): it shows English and your language side by side and turns your corrections into a pull request, with no GitHub account needed.
+
 To add a language, see [LOCALIZATION.md](docs/LOCALIZATION.md): copy the English `.ftl` file and translate the strings, keeping the placeholders.
 
 ## Citation

@@ -1,0 +1,36 @@
+name: Deploy to staging
+
+# Publishes this repository's site to https://staging.forrt.org/flora-zotero/ through the
+# shared FORRT workflow (forrtproject/.github), which documents the details.
+#   - Push to `staging` or `staging/<name>`, or push a tag starting with `staging`.
+#   - Or Actions -> "Deploy to staging" -> Run workflow, entering any branch, tag or commit.
+on:
+  push:
+    branches: ['staging', 'staging/**']
+    tags: ['staging**']
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branch, tag or commit to deploy (empty = the branch selected above)'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    uses: forrtproject/.github/.github/workflows/deploy-staging.yml@main
+    with:
+      ref: ${{ inputs.ref }}
+      # docs/ is a Jekyll source and staging.forrt.org has .nojekyll, so build it here the
+      # way pages.yml does (minus update.json, which installed plugins fetch from forrt.org).
+      site-dir: _site
+      build: |
+        python3 -m pip install --quiet pyyaml
+        python3 scripts/build_docs.py
+        sudo gem install --no-document jekyll kramdown-parser-gfm
+        jekyll build --source docs --destination _site
+    secrets:
+      STAGING_GITHUB_TOKEN: ${{ secrets.STAGING_GITHUB_TOKEN }}

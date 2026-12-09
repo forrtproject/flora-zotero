@@ -411,6 +411,17 @@ pref-stats-refresh = 刷新统计数据
 pref-stats-no-originals = 在您的文献库中未找到已追踪的原始文章。请先运行重复研究检查。
 pref-stats-open-atlas = 在 FLoRA Atlas 中打开 ↗
 pref-stats-view-flora = 查看 FLoRA 数据库 →
+pref-stats-library = 文献库：
+pref-stats-no-doi-note =
+    { $count ->
+        [one] 1 个已追踪条目没有可用的 DOI——它未计入上方统计，也不会发送到 Atlas
+       *[other] { $count } 个已追踪条目没有可用的 DOI——它们未计入上方统计，也不会发送到 Atlas
+    }
+pref-stats-atlas-clipboard =
+    { $count ->
+        [one] 已复制 1 个 DOI——请将其粘贴到 Atlas 的 DOI 搜索框中
+       *[other] 已复制 { $count } 个 DOI——请将它们粘贴到 Atlas 的 DOI 搜索框中
+    }
 
 pref-blacklist-title = 已屏蔽的重复研究
 pref-blacklist-description = 管理您已屏蔽不在文献库中显示的重复研究

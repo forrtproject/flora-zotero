@@ -411,6 +411,17 @@ pref-stats-refresh = Statistiken aktualisieren
 pref-stats-no-originals = Keine verfolgten Originalartikel in Ihrer Bibliothek gefunden. Führen Sie zuerst eine Replikationsprüfung durch.
 pref-stats-open-atlas = In FLoRA Atlas öffnen ↗
 pref-stats-view-flora = FLoRA-Datenbank anzeigen →
+pref-stats-library = Bibliothek:
+pref-stats-no-doi-note =
+    { $count ->
+        [one] 1 verfolgter Eintrag hat keine verwendbare DOI – er wird oben nicht mitgezählt und nicht an den Atlas gesendet
+       *[other] { $count } verfolgte Einträge haben keine verwendbare DOI – sie werden oben nicht mitgezählt und nicht an den Atlas gesendet
+    }
+pref-stats-atlas-clipboard =
+    { $count ->
+        [one] 1 DOI kopiert – fügen Sie sie in das DOI-Suchfeld des Atlas ein
+       *[other] { $count } DOIs kopiert – fügen Sie sie in das DOI-Suchfeld des Atlas ein
+    }
 
 pref-blacklist-title = Gesperrte Replikationen
 pref-blacklist-description = Verwalten Sie Replikationen, die Sie aus Ihrer Bibliothek ausgeschlossen haben.

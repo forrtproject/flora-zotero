@@ -411,6 +411,17 @@ pref-stats-refresh = تحديث الإحصاءات
 pref-stats-no-originals = لم يتم العثور على مقالات أصلية متتبعة في مكتبتك. قم بإجراء فحص التكرارات أولاً.
 pref-stats-open-atlas = افتح في FLoRA Atlas ↗
 pref-stats-view-flora = عرض قاعدة بيانات FLoRA ←
+pref-stats-library = المكتبة:
+pref-stats-no-doi-note =
+    { $count ->
+        [one] عنصر متتبَّع واحد ليس له معرّف DOI صالح — لا يُحتسب أعلاه ولا يُرسل إلى Atlas
+       *[other] { $count } عنصر/عناصر متتبَّعة ليس لها معرّف DOI صالح — لا تُحتسب أعلاه ولا تُرسل إلى Atlas
+    }
+pref-stats-atlas-clipboard =
+    { $count ->
+        [one] تم نسخ معرّف DOI واحد — الصقه في حقل البحث عن DOI في Atlas
+       *[other] تم نسخ { $count } معرّف/معرّفات DOI — الصقها في حقل البحث عن DOI في Atlas
+    }
 
 pref-blacklist-title = التكرارات المحظورة
 pref-blacklist-description = إدارة التكرارات التي حظرتها من الظهور في مكتبتك
