@@ -138,12 +138,12 @@ replication-checker-readonly-dialog-message =
     Deseja copiar os artigos originais e suas replicações para a "pasta de replicações" da sua biblioteca pessoal?
 
 ## Shared Group Library Handling
-replication-checker-group-dialog-title = Adicionar à biblioteca de grupo compartilhada?
+replication-checker-group-dialog-title = Adicionar à biblioteca do grupo compartilhada?
 replication-checker-group-dialog-message =
-    O FLoRA encontrou replicações ou reproduções para { $itemCount } item(ns) na biblioteca de grupo "{ $libraryName }".
+    O FLoRA encontrou replicações ou reproduções para { $itemCount } item(ns) na biblioteca do grupo "{ $libraryName }".
 
     Adicioná-las cria itens, notas e etiquetas que todos os membros deste grupo verão. Em vez disso, você pode copiar os artigos originais e suas replicações e reproduções para sua biblioteca pessoal.
-replication-checker-group-dialog-add-btn = Adicionar à biblioteca de grupo
+replication-checker-group-dialog-add-btn = Adicionar à biblioteca do grupo
 replication-checker-group-dialog-copy-btn = Copiar para minha biblioteca
 
 ## Results Messages
@@ -236,11 +236,11 @@ onboarding-features-title = Feito para o trabalho de pesquisa
 onboarding-features-lead = Mais algumas coisas que vale saber antes de começar.
 onboarding-features-privacy-title = Privado por padrão
 onboarding-features-privacy-body = Seus DOIs não são enviados. Apenas os 3 primeiros caracteres de um código embaralhado saem do computador, e a correspondência é local.
-onboarding-features-groups-title = Bibliotecas de grupo compartilhadas
+onboarding-features-groups-title = Bibliotecas do grupo compartilhadas
 onboarding-features-new = Novo
 onboarding-features-groups-body = Você decide nas Configurações: perguntar, sempre adicionar ou só etiquetas e notas.
 onboarding-features-autocheck-title = Verificações programadas
-onboarding-features-autocheck-body = Diárias, semanais ou mensais, na biblioteca pessoal, nas de grupo ou em ambas.
+onboarding-features-autocheck-body = Diárias, semanais ou mensais, na biblioteca pessoal, em bibliotecas do grupo ou em ambas.
 onboarding-features-readonly-title = Bibliotecas somente leitura
 onboarding-features-readonly-body = O plugin pergunta e depois copia originais e estudos para sua biblioteca pessoal.
 onboarding-features-banned-title = Lista de bloqueios
@@ -391,14 +391,14 @@ pref-collections-error-duplicate = Outra coleção FLoRA já usa este nome.
 pref-collections-error-save = Não foi possível renomear a coleção. Tente novamente.
 pref-autocheck-libraries-title = Bibliotecas incluídas nas verificações programadas
 pref-autocheck-libraries-personal = Somente a biblioteca pessoal (recomendado)
-pref-autocheck-libraries-groups = Somente bibliotecas de grupo
+pref-autocheck-libraries-groups = Somente bibliotecas do grupo
 pref-autocheck-libraries-all = Todas as bibliotecas
-pref-autocheck-libraries-hint = Bibliotecas de grupo somente leitura são ignoradas, pois nada pode ser adicionado a elas.
-pref-group-add-title = Adicionar itens a bibliotecas de grupo
+pref-autocheck-libraries-hint = Bibliotecas do grupo somente leitura são ignoradas, pois nada pode ser adicionado a elas.
+pref-group-add-title = Adicionar itens a bibliotecas do grupo
 pref-group-add-ask = Perguntar sempre (recomendado)
 pref-group-add-always = Sempre adicionar itens
 pref-group-add-tags = Adicionar só etiquetas e notas, sem novos itens
-pref-group-add-hint = Vale para bibliotecas de grupo que você pode editar. Em bibliotecas somente leitura, o plugin sempre pergunta antes de copiar para sua biblioteca pessoal.
+pref-group-add-hint = Vale para bibliotecas do grupo que você pode editar. Em bibliotecas somente leitura, o plugin sempre pergunta antes de copiar para sua biblioteca pessoal.
 
 ## Stats Pane
 pref-stats-title = Suas Estatísticas do FLoRA

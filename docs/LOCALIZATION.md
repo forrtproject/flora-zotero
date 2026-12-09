@@ -36,6 +36,7 @@ addon/locale/{language-code}/
 ```
 
 **Common language codes:**
+
 - French: `fr` (Zotero may report `fr-FR` — the plugin tries both)
 - Spanish: `es` (Zotero may report `es-ES` — the plugin tries both)
 - Portuguese (Brazil): `pt-BR`
@@ -67,10 +68,12 @@ Open `addon/locale/{language-code}/replication-checker.ftl` and translate all st
 3. **Preserve placeholders** like `{ $itemCount }`, `{ $title }`, etc.
 4. **Keep HTML tags** intact (e.g., `<a href="{ $url }">`)
 5. **Maintain line breaks** (`\n`) in the same positions
+6. **Use Zotero's own words** for Zotero's interface terms (library, collection, item, tag, note, Settings, Tools, …), exactly as Zotero's official translation has them. They are listed in `docs/translate/zotero-terms.json`; `node scripts/zotero-terms.mjs` (also run by `npm test`) flags a message that uses a different word. For a new language, add its Zotero locale folder to `zoteroLocales` and its terms, then run `node scripts/zotero-terms.mjs --zotero <path to a zotero/zotero checkout>` to confirm them.
 
 ### Step 4: Test the Translation
 
 1. Build the plugin:
+
    ```bash
    npm run build
    ```
@@ -87,6 +90,7 @@ Open `addon/locale/{language-code}/replication-checker.ftl` and translate all st
 ## Translation Example
 
 **English (en-US):**
+
 ```ftl
 replication-checker-tools-menu = Check Current Library for Replications
 replication-checker-readonly-dialog-message =
@@ -96,6 +100,7 @@ replication-checker-readonly-dialog-message =
 ```
 
 **German (de):**
+
 ```ftl
 replication-checker-tools-menu = Aktuelle Bibliothek auf Replikationen prüfen
 replication-checker-readonly-dialog-message =
@@ -111,6 +116,7 @@ replication-checker-readonly-dialog-message =
 Tags and notes are also localized! When a user has Zotero set to German, they will see:
 
 **Tags:**
+
 - "Has Been Replicated" → "Wurde repliziert"
 - "Is Replication" → "Ist Replikation"
 - "Original present in Read-Only Library" → "Original in schreibgeschützter Bibliothek vorhanden"
@@ -123,6 +129,7 @@ This means researchers can share their libraries with colleagues using different
 ### Performance
 
 Localization has minimal overhead:
+
 - Locale files are loaded once on startup
 - String lookups are cached by Zotero
 - Fallback to English is instant if a translation is missing

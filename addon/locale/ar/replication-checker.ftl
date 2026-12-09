@@ -32,7 +32,7 @@ replication-checker-alert-no-collection = يرجى تحديد مجموعة قب�
 replication-checker-alert-no-originals-available = لا توجد دراسات أصلية متاحة لهذا التكرار.
 replication-checker-alert-no-doi = العنصر المحدد لا يحتوي على معرّف DOI.
 replication-checker-add-original-success = تمت إضافة "{ $title }" بنجاح إلى "{ $folderName }".
-replication-checker-add-original-exists = "{ $title }" موجود بالفعل في مكتبتك — تم تحديث العلامات والملاحظات والعلاقات في "{ $folderName }".
+replication-checker-add-original-exists = "{ $title }" موجود بالفعل في مكتبتك — تم تحديث الوسوم والملاحظات والعلاقات في "{ $folderName }".
 replication-checker-add-original-add-all-btn = إضافة جميع الأصول
 replication-checker-add-original-confirm =
     { $count ->
@@ -52,8 +52,8 @@ replication-checker-add-original-batch-new-only =
     }
 replication-checker-add-original-batch-exists-only =
     { $count ->
-        [one] دراسة أصلية واحدة موجودة بالفعل في مكتبتك — تم تحديث العلامات والملاحظات والعلاقات في "{ $folderName }".
-       *[other] { $count } دراسة/دراسات أصلية موجودة بالفعل في مكتبتك — تم تحديث العلامات والملاحظات والعلاقات في "{ $folderName }".
+        [one] دراسة أصلية واحدة موجودة بالفعل في مكتبتك — تم تحديث الوسوم والملاحظات والعلاقات في "{ $folderName }".
+       *[other] { $count } دراسة/دراسات أصلية موجودة بالفعل في مكتبتك — تم تحديث الوسوم والملاحظات والعلاقات في "{ $folderName }".
     }
 replication-checker-error-title = Replication Checker - خطأ
 replication-checker-error-api = تعذّر استرداد البيانات من واجهة برمجة التطبيقات - تحقق من اتصالك بالإنترنت أو أعد المحاولة لاحقاً.
@@ -112,8 +112,8 @@ replication-checker-notif-replication-new =
     }
 replication-checker-notif-replication-exists =
     { $count ->
-        [one] تكرار واحد موجود بالفعل في مكتبتك — تم تحديث العلامات والملاحظات والعلاقات في "{ $folderName }".
-       *[other] { $count } تكرار/تكرارات موجودة بالفعل في مكتبتك — تم تحديث العلامات والملاحظات والعلاقات في "{ $folderName }".
+        [one] تكرار واحد موجود بالفعل في مكتبتك — تم تحديث الوسوم والملاحظات والعلاقات في "{ $folderName }".
+       *[other] { $count } تكرار/تكرارات موجودة بالفعل في مكتبتك — تم تحديث الوسوم والملاحظات والعلاقات في "{ $folderName }".
     }
 replication-checker-notif-replication-mixed =
     { $newCount ->
@@ -231,7 +231,7 @@ onboarding-results-notes-body = تسرد ملاحظات الدراسات الت�
 onboarding-results-tags-title = الوسوم
 onboarding-results-tags-body = صفِّ الأبحاث حسب نوعها ونتائج تكرارها أو إعادة إنتاجها.
 onboarding-results-links-title = ارتباط في الاتجاهين
-onboarding-results-links-body = تظهر الأبحاث الأصلية ودراسات تكرارها أو إعادة إنتاجها كعناصر مرتبطة ببعضها.
+onboarding-results-links-body = تظهر الأبحاث الأصلية ودراسات تكرارها أو إعادة إنتاجها كعناصر ذات صلة ببعضها.
 onboarding-features-title = مصمم لطريقة عمل الباحثين
 onboarding-features-lead = بضعة أمور أخرى من المفيد معرفتها قبل البدء.
 onboarding-features-privacy-title = الخصوصية في صميم التصميم
@@ -261,7 +261,7 @@ onboarding-check-title = افحص القدر الذي تريده
 onboarding-check-lead = شغّل الفحص على مكتبة كاملة أو مجموعة واحدة أو بضعة عناصر محددة.
 onboarding-results-title = كل شيء في مكان واحد
 onboarding-atlas-title = اطّلع على الصورة الكاملة
-onboarding-atlas-lead = تعرض تحرير ← الإعدادات ← Replication Checker أرقام FLoRA المحدّثة لكل مكتبة من مكتباتك.
+onboarding-atlas-lead = تعرض حرّر ← الإعدادات ← Replication Checker أرقام FLoRA المحدّثة لكل مكتبة من مكتباتك.
 onboarding-atlas-stats-title = العدّ حسب DOI الفريد
 onboarding-atlas-stats-body = البحث المحفوظ مرتين يُحسب مرة واحدة. تُستبعد العناصر التي ليس لها DOI صالح.
 onboarding-atlas-open-title = فتح في FLoRA Atlas

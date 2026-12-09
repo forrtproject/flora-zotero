@@ -10,12 +10,12 @@ replication-checker-context-menu-add-originals = 添加原始文献（多篇）
 
 ## Progress Messages
 replication-checker-progress-checking-library = 正在检查重复研究
-replication-checker-progress-checking-collection = 正在检查分组中的重复研究
+replication-checker-progress-checking-collection = 正在检查分类中的重复研究
 replication-checker-progress-scanning-library = 正在扫描文献库...
-replication-checker-progress-scanning-collection = 正在扫描分组...
+replication-checker-progress-scanning-collection = 正在扫描分类...
 replication-checker-progress-found-dois = 找到 { $itemCount } 个含有 DOI 的条目（{ $uniqueCount } 个唯一）
 replication-checker-progress-checking-database = 正在查询重复研究数据库...
-replication-checker-progress-no-dois = 在分组中未找到含有 DOI 的条目
+replication-checker-progress-no-dois = 在分类中未找到含有 DOI 的条目
 replication-checker-progress-complete = 检查完成
 replication-checker-progress-failed = 检查失败
 replication-checker-progress-match-count =
@@ -28,7 +28,7 @@ replication-checker-progress-copying-readonly = 正在将只读文献库中的�
 ## Alerts
 replication-checker-alert-title = Zotero Replication Checker
 replication-checker-alert-no-dois-selected = 所选条目中未找到 DOI。
-replication-checker-alert-no-collection = 请在运行此检查前先选择一个分组。
+replication-checker-alert-no-collection = 请在运行此检查前先选择一个分类。
 replication-checker-alert-no-originals-available = 此重复研究没有可用的原始研究。
 replication-checker-alert-no-doi = 所选条目没有 DOI。
 replication-checker-add-original-success = 已成功将"{ $title }"添加到"{ $folderName }"。
@@ -65,7 +65,7 @@ replication-checker-error-body =
     无法从 API 获取数据 - 请检查您的网络连接或稍后重试。
 replication-checker-target-library = 当前文献库
 replication-checker-target-selected = 所选条目
-replication-checker-target-collection = 所选分组
+replication-checker-target-collection = 所选分类
 
 ## Ban Feature
 replication-checker-ban-title = 屏蔽重复研究
@@ -138,18 +138,18 @@ replication-checker-readonly-dialog-message =
     是否将原始文献及其重复研究复制到您个人文献库的"重复研究文件夹"？
 
 ## Shared Group Library Handling
-replication-checker-group-dialog-title = 添加到共享群组文献库？
+replication-checker-group-dialog-title = 添加到共享群组文库？
 replication-checker-group-dialog-message =
-    FLoRA 在群组文献库“{ $libraryName }”中为 { $itemCount } 个条目找到了重复或复现研究。
+    FLoRA 在群组文库“{ $libraryName }”中为 { $itemCount } 个条目找到了重复或复现研究。
 
     添加后会创建此群组所有成员都能看到的条目、笔记和标签。您也可以改为将原始文章及其重复和复现研究复制到个人文献库。
-replication-checker-group-dialog-add-btn = 添加到群组文献库
-replication-checker-group-dialog-copy-btn = 复制到我的文献库
+replication-checker-group-dialog-add-btn = 添加到群组文库
+replication-checker-group-dialog-copy-btn = 复制到我的文库
 
 ## Results Messages
 replication-checker-results-title-library = 文献库扫描完成
 replication-checker-results-title-selected = 所选条目扫描完成
-replication-checker-results-title-collection = 分组扫描完成
+replication-checker-results-title-collection = 分类扫描完成
 replication-checker-results-total = 已检查条目总数：{ $count }
 replication-checker-results-dois = 含有 DOI 的条目：{ $count }
 replication-checker-results-found =
@@ -236,11 +236,11 @@ onboarding-features-title = 为研究工作而设计
 onboarding-features-lead = 开始之前，还有几点值得了解。
 onboarding-features-privacy-title = 隐私优先
 onboarding-features-privacy-body = 不会发送您的 DOI。只有加扰代码的前 3 个字符会离开您的电脑，匹配在本地完成。
-onboarding-features-groups-title = 共享的群组文献库
+onboarding-features-groups-title = 共享的群组文库
 onboarding-features-new = 新功能
 onboarding-features-groups-body = 在设置中决定：先询问、始终添加，或仅添加标签和笔记。
 onboarding-features-autocheck-title = 定期检查
-onboarding-features-autocheck-body = 每天、每周或每月，检查个人文献库、群组文献库或两者。
+onboarding-features-autocheck-body = 每天、每周或每月，检查个人文献库、群组文库或两者。
 onboarding-features-readonly-title = 只读文献库
 onboarding-features-readonly-body = 插件先询问，然后将原始研究和相关研究复制到个人文献库。
 onboarding-features-banned-title = 屏蔽列表
@@ -273,7 +273,7 @@ onboarding-btn-next = 下一步
 onboarding-btn-back = 上一步
 onboarding-btn-skip = 跳过导览
 onboarding-btn-done = 开始使用
-onboarding-btn-scan = 扫描我的文献库
+onboarding-btn-scan = 扫描我的文库
 onboarding-btn-later = 暂不
 onboarding-btn-close = 关闭
 onboarding-step = 第 { $current } 步，共 { $total } 步
@@ -391,14 +391,14 @@ pref-collections-error-duplicate = 另一个 FLoRA 分类已使用此名称。
 pref-collections-error-save = 无法重命名分类，请重试。
 pref-autocheck-libraries-title = 定期检查包含的文献库
 pref-autocheck-libraries-personal = 仅个人文献库（推荐）
-pref-autocheck-libraries-groups = 仅群组文献库
+pref-autocheck-libraries-groups = 仅群组文库
 pref-autocheck-libraries-all = 所有文献库
-pref-autocheck-libraries-hint = 只读的群组文献库会被跳过，因为无法向其中添加内容。
-pref-group-add-title = 向群组文献库添加条目
+pref-autocheck-libraries-hint = 只读的群组文库会被跳过，因为无法向其中添加内容。
+pref-group-add-title = 向群组文库添加条目
 pref-group-add-ask = 每次询问（推荐）
 pref-group-add-always = 始终添加条目
 pref-group-add-tags = 仅添加标签和笔记，不添加新条目
-pref-group-add-hint = 适用于您可以编辑的群组文献库。对于只读文献库，插件在复制到个人文献库前始终会询问。
+pref-group-add-hint = 适用于您可以编辑的群组文库。对于只读文献库，插件在复制到个人文献库前始终会询问。
 
 ## Stats Pane
 pref-stats-title = 您的 FLoRA 统计数据

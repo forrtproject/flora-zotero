@@ -210,6 +210,15 @@ button:focus-visible {
   margin-top: 0.3rem;
   font-size: 0.9rem;
 }
+.terms {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.terms span {
+  color: var(--neutral);
+  font-weight: 600;
+}
 .card-actions {
   display: flex;
   gap: 1.25rem;

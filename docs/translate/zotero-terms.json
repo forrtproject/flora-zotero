@@ -1,0 +1,315 @@
+{
+  "about": "Zotero's own interface words, with Zotero's official translations. Our locale files must use these so the plugin speaks the same language as Zotero, and reviewers do not need to judge them. `official` is the string in Zotero's locale files under `key` (check with `node scripts/zotero-terms.mjs --zotero <path to a zotero/zotero checkout>`). `match` finds the term in our English; `forms` (a case-insensitive regular expression, default: `official`) lists the inflected forms accepted in a translation.",
+  "zoteroLocales": {
+    "ar": "ar",
+    "de": "de",
+    "es": "es-ES",
+    "fr": "fr-FR",
+    "ko": "ko-KR",
+    "pt-BR": "pt-BR",
+    "pt-PT": "pt-PT",
+    "zh-CN": "zh-CN"
+  },
+  "terms": [
+    {
+      "id": "group-library",
+      "en": "group library",
+      "match": "\\bgroup librar(?:y|ies)\\b",
+      "key": "pane.collections.groupLibraries",
+      "official": {
+        "ar": "مكتبات المجموعات",
+        "de": "Gruppen-Bibliotheken",
+        "es": "Bibliotecas de grupo",
+        "fr": "Bibliothèques de groupe",
+        "ko": "그룹 라이브러리",
+        "pt-BR": "Bibliotecas do grupo",
+        "pt-PT": "Bibliotecas de Grupo",
+        "zh-CN": "群组文库"
+      },
+      "forms": {
+        "ar": "مكتب(?:ة|ات) ال?مجموع",
+        "de": "Gruppen-Bibliothek",
+        "es": "bibliotecas? de grupo",
+        "fr": "bibliothèques? de groupe",
+        "pt-BR": "bibliotecas? do grupo",
+        "pt-PT": "bibliotecas? de grupo"
+      }
+    },
+    {
+      "id": "my-library",
+      "en": "My Library",
+      "match": "\\bMy Library\\b",
+      "caseSensitive": true,
+      "key": "pane.collections.library",
+      "official": {
+        "ar": "مكتبتي",
+        "de": "Meine Bibliothek",
+        "es": "Mi biblioteca",
+        "fr": "Ma bibliothèque",
+        "ko": "내 라이브러리",
+        "pt-BR": "Minha biblioteca",
+        "pt-PT": "A minha Biblioteca",
+        "zh-CN": "我的文库"
+      },
+      "forms": {
+        "de": "Meine(?:r|n)? Bibliothek",
+        "pt-PT": "minha biblioteca"
+      }
+    },
+    {
+      "id": "library",
+      "en": "library",
+      "match": "\\blibrar(?:y|ies)\\b(?! of Reproduction)",
+      "key": "main-window-command.label",
+      "official": {
+        "ar": "مكتبة",
+        "de": "Bibliothek",
+        "es": "Biblioteca",
+        "fr": "Bibliothèque",
+        "ko": "라이브러리",
+        "pt-BR": "Biblioteca",
+        "pt-PT": "Biblioteca",
+        "zh-CN": "文献库"
+      },
+      "forms": {
+        "ar": "مكتب",
+        "zh-CN": "文献?库"
+      }
+    },
+    {
+      "id": "subcollection",
+      "en": "subcollection",
+      "match": "\\bsub-?collections?\\b",
+      "key": "zotero.toolbar.newSubcollection.label",
+      "official": {
+        "ar": "مجموعة عناصر فرعية جديدة...",
+        "de": "Neue Untersammlung...",
+        "es": "Nueva subcolección...",
+        "fr": "Nouvelle sous-collection…",
+        "ko": "새 하위 컬렉션...",
+        "pt-BR": "Nova subcoleção...",
+        "pt-PT": "Nova Subcolecção...",
+        "zh-CN": "新建子分类…"
+      },
+      "forms": {
+        "ar": "فرعي",
+        "de": "Untersammlung",
+        "es": "subcolecci",
+        "fr": "sous-collection",
+        "ko": "하위 컬렉션",
+        "pt-BR": "subcoleç",
+        "pt-PT": "subcolec?ç",
+        "zh-CN": "子分类"
+      }
+    },
+    {
+      "id": "collection",
+      "en": "collection",
+      "match": "\\bcollections?\\b",
+      "key": "pane.collections.title",
+      "official": {
+        "ar": "المجموعات",
+        "de": "Sammlungen",
+        "es": "Colecciones",
+        "fr": "Collections",
+        "ko": "컬렉션",
+        "pt-BR": "Coleções",
+        "pt-PT": "Coleções",
+        "zh-CN": "分类"
+      },
+      "forms": {
+        "ar": "مجموع",
+        "de": "Sammlung",
+        "es": "colecci",
+        "fr": "collection",
+        "pt-BR": "coleç",
+        "pt-PT": "colec?ç"
+      }
+    },
+    {
+      "id": "item",
+      "en": "item",
+      "match": "\\bitems?\\b",
+      "key": "pane.items.title",
+      "official": {
+        "ar": "عناصر",
+        "de": "Einträge",
+        "es": "Elementos",
+        "fr": "Documents",
+        "ko": "항목",
+        "pt-BR": "Itens",
+        "pt-PT": "Itens",
+        "zh-CN": "条目"
+      },
+      "forms": {
+        "ar": "عنصر|عناصر",
+        "de": "Eintr[aä]g",
+        "es": "elementos?",
+        "fr": "documents?",
+        "pt-BR": "ite(?:m|ns)",
+        "pt-PT": "ite(?:m|ns)"
+      }
+    },
+    {
+      "id": "tag",
+      "en": "tag",
+      "match": "\\btags?\\b",
+      "key": "pane-tags",
+      "official": {
+        "ar": "أوسمة",
+        "de": "Tags",
+        "es": "Etiquetas",
+        "fr": "Marqueurs",
+        "ko": "태그",
+        "pt-BR": "Etiquetas",
+        "pt-PT": "Etiquetas",
+        "zh-CN": "标签"
+      },
+      "forms": {
+        "ar": "وسم|وسوم|أوسمة",
+        "de": "Tag",
+        "es": "etiqueta",
+        "fr": "marqueur",
+        "pt-BR": "etiqueta",
+        "pt-PT": "etiqueta"
+      }
+    },
+    {
+      "id": "note",
+      "en": "note",
+      "match": "\\bnotes?\\b",
+      "key": "pane-notes",
+      "official": {
+        "ar": "ملاحظات",
+        "de": "Notizen",
+        "es": "Notas",
+        "fr": "Notes",
+        "ko": "노트",
+        "pt-BR": "Notas",
+        "pt-PT": "Notas",
+        "zh-CN": "笔记"
+      },
+      "forms": {
+        "ar": "ملاحظ",
+        "de": "Notiz",
+        "es": "nota",
+        "fr": "note",
+        "pt-BR": "nota",
+        "pt-PT": "nota"
+      }
+    },
+    {
+      "id": "related",
+      "en": "related (items)",
+      "match": "\\brelated items?\\b",
+      "key": "pane-related",
+      "official": {
+        "ar": "عناصر ذات صلة",
+        "de": "Zugehörig",
+        "es": "Relacionado",
+        "fr": "Connexe",
+        "ko": "연관",
+        "pt-BR": "Relacionar",
+        "pt-PT": "Relações",
+        "zh-CN": "相关"
+      },
+      "forms": {
+        "ar": "ذات صلة",
+        "de": "zugehörig",
+        "es": "relacionad",
+        "fr": "connexe",
+        "pt-BR": "relacion",
+        "pt-PT": "rela(?:ç|cion)"
+      }
+    },
+    {
+      "id": "settings",
+      "en": "Settings",
+      "match": "\\bSettings\\b",
+      "caseSensitive": true,
+      "key": "menu-settings.label",
+      "official": {
+        "ar": "الإعدادات",
+        "de": "Einstellungen",
+        "es": "Ajustes",
+        "fr": "Paramètres",
+        "ko": "설정",
+        "pt-BR": "Configurações",
+        "pt-PT": "Definições",
+        "zh-CN": "设置"
+      },
+      "forms": {
+        "ar": "إعدادات"
+      }
+    },
+    {
+      "id": "tools-menu",
+      "en": "Tools (menu)",
+      "match": "\\bTools\\b",
+      "caseSensitive": true,
+      "key": "toolsMenu.label",
+      "official": {
+        "ar": "أدوات",
+        "de": "Werkzeuge",
+        "es": "Herramientas",
+        "fr": "Outils",
+        "ko": "도구",
+        "pt-BR": "Ferramentas",
+        "pt-PT": "Ferramentas",
+        "zh-CN": "工具"
+      }
+    },
+    {
+      "id": "edit-menu",
+      "en": "Edit (menu)",
+      "match": "\\bEdit →",
+      "caseSensitive": true,
+      "key": "menu-edit.label",
+      "official": {
+        "ar": "حرّر",
+        "de": "Bearbeiten",
+        "es": "Editar",
+        "fr": "Édition",
+        "ko": "편집",
+        "pt-BR": "Editar",
+        "pt-PT": "Editar",
+        "zh-CN": "编辑"
+      },
+      "forms": {
+        "ar": "حرّ?ر"
+      }
+    },
+    {
+      "id": "help-menu",
+      "en": "Help (menu)",
+      "match": "\\bHelp menu\\b",
+      "key": "helpMenu.label",
+      "official": {
+        "ar": "مساعدة",
+        "de": "Hilfe",
+        "es": "Ayuda",
+        "fr": "Aide",
+        "ko": "도움말",
+        "pt-BR": "Ajuda",
+        "pt-PT": "Ajuda",
+        "zh-CN": "帮助"
+      }
+    },
+    {
+      "id": "trash",
+      "en": "trash",
+      "match": "\\btrash\\b",
+      "key": "pane.collections.trash",
+      "official": {
+        "ar": "سلة المحذوفات",
+        "de": "Papierkorb",
+        "es": "Papelera",
+        "fr": "Corbeille",
+        "ko": "휴지통",
+        "pt-BR": "Lixeira",
+        "pt-PT": "Lixo",
+        "zh-CN": "回收站"
+      }
+    }
+  ]
+}
