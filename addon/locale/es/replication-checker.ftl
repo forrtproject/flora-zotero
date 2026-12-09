@@ -411,6 +411,17 @@ pref-stats-refresh = Actualizar estadísticas
 pref-stats-no-originals = No se encontraron artículos originales rastreados en su biblioteca. Ejecute primero una verificación de replicaciones.
 pref-stats-open-atlas = Abrir en FLoRA Atlas ↗
 pref-stats-view-flora = Ver base de datos FLoRA →
+pref-stats-library = Biblioteca:
+pref-stats-no-doi-note =
+    { $count ->
+        [one] 1 elemento rastreado no tiene un DOI utilizable: no se cuenta arriba y no se envía al Atlas
+       *[other] { $count } elementos rastreados no tienen un DOI utilizable: no se cuentan arriba y no se envían al Atlas
+    }
+pref-stats-atlas-clipboard =
+    { $count ->
+        [one] 1 DOI copiado: péguelo en el campo de búsqueda de DOI del Atlas
+       *[other] { $count } DOI copiados: péguelos en el campo de búsqueda de DOI del Atlas
+    }
 
 pref-blacklist-title = Replicaciones bloqueadas
 pref-blacklist-description = Gestionar replicaciones que ha bloqueado de su biblioteca

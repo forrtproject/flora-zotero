@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Review translations · Replication Checker for Zotero</title>
+    <link rel="icon" href="../assets/favicon.png" />
+    <link rel="stylesheet" href="review.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Review the Replication Checker translations</h1>
+      <p>
+        English is on the left, your language on the right. Fix anything that
+        reads wrong, tick <strong>Looks good</strong> when a message is right,
+        then press <strong>Send review</strong>: we open a pull request for you,
+        credited to your name. No GitHub account needed. Your work is saved in
+        this browser until you send it.
+      </p>
+      <ul class="rules">
+        <li>
+          Keep placeholders such as <code>{ $count }</code> exactly as they are.
+        </li>
+        <li>
+          In blocks starting <code>{ $count -&gt;</code>, translate only the
+          text after <code>[one]</code> / <code>*[other]</code>.
+        </li>
+        <li>Buttons and menu items must stay short. Long ones are flagged.</li>
+      </ul>
+      <form class="controls" onsubmit="return false;">
+        <label
+          >Language
+          <select id="lang"></select
+        ></label>
+        <label
+          >Compare with
+          <select id="ref"></select
+        ></label>
+        <label
+          >Part
+          <select id="part"></select
+        ></label>
+        <label>Search <input id="search" type="search" /></label>
+        <label class="todo-only"
+          ><input id="todo-only" type="checkbox" /> Only show what needs review
+          <span id="todo-count"></span
+        ></label>
+      </form>
+      <p id="progress" class="progress" aria-live="polite"></p>
+    </header>
+
+    <main id="list"><p class="empty">Loading…</p></main>
+
+    <footer class="bar">
+      <span id="pending"></span>
+      <button id="download" type="button" class="ghost">Download .ftl</button>
+      <button id="send" type="button">Send review</button>
+    </footer>
+
+    <dialog id="send-dialog" aria-labelledby="send-title">
+      <form id="send-form">
+        <h2 id="send-title">Send your review</h2>
+        <p id="send-summary"></p>
+        <label
+          >Your name, as you'd like to be credited
+          <input id="send-name" required maxlength="80" autocomplete="name"
+        /></label>
+        <label
+          >Your email
+          <input
+            id="send-email"
+            type="email"
+            required
+            maxlength="254"
+            autocomplete="email"
+        /></label>
+        <p class="note">
+          Your name and email are shown in the pull request on GitHub, which is
+          public, so the FORRT team can credit you and ask about your review.
+        </p>
+        <label
+          >Anything the team should know? (optional)
+          <textarea id="send-message" rows="3" maxlength="4000"></textarea>
+        </label>
+        <!-- Honeypot: people never see or fill this. -->
+        <input
+          id="send-website"
+          class="hp"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+        />
+        <div id="send-turnstile"></div>
+        <p id="send-error" class="error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="button" class="ghost" id="send-cancel">Cancel</button>
+          <button type="submit" id="send-submit">Send</button>
+        </div>
+      </form>
+      <div id="send-done" hidden>
+        <h2>Thank you!</h2>
+        <p>
+          Your review is now a pull request:
+          <a id="send-link" target="_blank" rel="noopener"></a>
+        </p>
+        <div class="actions">
+          <button type="button" id="send-close">Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
