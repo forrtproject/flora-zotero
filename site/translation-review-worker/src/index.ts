@@ -410,7 +410,9 @@ async function openPullRequest(
   const gh = async <T>(path: string, init?: RequestInit): Promise<T> => {
     const res = await fetch(`${api}${path}`, { headers, ...init });
     if (!res.ok)
-      throw new Error(`${init?.method ?? "GET"} ${path} ${res.status}`);
+      throw new Error(
+        `${init?.method ?? "GET"} ${path} ${res.status}: ${(await res.text()).slice(0, 300)}`,
+      );
     return (await res.json()) as T;
   };
   const raw = async (path: string, ref: string) => {
@@ -463,7 +465,7 @@ async function openPullRequest(
     }),
   });
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-  const branch = `translation-review/${review.language}-${stamp}`;
+  const branch = `translation-reviews/${review.language}-${stamp}`;
   await gh(`/git/refs`, {
     method: "POST",
     body: JSON.stringify({ ref: `refs/heads/${branch}`, sha: commit.sha }),

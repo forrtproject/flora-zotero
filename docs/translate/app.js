@@ -65,7 +65,7 @@ async function loadPending() {
     for (const p of pulls) {
       // Only branches the Worker pushes to this repo, not forks.
       if (p.head?.repo?.full_name !== REPO) continue;
-      if (!p.head.ref.startsWith(`translation-review/${lang}-`)) continue;
+      if (!p.head.ref.startsWith(`translation-reviews/${lang}-`)) continue;
       for (const k of markerKeys(p.body, lang))
         pending.set(k, { number: p.number, url: p.html_url });
     }
