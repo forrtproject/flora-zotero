@@ -322,7 +322,9 @@ async function appJwt(appId: string, privateKeyPem: string): Promise<string> {
   );
   const iat = Math.floor(Date.now() / 1000) - 60;
   const head = base64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
-  const claims = base64url(JSON.stringify({ iat, exp: iat + 540, iss: appId }));
+  const claims = base64url(
+    JSON.stringify({ iat, exp: iat + 540, iss: appId.trim() }),
+  );
   const sig = await crypto.subtle.sign(
     "RSASSA-PKCS1-v1_5",
     key,
@@ -347,7 +349,10 @@ async function installationToken(env: Env): Promise<string> {
     `https://api.github.com/repos/${env.GITHUB_REPO}/installation`,
     { headers: auth },
   );
-  if (!inst.ok) throw new Error(`installation lookup ${inst.status}`);
+  if (!inst.ok)
+    throw new Error(
+      `installation lookup ${inst.status}: ${(await inst.text()).slice(0, 300)}`,
+    );
   const { id } = (await inst.json()) as { id: number };
   const res = await fetch(
     `https://api.github.com/app/installations/${id}/access_tokens`,
@@ -372,16 +377,24 @@ async function turnstileOk(
   ip: string | null,
 ): Promise<boolean> {
   const form = new FormData();
-  form.append("secret", env.TURNSTILE_SECRET);
+  form.append("secret", env.TURNSTILE_SECRET.trim());
   form.append("response", token);
   if (ip) form.append("remoteip", ip);
   const res = await fetch(
     "https://challenges.cloudflare.com/turnstile/v0/siteverify",
     { method: "POST", body: form },
   );
-  return (
-    res.ok && ((await res.json()) as { success: boolean }).success === true
-  );
+  // siteverify answers 400 with a JSON body when the secret itself is rejected.
+  const data = (await res.json().catch(() => ({}))) as {
+    success?: boolean;
+    hostname?: string;
+    "error-codes"?: string[];
+  };
+  if (data.success !== true)
+    console.warn(
+      `turnstile failed ${res.status}: ${data["error-codes"]?.join(",") || "no code"} host=${data.hostname ?? "?"}`,
+    );
+  return data.success === true;
 }
 
 // ── Opening the pull request ────────────────────────────────────────────────
