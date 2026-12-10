@@ -6,8 +6,9 @@ import { apply, issues, markerKeys, parse, reviewHash } from "./ftl.js";
 
 // The Worker in site/translation-review-worker and its Turnstile widget (see the
 // Worker's README). With RELAY empty the page offers Download only.
-const RELAY = "https://ore-translation-feedback.translation-feedback-worker.workers.dev";
-const TURNSTILE_SITEKEY = "0x4AAAAAAGHA58g-Hyf0_z7d";
+const RELAY =
+  "https://flora-zotero-translation-review.translation-feedback-worker.workers.dev";
+const TURNSTILE_SITEKEY = "0x4AAAAAAGpSWzvBXzKYt0vN";
 
 const LANGUAGES = {
   ar: "العربية (Arabic)",
