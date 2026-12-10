@@ -251,7 +251,10 @@
     "pref-blacklist-empty": "a0473b31",
     "pref-blacklist-remove": "eeca29a6",
     "pref-blacklist-clear": "480a78b2",
-    "pref-blacklist-hint": "a323e832"
+    "pref-blacklist-hint": "a323e832",
+    "pref-stats-library": "df50d079",
+    "pref-stats-no-doi-note": "0d0f3717",
+    "pref-stats-atlas-clipboard": "ca6dfe88"
   },
   "es": {
     "replication-checker-tools-menu": "668663d1",
