@@ -419,8 +419,8 @@ pref-stats-view-flora = Ver base de dados FLoRA →
 pref-stats-library = Biblioteca:
 pref-stats-no-doi-note =
     { $count ->
-        [one] 1 item monitorizado não tem um DOI utilizável — não é contabilizado acima nem enviado para o Atlas
-       *[other] { $count } itens monitorizados não têm um DOI utilizável — não são contabilizados acima nem enviados para o Atlas
+        [one] 1 item monitorizado não tem DOI utilizável — não entra nas contagens acima nem é enviado para o Atlas
+       *[other] { $count } itens monitorizados não têm DOI utilizável — não entram nas contagens acima nem são enviados para o Atlas
     }
 pref-stats-atlas-clipboard =
     { $count ->
