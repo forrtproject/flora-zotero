@@ -34,9 +34,9 @@ export const strings = {
   "replication-checker-add-original-confirm": "Found { $count } original articles for this replication. Please select which originals you would like to add to your library.",
   "replication-checker-add-original-select-btn": "Select which originals to add",
   "replication-checker-add-original-batch-success": "Successfully added { $count } original articles to your library.",
-  "replication-checker-error-title": "Replication Checker - Error",
-  "replication-checker-error-api": "Could not retrieve data from API - check your internet connection or retry again later.",
-  "replication-checker-error-body": "Failed to check { $target } for replications:\n\n{ $details }\n\nCould not retrieve data from API - check your internet connection or retry again later.",
+  "replication-checker-error-title": "Replication Checker – Error",
+  "replication-checker-error-api": "Could not retrieve data from API – check your internet connection or retry again later.",
+  "replication-checker-error-body": "Failed to check { $target } for replications:\n\n{ $details }\n\nCould not retrieve data from API – check your internet connection or retry again later.",
   "replication-checker-target-library": "the current library",
   "replication-checker-target-selected": "the selected items",
   "replication-checker-target-collection": "the selected collection",
@@ -85,7 +85,7 @@ export const strings = {
   "replication-checker-results-none": "No replications found.",
   "replication-checker-results-footer": "View notes for details or select items to re-check.",
   "replication-checker-notif-replication-new": "Successfully added { $count } new replication(s) to \"{ $folderName }\".",
-  "replication-checker-notif-replication-exists": "{ $count } replication(s) already in your library — tags, notes, and relationships updated in \"{ $folderName }\".",
+  "replication-checker-notif-replication-exists": "{ $count } replication(s) already in your library – tags, notes, and relationships updated in \"{ $folderName }\".",
   "replication-checker-notif-replication-mixed": "Added { $newCount } new and updated { $existingCount } existing replication(s) in \"{ $folderName }\".",
 
   // Tags
@@ -119,7 +119,7 @@ export const strings = {
 
   // First Run Prompt
   "replication-checker-prompt-title": "Welcome to Zotero Replication Checker!",
-  "replication-checker-prompt-first-run": "Thank you for installing the Zotero Replication Checker!\n\nThis plugin helps you discover replication studies for your research by checking your library items against FLoRA, FORRT's Library of Reproduction and Replication Attempts.\n\nWould you like to scan your library for replications now?\n\n• Click \"OK\" to start scanning (this may take a few minutes)\n• Click \"Cancel\" to skip - you can always scan later from Tools menu",
+  "replication-checker-prompt-first-run": "Thank you for installing the Zotero Replication Checker!\n\nThis plugin helps you discover replication studies for your research by checking your library items against FLoRA, FORRT's Library of Reproduction and Replication Attempts.\n\nWould you like to scan your library for replications now?\n\n• Click \"OK\" to start scanning (this may take a few minutes)\n• Click \"Cancel\" to skip – you can always scan later from Tools menu",
 
   // Reproduction Tags
   "reproduction-checker-tag": "Has Been Reproduced",
@@ -265,8 +265,8 @@ export const strings = {
   "pref-stats-open-atlas": "Open in FLoRA Atlas ↗",
   "pref-stats-view-flora": "View FLoRA Database →",
   "pref-stats-library": "Library:",
-  "pref-stats-no-doi-note": "{ $count -> [one] 1 tracked item has no usable DOI — it is not counted above and is not sent to the Atlas *[other] { $count } tracked items have no usable DOI — they are not counted above and are not sent to the Atlas }",
-  "pref-stats-atlas-clipboard": "{ $count -> [one] 1 DOI copied — paste it into the Atlas DOI search field *[other] { $count } DOIs copied — paste them into the Atlas DOI search field }",
+  "pref-stats-no-doi-note": "{ $count -> [one] 1 tracked item has no usable DOI – it is not counted above and is not sent to the Atlas *[other] { $count } tracked items have no usable DOI – they are not counted above and are not sent to the Atlas }",
+  "pref-stats-atlas-clipboard": "{ $count -> [one] 1 DOI copied – paste it into the Atlas DOI search field *[other] { $count } DOIs copied – paste them into the Atlas DOI search field }",
 
   // Preference Pane
   "pref-autocheck-title": "Auto-Check Library for Replications",
