@@ -31,8 +31,8 @@ replication-checker-alert-no-dois-selected = No se encontraron DOI en los elemen
 replication-checker-alert-no-collection = Por favor seleccione una colección antes de ejecutar esta verificación.
 replication-checker-alert-no-originals-available = No hay estudios originales disponibles para esta replicación.
 replication-checker-alert-no-doi = El elemento seleccionado no tiene DOI.
-replication-checker-add-original-success = "{ $title }" añadido con éxito a "{ $folderName }".
-replication-checker-add-original-exists = "{ $title }" ya está en su biblioteca — etiquetas, notas y relaciones actualizadas en "{ $folderName }".
+replication-checker-add-original-success = «{ $title }» añadido con éxito a «{ $folderName }».
+replication-checker-add-original-exists = «{ $title }» ya está en su biblioteca — etiquetas, notas y relaciones actualizadas en «{ $folderName }».
 replication-checker-add-original-add-all-btn = Añadir todos los originales
 replication-checker-add-original-confirm =
     { $count ->
@@ -42,18 +42,18 @@ replication-checker-add-original-confirm =
 replication-checker-add-original-select-btn = Seleccionar qué originales añadir
 replication-checker-add-original-batch-success =
     { $newCount ->
-        [one] Se añadió 1 nuevo y se actualizó { $existingCount } estudio original existente en "{ $folderName }".
-       *[other] Se añadieron { $newCount } nuevos y se actualizaron { $existingCount } estudios originales existentes en "{ $folderName }".
+        [one] Se añadió 1 nuevo y se actualizó { $existingCount } estudio original existente en «{ $folderName }».
+       *[other] Se añadieron { $newCount } nuevos y se actualizaron { $existingCount } estudios originales existentes en «{ $folderName }».
     }
 replication-checker-add-original-batch-new-only =
     { $count ->
-        [one] Se añadió exitosamente 1 estudio original a "{ $folderName }".
-       *[other] Se añadieron exitosamente { $count } estudios originales a "{ $folderName }".
+        [one] Se añadió exitosamente 1 estudio original a «{ $folderName }».
+       *[other] Se añadieron exitosamente { $count } estudios originales a «{ $folderName }».
     }
 replication-checker-add-original-batch-exists-only =
     { $count ->
-        [one] 1 estudio original ya en su biblioteca — etiquetas, notas y relaciones actualizadas en "{ $folderName }".
-       *[other] { $count } estudios originales ya en su biblioteca — etiquetas, notas y relaciones actualizadas en "{ $folderName }".
+        [one] 1 estudio original ya en su biblioteca — etiquetas, notas y relaciones actualizadas en «{ $folderName }».
+       *[other] { $count } estudios originales ya en su biblioteca — etiquetas, notas y relaciones actualizadas en «{ $folderName }».
     }
 replication-checker-error-title = Replication Checker - Error
 replication-checker-error-api = No se pudieron recuperar datos de la API - verifique su conexión a Internet o inténtelo de nuevo más tarde.
@@ -87,7 +87,7 @@ replication-checker-alert-no-replications-selected = No se seleccionaron element
 replication-checker-dialog-title = Estudios de replicación encontrados
 replication-checker-dialog-intro =
     Estudios de replicación encontrados para:
-    "{ $title }"
+    «{ $title }»
 replication-checker-dialog-count =
     { $count ->
         [one] Se encontró 1 replicación:
@@ -104,21 +104,21 @@ replication-checker-dialog-more =
     }
 replication-checker-dialog-question = ¿Desea añadir información de replicación?
 replication-checker-dialog-progress-title = Información de replicación añadida
-replication-checker-dialog-progress-line = Información de replicación añadida a "{ $title }"
+replication-checker-dialog-progress-line = Información de replicación añadida a «{ $title }»
 replication-checker-notif-replication-new =
     { $count ->
-        [one] Se añadió exitosamente 1 nueva replicación a "{ $folderName }".
-       *[other] Se añadieron exitosamente { $count } nuevas replicaciones a "{ $folderName }".
+        [one] Se añadió exitosamente 1 nueva replicación a «{ $folderName }».
+       *[other] Se añadieron exitosamente { $count } nuevas replicaciones a «{ $folderName }».
     }
 replication-checker-notif-replication-exists =
     { $count ->
-        [one] 1 replicación ya en su biblioteca — etiquetas, notas y relaciones actualizadas en "{ $folderName }".
-       *[other] { $count } replicaciones ya en su biblioteca — etiquetas, notas y relaciones actualizadas en "{ $folderName }".
+        [one] 1 replicación ya en su biblioteca — etiquetas, notas y relaciones actualizadas en «{ $folderName }».
+       *[other] { $count } replicaciones ya en su biblioteca — etiquetas, notas y relaciones actualizadas en «{ $folderName }».
     }
 replication-checker-notif-replication-mixed =
     { $newCount ->
-        [one] Se añadió 1 nueva y se actualizó { $existingCount } replicación existente en "{ $folderName }".
-       *[other] Se añadieron { $newCount } nuevas y se actualizaron { $existingCount } replicaciones existentes en "{ $folderName }".
+        [one] Se añadió 1 nueva y se actualizó { $existingCount } replicación existente en «{ $folderName }».
+       *[other] Se añadieron { $newCount } nuevas y se actualizaron { $existingCount } replicaciones existentes en «{ $folderName }».
     }
 replication-checker-dialog-is-replication-title = Estudio original encontrado
 replication-checker-dialog-is-replication-message =
@@ -135,14 +135,14 @@ replication-checker-readonly-dialog-message =
        *[other] Esta biblioteca es de solo lectura. Encontramos { $itemCount } elemento(s) con { $replicationCount } replicaciones.
     }
 
-    ¿Desea copiar los artículos originales y sus replicaciones a la "carpeta de replicaciones" de su biblioteca personal?
+    ¿Desea copiar los artículos originales y sus replicaciones a la «carpeta de replicaciones» de su biblioteca personal?
 
 ## Shared Group Library Handling
 replication-checker-group-dialog-title = ¿Añadir a la biblioteca de grupo compartida?
 replication-checker-group-dialog-message =
     FLoRA ha encontrado replicaciones o reproducciones para { $itemCount } elemento(s) en la biblioteca de grupo «{ $libraryName }».
 
-    Al añadirlas se crean elementos, notas y etiquetas que verán todos los miembros de este grupo. En su lugar, puedes copiar los artículos originales y sus replicaciones y reproducciones a tu biblioteca personal.
+    Al añadirlas se crean elementos, notas y etiquetas que verán todos los miembros de este grupo. En su lugar, puede copiar los artículos originales y sus replicaciones y reproducciones a su biblioteca personal.
 replication-checker-group-dialog-add-btn = Añadir a la biblioteca de grupo
 replication-checker-group-dialog-copy-btn = Copiar a mi biblioteca
 
@@ -154,14 +154,14 @@ replication-checker-results-total = Total de elementos verificados: { $count }
 replication-checker-results-dois = Elementos con DOI: { $count }
 replication-checker-results-found =
     { $count ->
-        [one] 1 elemento tiene replicaciones, almacenado en "{ $folderName }".
-       *[other] { $count } elementos tienen replicaciones, almacenados en "{ $folderName }".
+        [one] 1 elemento tiene replicaciones, almacenado en «{ $folderName }».
+       *[other] { $count } elementos tienen replicaciones, almacenados en «{ $folderName }».
     }
 replication-checker-results-none = No se encontraron replicaciones.
 replication-checker-results-reproductions-found =
     { $count ->
-        [one] 1 elemento tiene reproducciones, almacenado en "{ $folderName }".
-       *[other] { $count } elementos tienen reproducciones, almacenados en "{ $folderName }".
+        [one] 1 elemento tiene reproducciones, almacenado en «{ $folderName }».
+       *[other] { $count } elementos tienen reproducciones, almacenados en «{ $folderName }».
     }
 replication-checker-results-reproductions-none = No se encontraron reproducciones.
 replication-checker-results-footer = Ver notas para detalles o seleccionar elementos para reverificar.
@@ -205,70 +205,70 @@ replication-checker-prompt-first-run =
 
     ¿Desea analizar su biblioteca en busca de replicaciones ahora?
 
-    • Haga clic en "Aceptar" para comenzar el análisis (esto puede tardar unos minutos)
-    • Haga clic en "Cancelar" para omitir - siempre puede analizar más tarde desde el menú Herramientas
+    • Haga clic en «Aceptar» para comenzar el análisis (esto puede tardar unos minutos)
+    • Haga clic en «Cancelar» para omitir — siempre puede analizar más tarde desde el menú Herramientas
 
 reproduction-checker-readonly-dialog-title = Biblioteca de solo lectura detectada
 reproduction-checker-readonly-dialog-message =
     Esta biblioteca es de solo lectura. Hemos encontrado { $itemCount } elemento(s) con { $reproductionCount } reproducción(es).
 
-    ¿Quieres copiar los artículos originales y sus reproducciones a la carpeta de reproducciones de tu biblioteca personal?
+    ¿Desea copiar los artículos originales y sus reproducciones a la carpeta de reproducciones de su biblioteca personal?
 
 ## Onboarding
 onboarding-check-library-title = Biblioteca, colección o elementos
-onboarding-check-library-body = Usa el menú Herramientas para toda una biblioteca, o haz clic derecho en una colección o elementos.
+onboarding-check-library-body = Use el menú Herramientas para toda una biblioteca, o haga clic derecho en una colección o elementos.
 onboarding-check-auto-title = Comprobaciones automáticas
-onboarding-check-auto-body = Los elementos nuevos se comprueban al añadirlos y tu biblioteca personal según un calendario.
+onboarding-check-auto-body = Los elementos nuevos se comprueban al añadirlos y su biblioteca personal según un calendario.
 onboarding-check-original-title = Añadir original
-onboarding-check-original-body = ¿Guardaste una replicación sin su original? Haz clic derecho para añadir el estudio original.
+onboarding-check-original-body = ¿Guardó una replicación sin su original? Haga clic derecho para añadir el estudio original.
 onboarding-check-ban-title = Bloquear replicación
-onboarding-check-ban-body = Haz clic derecho en una replicación o reproducción no deseada para bloquearla; no volverá a añadirse.
+onboarding-check-ban-body = Haga clic derecho en una replicación o reproducción no deseada para bloquearla; no volverá a añadirse.
 onboarding-results-lead = Lo que crea el plugin va dentro de una colección FLoRA, y cada artículo se explica por sí mismo.
 onboarding-results-collection-title = Una colección FLoRA
 onboarding-results-collection-body = Las replicaciones, reproducciones y originales vinculados tienen cada uno una subcolección.
 onboarding-results-notes-title = Notas
 onboarding-results-notes-body = Las notas de replicaciones y reproducciones encontradas enumeran cada estudio, su resultado y enlaces.
 onboarding-results-tags-title = Etiquetas
-onboarding-results-tags-body = Filtra por el tipo de artículo y por el resultado de sus replicaciones o reproducciones.
+onboarding-results-tags-body = Filtre por el tipo de artículo y por el resultado de sus replicaciones o reproducciones.
 onboarding-results-links-title = Vinculados en ambos sentidos
 onboarding-results-links-body = Los originales y sus replicaciones o reproducciones aparecen como elementos relacionados entre sí.
 onboarding-features-title = Pensado para la forma de trabajar en investigación
 onboarding-features-lead = Algunas cosas más que conviene saber antes de empezar.
 onboarding-features-privacy-title = Privado por diseño
-onboarding-features-privacy-body = Tus DOI no se envían. Solo los 3 primeros caracteres de un código codificado salen de tu ordenador, y la coincidencia es local.
+onboarding-features-privacy-body = Sus DOI no se envían. Solo los 3 primeros caracteres de un código codificado salen de su ordenador, y la coincidencia es local.
 onboarding-features-groups-title = Bibliotecas de grupo compartidas
 onboarding-features-new = Nuevo
-onboarding-features-groups-body = Tú decides en Ajustes: preguntar, añadir siempre o solo etiquetas y notas.
+onboarding-features-groups-body = Decida en Ajustes: preguntar, añadir siempre o solo etiquetas y notas.
 onboarding-features-autocheck-title = Comprobaciones programadas
-onboarding-features-autocheck-body = Diarias, semanales o mensuales, en tu biblioteca personal, en bibliotecas de grupo o en ambas.
+onboarding-features-autocheck-body = Diarias, semanales o mensuales, en su biblioteca personal, en bibliotecas de grupo o en ambas.
 onboarding-features-readonly-title = Bibliotecas de solo lectura
-onboarding-features-readonly-body = El plugin pregunta y luego copia originales y estudios a tu biblioteca personal.
+onboarding-features-readonly-body = El plugin pregunta y luego copia originales y estudios a su biblioteca personal.
 onboarding-features-banned-title = Lista de bloqueos
-onboarding-features-banned-body = Consulta en Ajustes todo lo bloqueado y restáuralo cuando quieras.
-onboarding-features-verdict-title = Lee los informes
-onboarding-features-verdict-body = Las etiquetas muestran lo que concluyeron los autores de la replicación. Una replicación puede fallar por azar, por baja potencia o por sus propios defectos, o porque cambiaron las condiciones, así que consulta el informe antes de juzgar el original.
+onboarding-features-banned-body = Consulte en Ajustes todo lo bloqueado y restáurelo cuando quiera.
+onboarding-features-verdict-title = Lea los informes
+onboarding-features-verdict-body = Las etiquetas muestran lo que concluyeron los autores de la replicación. Una replicación puede fallar por azar, por baja potencia o por sus propios defectos, o porque cambiaron las condiciones, así que consulte el informe antes de juzgar el original.
 onboarding-features-languages-title = { $languageCount } idiomas
 onboarding-features-languages-body = Sigue el idioma de Zotero.
-onboarding-welcome-title = ¿Se ha replicado algo de tu biblioteca?
-onboarding-welcome-lead = Replication Checker compara tu biblioteca con FLoRA, la FORRT Library of Reproduction and Replication Attempts, y muestra qué artículos se han replicado o reproducido.
+onboarding-welcome-title = ¿Se ha replicado algo de su biblioteca?
+onboarding-welcome-lead = Replication Checker compara su biblioteca con FLoRA, la FORRT Library of Reproduction and Replication Attempts, y muestra qué artículos se han replicado o reproducido.
 onboarding-welcome-tags-title = Etiquetas
-onboarding-welcome-tags-body = Comprueba qué artículos tienen replicaciones y cuál fue su resultado.
+onboarding-welcome-tags-body = Compruebe qué artículos tienen replicaciones y cuál fue su resultado.
 onboarding-welcome-notes-title = Notas
 onboarding-welcome-notes-body = Cada artículo encontrado recibe una nota con sus estudios, resultados y enlaces DOI.
 onboarding-welcome-studies-title = Estudios
 onboarding-welcome-studies-body = Las replicaciones y reproducciones se añaden a una sola colección FLoRA.
-onboarding-check-title = Comprueba tanto o tan poco como quieras
-onboarding-check-lead = Ejecuta una comprobación en toda una biblioteca, una colección o unos pocos elementos.
+onboarding-check-title = Compruebe tanto o tan poco como quiera
+onboarding-check-lead = Ejecute una comprobación en toda una biblioteca, una colección o unos pocos elementos.
 onboarding-results-title = Todo queda en un solo lugar
-onboarding-atlas-title = Ve el panorama general
-onboarding-atlas-lead = Editar → Ajustes → Replication Checker muestra recuentos actualizados de FLoRA para cada una de tus bibliotecas.
+onboarding-atlas-title = Vea el panorama general
+onboarding-atlas-lead = Editar → Ajustes → Replication Checker muestra recuentos actualizados de FLoRA para cada una de sus bibliotecas.
 onboarding-atlas-stats-title = Contados por DOI único
 onboarding-atlas-stats-body = Un artículo guardado dos veces cuenta una vez. Los elementos sin DOI utilizable se excluyen.
 onboarding-atlas-open-title = Abrir en FLoRA Atlas
-onboarding-atlas-open-body = Explora tus artículos en el Atlas. La lista está cifrada y el enlace caduca a los 30 días.
-onboarding-scan-title = ¿Listo para analizar tu biblioteca?
-onboarding-scan-lead = El primer análisis puede tardar unos minutos, según el tamaño de tu biblioteca.
-onboarding-scan-note = También puedes analizarla más tarde desde el menú Herramientas y volver a abrir esta guía desde el menú Ayuda.
+onboarding-atlas-open-body = Explore sus artículos en el Atlas. La lista está cifrada y el enlace caduca a los 30 días.
+onboarding-scan-title = ¿Listo para analizar su biblioteca?
+onboarding-scan-lead = El primer análisis puede tardar unos minutos, según el tamaño de su biblioteca.
+onboarding-scan-note = También puede analizarla más tarde desde el menú Herramientas y volver a abrir esta guía desde el menú Ayuda.
 onboarding-btn-next = Siguiente
 onboarding-btn-back = Atrás
 onboarding-btn-skip = Omitir recorrido
@@ -338,7 +338,7 @@ replication-checker-dialog-question-studies = ¿Desea añadir esta información 
 reproduction-checker-dialog-title = Estudios de reproducción encontrados
 reproduction-checker-dialog-intro =
     Estudios de reproducción encontrados para:
-    "{ $title }"
+    «{ $title }»
 reproduction-checker-dialog-count =
     { $count ->
         [one] Se encontró 1 reproducción:
@@ -355,7 +355,7 @@ reproduction-checker-dialog-more =
     }
 reproduction-checker-dialog-question = ¿Desea añadir información en el/los estudio/s de reproducción encontrados?
 reproduction-checker-dialog-progress-title = Información de reproducción añadida
-reproduction-checker-dialog-progress-line = Información de reproducción añadida a "{ $title }"
+reproduction-checker-dialog-progress-line = Información de reproducción añadida a «{ $title }»
 
 ## Reproduction Feature - Progress
 reproduction-checker-progress-reproductions-found =
@@ -382,13 +382,13 @@ pref-originals-reproduction-folder-title = Carpeta de originales (vinculada a re
 ## Collection Names
 pref-root-folder-title = Colección principal FLoRA
 pref-collections-title = Nombres de colecciones FLoRA
-pref-collections-description = Haz clic en el lápiz para renombrar una colección y en la marca para guardar. Las colecciones se renombran al momento y todos los elementos siguen en su sitio.
+pref-collections-description = Haga clic en el lápiz para renombrar una colección y en la marca para guardar. Las colecciones se renombran al momento y todos los elementos siguen en su sitio.
 pref-collections-edit = Renombrar
 pref-collections-save = Guardar
 pref-collections-cancel = Cancelar
-pref-collections-error-empty = Escribe un nombre.
+pref-collections-error-empty = Escriba un nombre.
 pref-collections-error-duplicate = Otra colección FLoRA ya usa este nombre.
-pref-collections-error-save = No se pudo renombrar la colección. Inténtalo de nuevo.
+pref-collections-error-save = No se pudo renombrar la colección. Inténtelo de nuevo.
 pref-autocheck-libraries-title = Bibliotecas incluidas en las comprobaciones programadas
 pref-autocheck-libraries-personal = Solo la biblioteca personal (recomendado)
 pref-autocheck-libraries-groups = Solo bibliotecas de grupo
@@ -398,7 +398,7 @@ pref-group-add-title = Añadir elementos a bibliotecas de grupo
 pref-group-add-ask = Preguntar cada vez (recomendado)
 pref-group-add-always = Añadir siempre los elementos
 pref-group-add-tags = Añadir solo etiquetas y notas, sin elementos nuevos
-pref-group-add-hint = Se aplica a las bibliotecas de grupo que puedes editar. En las de solo lectura, el plugin siempre pregunta antes de copiar a tu biblioteca personal.
+pref-group-add-hint = Se aplica a las bibliotecas de grupo que puede editar. En las de solo lectura, el plugin siempre pregunta antes de copiar a su biblioteca personal.
 
 ## Stats Pane
 pref-stats-title = Sus estadísticas de FLoRA
