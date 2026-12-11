@@ -32,7 +32,7 @@ replication-checker-alert-no-collection = Veuillez sélectionner une collection 
 replication-checker-alert-no-originals-available = Aucune étude originale disponible pour cette réplication.
 replication-checker-alert-no-doi = Le document sélectionné n'a pas de DOI.
 replication-checker-add-original-success = « { $title } » ajouté avec succès dans « { $folderName } ».
-replication-checker-add-original-exists = « { $title } » est déjà dans votre bibliothèque — marqueurs, notes et relations mis à jour dans « { $folderName } ».
+replication-checker-add-original-exists = « { $title } » est déjà dans votre bibliothèque – marqueurs, notes et relations mis à jour dans « { $folderName } ».
 replication-checker-add-original-add-all-btn = Ajouter tous les originaux
 replication-checker-add-original-confirm =
     { $count ->
@@ -52,17 +52,17 @@ replication-checker-add-original-batch-new-only =
     }
 replication-checker-add-original-batch-exists-only =
     { $count ->
-        [one] 1 étude originale déjà dans votre bibliothèque — marqueurs, notes et relations mis à jour dans « { $folderName } ».
-       *[other] { $count } études originales déjà dans votre bibliothèque — marqueurs, notes et relations mis à jour dans « { $folderName } ».
+        [one] 1 étude originale déjà dans votre bibliothèque – marqueurs, notes et relations mis à jour dans « { $folderName } ».
+       *[other] { $count } études originales déjà dans votre bibliothèque – marqueurs, notes et relations mis à jour dans « { $folderName } ».
     }
-replication-checker-error-title = Replication Checker — Erreur
-replication-checker-error-api = Impossible de récupérer les données depuis l'API — vérifiez votre connexion Internet ou réessayez plus tard.
+replication-checker-error-title = Replication Checker – Erreur
+replication-checker-error-api = Impossible de récupérer les données depuis l'API – vérifiez votre connexion Internet ou réessayez plus tard.
 replication-checker-error-body =
     Échec de la vérification de { $target } pour les réplications :
 
     { $details }
 
-    Impossible de récupérer les données depuis l'API — vérifiez votre connexion Internet ou réessayez plus tard.
+    Impossible de récupérer les données depuis l'API – vérifiez votre connexion Internet ou réessayez plus tard.
 replication-checker-target-library = la bibliothèque actuelle
 replication-checker-target-selected = les documents sélectionnés
 replication-checker-target-collection = la collection sélectionnée
@@ -112,8 +112,8 @@ replication-checker-notif-replication-new =
     }
 replication-checker-notif-replication-exists =
     { $count ->
-        [one] 1 réplication déjà dans votre bibliothèque — marqueurs, notes et relations mis à jour dans « { $folderName } ».
-       *[other] { $count } réplications déjà dans votre bibliothèque — marqueurs, notes et relations mis à jour dans « { $folderName } ».
+        [one] 1 réplication déjà dans votre bibliothèque – marqueurs, notes et relations mis à jour dans « { $folderName } ».
+       *[other] { $count } réplications déjà dans votre bibliothèque – marqueurs, notes et relations mis à jour dans « { $folderName } ».
     }
 replication-checker-notif-replication-mixed =
     { $newCount ->
@@ -206,7 +206,7 @@ replication-checker-prompt-first-run =
     Souhaitez-vous analyser votre bibliothèque pour les réplications maintenant ?
 
     • Cliquez sur « OK » pour commencer l'analyse (cela peut prendre quelques minutes)
-    • Cliquez sur « Annuler » pour ignorer — vous pouvez toujours analyser plus tard depuis le menu Outils
+    • Cliquez sur « Annuler » pour ignorer – vous pouvez toujours analyser plus tard depuis le menu Outils
 
 reproduction-checker-readonly-dialog-title = Bibliothèque en lecture seule détectée
 reproduction-checker-readonly-dialog-message =

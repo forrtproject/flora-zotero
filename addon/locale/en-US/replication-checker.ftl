@@ -32,7 +32,7 @@ replication-checker-alert-no-collection = Please select a collection before runn
 replication-checker-alert-no-originals-available = No original studies available for this replication.
 replication-checker-alert-no-doi = Selected item has no DOI.
 replication-checker-add-original-success = Successfully added "{ $title }" to "{ $folderName }".
-replication-checker-add-original-exists = "{ $title }" is already in your library — tags, notes, and relationships have been updated in "{ $folderName }".
+replication-checker-add-original-exists = "{ $title }" is already in your library – tags, notes, and relationships have been updated in "{ $folderName }".
 replication-checker-add-original-confirm =
     { $count ->
         [one] Found 1 original article for this replication. Please select which originals you would like to add to your library.
@@ -52,17 +52,17 @@ replication-checker-add-original-batch-new-only =
     }
 replication-checker-add-original-batch-exists-only =
     { $count ->
-        [one] 1 original article already in your library — tags, notes, and relationships updated in "{ $folderName }".
-       *[other] { $count } original articles already in your library — tags, notes, and relationships updated in "{ $folderName }".
+        [one] 1 original article already in your library – tags, notes, and relationships updated in "{ $folderName }".
+       *[other] { $count } original articles already in your library – tags, notes, and relationships updated in "{ $folderName }".
     }
-replication-checker-error-title = Replication Checker - Error
-replication-checker-error-api = Could not retrieve data from API - check your internet connection or retry again later.
+replication-checker-error-title = Replication Checker – Error
+replication-checker-error-api = Could not retrieve data from API – check your internet connection or retry again later.
 replication-checker-error-body =
     Failed to check { $target } for replications:
 
     { $details }
 
-    Could not retrieve data from API - check your internet connection or retry again later.
+    Could not retrieve data from API – check your internet connection or retry again later.
 replication-checker-target-library = the current library
 replication-checker-target-selected = the selected items
 replication-checker-target-collection = the selected collection
@@ -117,8 +117,8 @@ replication-checker-notif-replication-new =
     }
 replication-checker-notif-replication-exists =
     { $count ->
-        [one] 1 replication already in your library — tags, notes, and relationships updated in "{ $folderName }".
-       *[other] { $count } replications already in your library — tags, notes, and relationships updated in "{ $folderName }".
+        [one] 1 replication already in your library – tags, notes, and relationships updated in "{ $folderName }".
+       *[other] { $count } replications already in your library – tags, notes, and relationships updated in "{ $folderName }".
     }
 replication-checker-notif-replication-mixed =
     { $newCount ->
@@ -281,7 +281,7 @@ replication-checker-prompt-first-run =
     Would you like to scan your library for replications now?
 
     • Click "OK" to start scanning (this may take a few minutes)
-    • Click "Cancel" to skip - you can always scan later from Tools menu
+    • Click "Cancel" to skip – you can always scan later from Tools menu
 
 ## Reproduction Feature - Menu Items
 reproduction-checker-context-menu-ban = Ban Reproduction
@@ -414,13 +414,13 @@ pref-stats-view-flora = View FLoRA Database →
 pref-stats-library = Library:
 pref-stats-no-doi-note =
     { $count ->
-        [one] 1 tracked item has no usable DOI — it is not counted above and is not sent to the Atlas
-       *[other] { $count } tracked items have no usable DOI — they are not counted above and are not sent to the Atlas
+        [one] 1 tracked item has no usable DOI – it is not counted above and is not sent to the Atlas
+       *[other] { $count } tracked items have no usable DOI – they are not counted above and are not sent to the Atlas
     }
 pref-stats-atlas-clipboard =
     { $count ->
-        [one] 1 DOI copied — paste it into the Atlas DOI search field
-       *[other] { $count } DOIs copied — paste them into the Atlas DOI search field
+        [one] 1 DOI copied – paste it into the Atlas DOI search field
+       *[other] { $count } DOIs copied – paste them into the Atlas DOI search field
     }
 
 pref-blacklist-title = Banned Replications
