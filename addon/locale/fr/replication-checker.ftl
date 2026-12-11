@@ -55,14 +55,14 @@ replication-checker-add-original-batch-exists-only =
         [one] 1 étude originale déjà dans votre bibliothèque — marqueurs, notes et relations mis à jour dans « { $folderName } ».
        *[other] { $count } études originales déjà dans votre bibliothèque — marqueurs, notes et relations mis à jour dans « { $folderName } ».
     }
-replication-checker-error-title = Replication Checker - Erreur
-replication-checker-error-api = Impossible de récupérer les données depuis l'API - vérifiez votre connexion Internet ou réessayez plus tard.
+replication-checker-error-title = Replication Checker — Erreur
+replication-checker-error-api = Impossible de récupérer les données depuis l'API — vérifiez votre connexion Internet ou réessayez plus tard.
 replication-checker-error-body =
     Échec de la vérification de { $target } pour les réplications :
 
     { $details }
 
-    Impossible de récupérer les données depuis l'API - vérifiez votre connexion Internet ou réessayez plus tard.
+    Impossible de récupérer les données depuis l'API — vérifiez votre connexion Internet ou réessayez plus tard.
 replication-checker-target-library = la bibliothèque actuelle
 replication-checker-target-selected = les documents sélectionnés
 replication-checker-target-collection = la collection sélectionnée

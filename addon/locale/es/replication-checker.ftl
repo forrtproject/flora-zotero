@@ -28,7 +28,7 @@ replication-checker-progress-copying-readonly = Copiando elementos de la bibliot
 ## Alerts
 replication-checker-alert-title = Zotero Replication Checker
 replication-checker-alert-no-dois-selected = No se encontraron DOI en los elementos seleccionados.
-replication-checker-alert-no-collection = Por favor seleccione una colección antes de ejecutar esta verificación.
+replication-checker-alert-no-collection = Por favor, seleccione una colección antes de ejecutar esta verificación.
 replication-checker-alert-no-originals-available = No hay estudios originales disponibles para esta replicación.
 replication-checker-alert-no-doi = El elemento seleccionado no tiene DOI.
 replication-checker-add-original-success = «{ $title }» añadido con éxito a «{ $folderName }».
@@ -55,14 +55,14 @@ replication-checker-add-original-batch-exists-only =
         [one] 1 estudio original ya en su biblioteca — etiquetas, notas y relaciones actualizadas en «{ $folderName }».
        *[other] { $count } estudios originales ya en su biblioteca — etiquetas, notas y relaciones actualizadas en «{ $folderName }».
     }
-replication-checker-error-title = Replication Checker - Error
-replication-checker-error-api = No se pudieron recuperar datos de la API - verifique su conexión a Internet o inténtelo de nuevo más tarde.
+replication-checker-error-title = Replication Checker — Error
+replication-checker-error-api = No se pudieron recuperar datos de la API — verifique su conexión a Internet o inténtelo de nuevo más tarde.
 replication-checker-error-body =
     Error al verificar { $target } para replicaciones:
 
     { $details }
 
-    No se pudieron recuperar datos de la API - verifique su conexión a Internet o inténtelo de nuevo más tarde.
+    No se pudieron recuperar datos de la API — verifique su conexión a Internet o inténtelo de nuevo más tarde.
 replication-checker-target-library = la biblioteca actual
 replication-checker-target-selected = los elementos seleccionados
 replication-checker-target-collection = la colección seleccionada
@@ -183,8 +183,8 @@ replication-checker-tag-in-flora = En FLoRA
 replication-checker-note-title = Replicaciones encontradas
 replication-checker-note-warning = Esta nota es generada automáticamente. Si la edita, se creará una nueva nota en la próxima verificación y esta versión se conservará tal cual.
 replication-checker-note-intro = Este estudio ha sido replicado:
-replication-checker-note-feedback = ¿Encontró útil este resultado? Proporcione comentarios <a href="{ $url }" target="_blank">aquí</a>!
-replication-checker-note-data-issues = ¿Encontró algún problema en los datos? Por favor repórtelo <a href="{ $url }" target="_blank">aquí</a>!
+replication-checker-note-feedback = ¿Encontró útil este resultado? ¡Proporcione comentarios <a href="{ $url }" target="_blank">aquí</a>!
+replication-checker-note-data-issues = ¿Encontró algún problema en los datos? ¡Por favor, repórtelo <a href="{ $url }" target="_blank">aquí</a>!
 replication-checker-note-footer = Generado por Zotero Replication Checker usando FLoRA (FORRT Library of Reproduction and Replication Attempts)
 
 ## Replication Item Details
@@ -300,8 +300,8 @@ reproduction-checker-tag-multiple-originals = Reproducción: Múltiples original
 reproduction-checker-note-title = Reproducciones encontradas
 reproduction-checker-note-warning = Esta nota es generada automáticamente. Si la edita, se creará una nueva nota en la próxima verificación y esta versión se conservará tal cual.
 reproduction-checker-note-intro = Este estudio ha sido reproducido:
-reproduction-checker-note-feedback = ¿Encontró útil este resultado? Proporcione comentarios <a href="{ $url }" target="_blank">aquí</a>!
-reproduction-checker-note-data-issues = ¿Encontró algún problema en los datos? Por favor repórtelo <a href="{ $url }" target="_blank">aquí</a>!
+reproduction-checker-note-feedback = ¿Encontró útil este resultado? ¡Proporcione comentarios <a href="{ $url }" target="_blank">aquí</a>!
+reproduction-checker-note-data-issues = ¿Encontró algún problema en los datos? ¡Por favor, repórtelo <a href="{ $url }" target="_blank">aquí</a>!
 reproduction-checker-note-footer = Generado por Zotero Replication Checker usando FLoRA (FORRT Library of Reproduction and Replication Attempts)
 
 ## Reproduction Feature - Item Details

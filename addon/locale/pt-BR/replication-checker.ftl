@@ -55,14 +55,14 @@ replication-checker-add-original-batch-exists-only =
         [one] 1 estudo original já em sua biblioteca — etiquetas, notas e relações atualizadas em “{ $folderName }”.
        *[other] { $count } estudos originais já em sua biblioteca — etiquetas, notas e relações atualizadas em “{ $folderName }”.
     }
-replication-checker-error-title = Replication Checker - Erro
-replication-checker-error-api = Não foi possível recuperar dados da API - verifique sua conexão com a Internet ou tente novamente mais tarde.
+replication-checker-error-title = Replication Checker — Erro
+replication-checker-error-api = Não foi possível recuperar dados da API — verifique sua conexão com a Internet ou tente novamente mais tarde.
 replication-checker-error-body =
     Falha ao verificar { $target } para replicações:
 
     { $details }
 
-    Não foi possível recuperar dados da API - verifique sua conexão com a Internet ou tente novamente mais tarde.
+    Não foi possível recuperar dados da API — verifique sua conexão com a Internet ou tente novamente mais tarde.
 replication-checker-target-library = a biblioteca atual
 replication-checker-target-selected = os itens selecionados
 replication-checker-target-collection = a coleção selecionada
