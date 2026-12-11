@@ -227,7 +227,7 @@ onboarding-results-lead = 插件创建的所有内容都放在一个 FLoRA 分�
 onboarding-results-collection-title = 一个 FLoRA 分类
 onboarding-results-collection-body = 重复研究、复现研究和关联的原始文献各有一个子分类。
 onboarding-results-notes-title = 笔记
-onboarding-results-notes-body = “找到重复研究”和“找到重复实验”这两条笔记会列出每项研究及其结果和链接。
+onboarding-results-notes-body = “找到重复研究”和“找到复现研究”这两条笔记会列出每项研究及其结果和链接。
 onboarding-results-tags-title = 标签
 onboarding-results-tags-body = 按论文的类型以及重复或复现的结果进行筛选。
 onboarding-results-links-title = 双向关联
@@ -283,21 +283,21 @@ reproduction-checker-context-menu-ban = 屏蔽复现研究
 
 ## Reproduction Feature - Tags
 reproduction-checker-tag = 已被复现
-reproduction-checker-tag-is-reproduction = 是重复实验
+reproduction-checker-tag-is-reproduction = 是复现研究
 reproduction-checker-tag-added-by-checker = 由 Replication Checker 添加
 reproduction-checker-tag-readonly-origin = 原始文献在只读文献库中
 
 ## Reproduction Feature - Outcome Tags
-reproduction-checker-tag-outcome-cs-robust = 重复实验：计算成功，结果稳健
-reproduction-checker-tag-outcome-cs-challenges = 重复实验：计算成功，稳健性存在挑战
-reproduction-checker-tag-outcome-cs-not-checked = 重复实验：计算成功，稳健性未检查
-reproduction-checker-tag-outcome-ci-robust = 重复实验：存在计算问题，结果稳健
-reproduction-checker-tag-outcome-ci-challenges = 重复实验：存在计算问题，稳健性存在挑战
-reproduction-checker-tag-outcome-ci-not-checked = 重复实验：存在计算问题，稳健性未检查
-reproduction-checker-tag-multiple-originals = 重复实验：多篇原始文献
+reproduction-checker-tag-outcome-cs-robust = 复现研究：计算成功，结果稳健
+reproduction-checker-tag-outcome-cs-challenges = 复现研究：计算成功，稳健性存在挑战
+reproduction-checker-tag-outcome-cs-not-checked = 复现研究：计算成功，稳健性未检查
+reproduction-checker-tag-outcome-ci-robust = 复现研究：存在计算问题，结果稳健
+reproduction-checker-tag-outcome-ci-challenges = 复现研究：存在计算问题，稳健性存在挑战
+reproduction-checker-tag-outcome-ci-not-checked = 复现研究：存在计算问题，稳健性未检查
+reproduction-checker-tag-multiple-originals = 复现研究：多篇原始文献
 
 ## Reproduction Feature - Note Template
-reproduction-checker-note-title = 找到重复实验
+reproduction-checker-note-title = 找到复现研究
 reproduction-checker-note-warning = 此笔记为自动生成。如果您对其进行编辑，下次检查时将创建新笔记，本版本将保持原样。
 reproduction-checker-note-intro = 本研究已有以下复现研究：
 reproduction-checker-note-feedback = 您觉得此结果有用吗？请在<a href="{ $url }" target="_blank">此处</a>提供反馈！

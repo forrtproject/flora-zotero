@@ -5,6 +5,8 @@ import {
   LEGACY_LOCALIZED_TAG_VALUES,
   TAG_HAS_BEEN_REPLICATED,
   TAG_IS_REPLICATION,
+  TAG_IS_REPRODUCTION,
+  TAG_REPRO_CS_ROBUST,
   itemHasTag,
   migrateLegacyTags,
 } from "../../src/utils/tags";
@@ -66,123 +68,250 @@ function fakeLibraries(
   return renames;
 }
 
-describe("Legacy Korean tags and note headings", function () {
-  let ko: Record<string, string>;
+describe("Legacy translated tags and note headings", function () {
+  describe("Legacy Korean tags and note headings", function () {
+    let ko: Record<string, string>;
 
-  before(function () {
-    ko = loadFtl("ko");
-  });
-
-  afterEach(function () {
-    delete Z.locale;
-    delete Z.ReplicationChecker;
-    delete Z.Libraries;
-    delete Z.Tags;
-  });
-
-  it("each legacy tag's current value matches ko.ftl and differs from the old one", function () {
-    for (const [key, { old, current }] of Object.entries(
-      LEGACY_LOCALIZED_TAG_VALUES.ko,
-    )) {
-      assert.equal(ko[key], current, key);
-      assert.notEqual(old, current, key);
-    }
-  });
-
-  it("each legacy note title differs from the current ko.ftl title", function () {
-    for (const [key, old] of Object.entries(LEGACY_LOCALIZED_NOTE_TITLES.ko)) {
-      assert.ok(ko[key], key);
-      assert.notEqual(ko[key], old, key);
-    }
-  });
-
-  it("itemHasTag recognises current, legacy Korean and English values", function () {
-    useLocale("ko-KR", ko);
-    assert.isTrue(itemHasTag(fakeItem(["반복 연구임"]), TAG_IS_REPLICATION));
-    assert.isTrue(itemHasTag(fakeItem(["복제 연구임"]), TAG_IS_REPLICATION));
-    assert.isTrue(itemHasTag(fakeItem(["Is Replication"]), TAG_IS_REPLICATION));
-    assert.isTrue(itemHasTag(fakeItem(["복제됨"]), TAG_HAS_BEEN_REPLICATED));
-    assert.isFalse(itemHasTag(fakeItem(["재현 연구임"]), TAG_IS_REPLICATION));
-  });
-
-  it("ignores legacy Korean values in other UI languages", function () {
-    useLocale("en-US", null);
-    assert.isFalse(itemHasTag(fakeItem(["복제 연구임"]), TAG_IS_REPLICATION));
-  });
-
-  it("recognises old Korean note headings", function () {
-    useLocale("ko", ko);
-    const key = "replication-checker-note-title";
-    const eng = "Replications Found";
-    assert.isTrue(
-      startsWithPluginNoteHeading("<h2>반복 연구 발견</h2><ul></ul>", key, eng),
-    );
-    assert.isTrue(
-      startsWithPluginNoteHeading("<h2>복제 연구 발견</h2><ul></ul>", key, eng),
-    );
-    assert.isTrue(
-      startsWithPluginNoteHeading(
-        "<h2>Replications Found</h2><ul></ul>",
-        key,
-        eng,
-      ),
-    );
-    assert.isFalse(startsWithPluginNoteHeading("<h2>내 노트</h2>", key, eng));
-  });
-
-  it("renames each old tag once, only in editable libraries that use it", async function () {
-    useLocale("ko-KR", ko);
-    const renames = fakeLibraries(
-      [
-        { libraryID: 1, editable: true },
-        { libraryID: 2, editable: true, libraryType: "group" },
-        { libraryID: 3, editable: false, libraryType: "group" },
-      ],
-      {
-        1: { 복제됨: [10, 11], "복제 연구: 혼합": [12] },
-        2: { "재현 연구: 계산 성공, 견고": [20] },
-        3: { 복제됨: [30] },
-      },
-    );
-    await migrateLegacyTags();
-    assert.sameDeepMembers(renames, [
-      [1, "복제됨", "반복 검증됨"],
-      [1, "복제 연구: 혼합", "반복 연구: 혼재"],
-      [2, "재현 연구: 계산 성공, 견고", "재현 연구: 계산 성공, 강건"],
-    ]);
-    assert.equal(Z.Prefs.get("replication-checker.tagMigration.ko"), 1);
-
-    renames.length = 0;
-    await migrateLegacyTags();
-    assert.deepEqual(renames, [], "runs only once");
-  });
-
-  it("does nothing, and stays pending, when Korean strings did not load", async function () {
-    useLocale("ko-KR", null); // getString() falls back to English
-    const renames = fakeLibraries([{ libraryID: 1, editable: true }], {
-      1: { 복제됨: [10] },
+    before(function () {
+      ko = loadFtl("ko");
     });
-    await migrateLegacyTags();
-    assert.deepEqual(renames, []);
-    assert.isUndefined(Z.Prefs.get("replication-checker.tagMigration.ko"));
-  });
 
-  it("stays pending when a library fails, so it retries next start", async function () {
-    useLocale("ko-KR", ko);
-    fakeLibraries([{ libraryID: 1, editable: true }], { 1: { 복제됨: [10] } });
-    Z.Tags.rename = async () => {
-      throw new Error("locked");
-    };
-    await migrateLegacyTags();
-    assert.isUndefined(Z.Prefs.get("replication-checker.tagMigration.ko"));
-  });
-
-  it("does nothing in a UI language without legacy tags", async function () {
-    useLocale("de-DE", null);
-    const renames = fakeLibraries([{ libraryID: 1, editable: true }], {
-      1: { 복제됨: [10] },
+    afterEach(function () {
+      delete Z.locale;
+      delete Z.ReplicationChecker;
+      delete Z.Libraries;
+      delete Z.Tags;
     });
-    await migrateLegacyTags();
-    assert.deepEqual(renames, []);
+
+    it("each legacy tag's current value matches ko.ftl and differs from the old one", function () {
+      for (const [key, { old, current }] of Object.entries(
+        LEGACY_LOCALIZED_TAG_VALUES.ko,
+      )) {
+        assert.equal(ko[key], current, key);
+        assert.notEqual(old, current, key);
+      }
+    });
+
+    it("each legacy note title differs from the current ko.ftl title", function () {
+      for (const [key, old] of Object.entries(
+        LEGACY_LOCALIZED_NOTE_TITLES.ko,
+      )) {
+        assert.ok(ko[key], key);
+        assert.notEqual(ko[key], old, key);
+      }
+    });
+
+    it("itemHasTag recognises current, legacy Korean and English values", function () {
+      useLocale("ko-KR", ko);
+      assert.isTrue(itemHasTag(fakeItem(["반복 연구임"]), TAG_IS_REPLICATION));
+      assert.isTrue(itemHasTag(fakeItem(["복제 연구임"]), TAG_IS_REPLICATION));
+      assert.isTrue(
+        itemHasTag(fakeItem(["Is Replication"]), TAG_IS_REPLICATION),
+      );
+      assert.isTrue(itemHasTag(fakeItem(["복제됨"]), TAG_HAS_BEEN_REPLICATED));
+      assert.isFalse(itemHasTag(fakeItem(["재현 연구임"]), TAG_IS_REPLICATION));
+    });
+
+    it("ignores legacy Korean values in other UI languages", function () {
+      useLocale("en-US", null);
+      assert.isFalse(itemHasTag(fakeItem(["복제 연구임"]), TAG_IS_REPLICATION));
+    });
+
+    it("recognises old Korean note headings", function () {
+      useLocale("ko", ko);
+      const key = "replication-checker-note-title";
+      const eng = "Replications Found";
+      assert.isTrue(
+        startsWithPluginNoteHeading(
+          "<h2>반복 연구 발견</h2><ul></ul>",
+          key,
+          eng,
+        ),
+      );
+      assert.isTrue(
+        startsWithPluginNoteHeading(
+          "<h2>복제 연구 발견</h2><ul></ul>",
+          key,
+          eng,
+        ),
+      );
+      assert.isTrue(
+        startsWithPluginNoteHeading(
+          "<h2>Replications Found</h2><ul></ul>",
+          key,
+          eng,
+        ),
+      );
+      assert.isFalse(startsWithPluginNoteHeading("<h2>내 노트</h2>", key, eng));
+    });
+
+    it("renames each old tag once, only in editable libraries that use it", async function () {
+      useLocale("ko-KR", ko);
+      const renames = fakeLibraries(
+        [
+          { libraryID: 1, editable: true },
+          { libraryID: 2, editable: true, libraryType: "group" },
+          { libraryID: 3, editable: false, libraryType: "group" },
+        ],
+        {
+          1: { 복제됨: [10, 11], "복제 연구: 혼합": [12] },
+          2: { "재현 연구: 계산 성공, 견고": [20] },
+          3: { 복제됨: [30] },
+        },
+      );
+      await migrateLegacyTags();
+      assert.sameDeepMembers(renames, [
+        [1, "복제됨", "반복 검증됨"],
+        [1, "복제 연구: 혼합", "반복 연구: 혼재"],
+        [2, "재현 연구: 계산 성공, 견고", "재현 연구: 계산 성공, 강건"],
+      ]);
+      assert.equal(Z.Prefs.get("replication-checker.tagMigration.ko"), 1);
+
+      renames.length = 0;
+      await migrateLegacyTags();
+      assert.deepEqual(renames, [], "runs only once");
+    });
+
+    it("does nothing, and stays pending, when Korean strings did not load", async function () {
+      useLocale("ko-KR", null); // getString() falls back to English
+      const renames = fakeLibraries([{ libraryID: 1, editable: true }], {
+        1: { 복제됨: [10] },
+      });
+      await migrateLegacyTags();
+      assert.deepEqual(renames, []);
+      assert.isUndefined(Z.Prefs.get("replication-checker.tagMigration.ko"));
+    });
+
+    it("stays pending when a library fails, so it retries next start", async function () {
+      useLocale("ko-KR", ko);
+      fakeLibraries([{ libraryID: 1, editable: true }], {
+        1: { 복제됨: [10] },
+      });
+      Z.Tags.rename = async () => {
+        throw new Error("locked");
+      };
+      await migrateLegacyTags();
+      assert.isUndefined(Z.Prefs.get("replication-checker.tagMigration.ko"));
+    });
+
+    it("does nothing in a UI language without legacy tags", async function () {
+      useLocale("de-DE", null);
+      const renames = fakeLibraries([{ libraryID: 1, editable: true }], {
+        1: { 복제됨: [10] },
+      });
+      await migrateLegacyTags();
+      assert.deepEqual(renames, []);
+    });
+  });
+
+  describe("Legacy Simplified Chinese reproduction tags and note heading", function () {
+    let zh: Record<string, string>;
+
+    before(function () {
+      zh = loadFtl("zh-CN");
+    });
+
+    afterEach(function () {
+      delete Z.locale;
+      delete Z.ReplicationChecker;
+      delete Z.Libraries;
+      delete Z.Tags;
+    });
+
+    it("each legacy tag's current value matches zh-CN.ftl and differs from the old one", function () {
+      for (const [key, { old, current }] of Object.entries(
+        LEGACY_LOCALIZED_TAG_VALUES.zh,
+      )) {
+        assert.equal(zh[key], current, key);
+        assert.notEqual(old, current, key);
+      }
+    });
+
+    it("no current zh-CN tag or note title still says 重复实验", function () {
+      for (const [key, value] of Object.entries(zh))
+        if (/-tag(-|$)|-note-title$/.test(key))
+          assert.notInclude(value, "重复实验", key);
+    });
+
+    it("each legacy note title differs from the current zh-CN.ftl title", function () {
+      for (const [key, old] of Object.entries(
+        LEGACY_LOCALIZED_NOTE_TITLES.zh,
+      )) {
+        assert.ok(zh[key], key);
+        assert.notEqual(zh[key], old, key);
+      }
+    });
+
+    it("itemHasTag recognises current, legacy Chinese and English values", function () {
+      useLocale("zh-CN", zh);
+      assert.isTrue(itemHasTag(fakeItem(["是复现研究"]), TAG_IS_REPRODUCTION));
+      assert.isTrue(itemHasTag(fakeItem(["是重复实验"]), TAG_IS_REPRODUCTION));
+      assert.isTrue(
+        itemHasTag(fakeItem(["Is Reproduction"]), TAG_IS_REPRODUCTION),
+      );
+      assert.isTrue(
+        itemHasTag(
+          fakeItem(["重复实验：计算成功，结果稳健"]),
+          TAG_REPRO_CS_ROBUST,
+        ),
+      );
+      assert.isFalse(itemHasTag(fakeItem(["是重复研究"]), TAG_IS_REPRODUCTION));
+    });
+
+    it("recognises the old Chinese reproduction note heading", function () {
+      useLocale("zh-CN", zh);
+      const key = "reproduction-checker-note-title";
+      const eng = "Reproductions Found";
+      assert.isTrue(
+        startsWithPluginNoteHeading("<h2>找到复现研究</h2><ul></ul>", key, eng),
+      );
+      assert.isTrue(
+        startsWithPluginNoteHeading("<h2>找到重复实验</h2><ul></ul>", key, eng),
+      );
+      assert.isTrue(
+        startsWithPluginNoteHeading(
+          "<h2>Reproductions Found</h2><ul></ul>",
+          key,
+          eng,
+        ),
+      );
+      assert.isFalse(
+        startsWithPluginNoteHeading("<h2>找到重复研究</h2><ul></ul>", key, eng),
+      );
+    });
+
+    it("renames old Chinese tags once, only in editable libraries", async function () {
+      useLocale("zh-CN", zh);
+      const renames = fakeLibraries(
+        [
+          { libraryID: 1, editable: true },
+          { libraryID: 2, editable: false, libraryType: "group" },
+        ],
+        {
+          1: {
+            是重复实验: [10],
+            "重复实验：多篇原始文献": [11],
+            已被复现: [12],
+          },
+          2: { 是重复实验: [20] },
+        },
+      );
+      await migrateLegacyTags();
+      assert.sameDeepMembers(renames, [
+        [1, "是重复实验", "是复现研究"],
+        [1, "重复实验：多篇原始文献", "复现研究：多篇原始文献"],
+      ]);
+      assert.equal(Z.Prefs.get("replication-checker.tagMigration.zh"), 1);
+    });
+
+    it("does nothing, and stays pending, when Chinese strings did not load", async function () {
+      useLocale("zh-CN", null);
+      const renames = fakeLibraries([{ libraryID: 1, editable: true }], {
+        1: { 是重复实验: [10] },
+      });
+      await migrateLegacyTags();
+      assert.deepEqual(renames, []);
+      assert.isUndefined(Z.Prefs.get("replication-checker.tagMigration.zh"));
+    });
   });
 });

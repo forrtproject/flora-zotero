@@ -102,6 +102,18 @@ export const LEGACY_LOCALIZED_TAG_VALUES: Record<
     [TAG_REPRO_CI_CHALLENGES]: { old: "재현 연구: 계산 문제, 견고성 문제", current: "재현 연구: 계산 문제, 강건성 문제" },
     [TAG_REPRO_CI_NOT_CHECKED]: { old: "재현 연구: 계산 문제, 견고성 미확인", current: "재현 연구: 계산 문제, 강건성 미확인" },
   },
+  // Simplified Chinese before v0.1.16: reproductions were tagged 重复实验
+  // ("repeated experiment", i.e. a replication) and became 复现研究.
+  zh: {
+    [TAG_IS_REPRODUCTION]: { old: "是重复实验", current: "是复现研究" },
+    [TAG_REPRO_CS_ROBUST]: { old: "重复实验：计算成功，结果稳健", current: "复现研究：计算成功，结果稳健" },
+    [TAG_REPRO_CS_CHALLENGES]: { old: "重复实验：计算成功，稳健性存在挑战", current: "复现研究：计算成功，稳健性存在挑战" },
+    [TAG_REPRO_CS_NOT_CHECKED]: { old: "重复实验：计算成功，稳健性未检查", current: "复现研究：计算成功，稳健性未检查" },
+    [TAG_REPRO_CI_ROBUST]: { old: "重复实验：存在计算问题，结果稳健", current: "复现研究：存在计算问题，结果稳健" },
+    [TAG_REPRO_CI_CHALLENGES]: { old: "重复实验：存在计算问题，稳健性存在挑战", current: "复现研究：存在计算问题，稳健性存在挑战" },
+    [TAG_REPRO_CI_NOT_CHECKED]: { old: "重复实验：存在计算问题，稳健性未检查", current: "复现研究：存在计算问题，稳健性未检查" },
+    [TAG_REPRODUCTION_MULTIPLE_ORIGINALS]: { old: "重复实验：多篇原始文献", current: "复现研究：多篇原始文献" },
+  },
 };
 
 /** Base language of Zotero's UI, e.g. "ko" for "ko-KR". */
