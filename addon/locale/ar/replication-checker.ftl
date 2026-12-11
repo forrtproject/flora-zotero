@@ -13,15 +13,26 @@ replication-checker-progress-checking-library = جارٍ البحث عن درا�
 replication-checker-progress-checking-collection = جارٍ البحث عن دراسات التكرار في المجموعة
 replication-checker-progress-scanning-library = جارٍ فحص المكتبة...
 replication-checker-progress-scanning-collection = جارٍ فحص المجموعة...
-replication-checker-progress-found-dois = عدد ما له معرّف DOI من العناصر: { $itemCount } (معرّفات فريدة: { $uniqueCount })
+replication-checker-progress-found-dois =
+    { $itemCount ->
+        [one] عُثر على عنصر واحد له معرّف DOI
+        [two] عُثر على عنصرين لهما معرّف DOI
+        [few] عُثر على { $itemCount } عناصر لها معرّف DOI
+        [many] عُثر على { $itemCount } عنصراً لها معرّف DOI
+       *[other] عُثر على { $itemCount } عنصر لها معرّف DOI
+    } (معرّفات فريدة: { $uniqueCount })
 replication-checker-progress-checking-database = جارٍ المطابقة مع قاعدة بيانات دراسات التكرار...
 replication-checker-progress-no-dois = لم يُعثر في المجموعة على عناصر لها معرّف DOI
 replication-checker-progress-complete = اكتمل الفحص
 replication-checker-progress-failed = فشل الفحص
 replication-checker-progress-match-count =
     { $count ->
+        [zero] لم يُعثر على عناصر لها دراسات تكرار
         [one] عُثر على عنصر واحد له دراسات تكرار
-       *[other] عدد العناصر التي لها دراسات تكرار: { $count }
+        [two] عُثر على عنصرين لهما دراسات تكرار
+        [few] عُثر على { $count } عناصر لها دراسات تكرار
+        [many] عُثر على { $count } عنصراً لها دراسات تكرار
+       *[other] عُثر على { $count } عنصر لها دراسات تكرار
     }
 replication-checker-progress-copying-readonly = جارٍ نسخ العناصر من المكتبة المخصصة للقراءة فقط إلى مكتبتك الشخصية...
 
@@ -37,23 +48,36 @@ replication-checker-add-original-add-all-btn = إضافة كل المقالات 
 replication-checker-add-original-confirm =
     { $count ->
         [one] عُثر لدراسة التكرار هذه على مقالة أصلية واحدة. يُرجى تحديد ما تريد إضافته إلى مكتبتك.
-       *[other] عُثر لدراسة التكرار هذه على مقالات أصلية عددها { $count }. يُرجى تحديد ما تريد إضافته منها إلى مكتبتك.
+        [two] عُثر لدراسة التكرار هذه على مقالتين أصليتين. يُرجى تحديد ما تريد إضافته منهما إلى مكتبتك.
+        [few] عُثر لدراسة التكرار هذه على { $count } مقالات أصلية. يُرجى تحديد ما تريد إضافته منها إلى مكتبتك.
+       *[other] عُثر لدراسة التكرار هذه على { $count } مقالة أصلية. يُرجى تحديد ما تريد إضافته منها إلى مكتبتك.
     }
 replication-checker-add-original-select-btn = اختر المقالات الأصلية التي تريد إضافتها
 replication-checker-add-original-batch-success =
-    { $newCount ->
-        [one] أُضيفت مقالة أصلية جديدة واحدة إلى «{ $folderName }»، وحُدّث فيها ما عدده { $existingCount } من المقالات الأصلية الموجودة.
-       *[other] أُضيفت إلى «{ $folderName }» مقالات أصلية جديدة عددها { $newCount }، وحُدّث فيها ما عدده { $existingCount } من المقالات الأصلية الموجودة.
-    }
+    أُضيفت { $newCount ->
+        [one] مقالة أصلية جديدة واحدة
+        [two] مقالتان أصليتان جديدتان
+        [few] { $newCount } مقالات أصلية جديدة
+       *[other] { $newCount } مقالة أصلية جديدة
+    } إلى «{ $folderName }»، وحُدّثت فيها { $existingCount ->
+        [one] مقالة أصلية موجودة
+        [two] مقالتان أصليتان موجودتان
+        [few] { $existingCount } مقالات أصلية موجودة
+       *[other] { $existingCount } مقالة أصلية موجودة
+    }.
 replication-checker-add-original-batch-new-only =
     { $count ->
         [one] أُضيفت مقالة أصلية واحدة إلى «{ $folderName }».
-       *[other] أُضيفت إلى «{ $folderName }» مقالات أصلية عددها { $count }.
+        [two] أُضيفت مقالتان أصليتان إلى «{ $folderName }».
+        [few] أُضيفت { $count } مقالات أصلية إلى «{ $folderName }».
+       *[other] أُضيفت { $count } مقالة أصلية إلى «{ $folderName }».
     }
 replication-checker-add-original-batch-exists-only =
     { $count ->
         [one] توجد في مكتبتك بالفعل مقالة أصلية واحدة، وقد حُدّثت وسومها وملاحظاتها وعلاقاتها في «{ $folderName }».
-       *[other] توجد في مكتبتك بالفعل مقالات أصلية عددها { $count }، وقد حُدّثت وسومها وملاحظاتها وعلاقاتها في «{ $folderName }».
+        [two] توجد في مكتبتك بالفعل مقالتان أصليتان، وقد حُدّثت وسومهما وملاحظاتهما وعلاقاتهما في «{ $folderName }».
+        [few] توجد في مكتبتك بالفعل { $count } مقالات أصلية، وقد حُدّثت وسومها وملاحظاتها وعلاقاتها في «{ $folderName }».
+       *[other] توجد في مكتبتك بالفعل { $count } مقالة أصلية، وقد حُدّثت وسومها وملاحظاتها وعلاقاتها في «{ $folderName }».
     }
 replication-checker-error-title = خطأ في Replication Checker
 replication-checker-error-api = تعذّر جلب البيانات من واجهة برمجة التطبيقات (API). تحقّق من اتصالك بالإنترنت أو أعد المحاولة لاحقاً.
@@ -72,14 +96,18 @@ replication-checker-ban-title = حظر دراسات التكرار
 replication-checker-ban-confirm =
     { $count ->
         [one] هل تريد بالتأكيد حظر دراسة تكرار واحدة؟
-       *[other] هل تريد بالتأكيد حظر { $count } من دراسات التكرار؟
+        [two] هل تريد بالتأكيد حظر دراستَي تكرار؟
+        [few] هل تريد بالتأكيد حظر { $count } دراسات تكرار؟
+       *[other] هل تريد بالتأكيد حظر { $count } دراسة تكرار؟
     }
 
     ستُنقل هذه العناصر إلى سلة المحذوفات، ولن تُضاف مجدداً في عمليات الفحص القادمة.
 replication-checker-ban-success =
     { $count ->
         [one] حُظرت دراسة تكرار واحدة.
-       *[other] حُظر { $count } من دراسات التكرار.
+        [two] حُظرت دراستا تكرار.
+        [few] حُظرت { $count } دراسات تكرار.
+       *[other] حُظرت { $count } دراسة تكرار.
     }
 replication-checker-alert-no-replications-selected = لم يُحدَّد أي عنصر يمثّل دراسة تكرار.
 
@@ -91,7 +119,9 @@ replication-checker-dialog-intro =
 replication-checker-dialog-count =
     { $count ->
         [one] عُثر على دراسة تكرار واحدة:
-       *[other] دراسات التكرار التي عُثر عليها ({ $count }):
+        [two] عُثر على دراستَي تكرار:
+        [few] عُثر على { $count } دراسات تكرار:
+       *[other] عُثر على { $count } دراسة تكرار:
     }
 replication-checker-dialog-item =
     { $index }. { $title }
@@ -100,7 +130,9 @@ replication-checker-dialog-item =
 replication-checker-dialog-more =
     { $count ->
         [one] ...ودراسة تكرار أخرى
-       *[other] ...ودراسات تكرار أخرى عددها { $count }
+        [two] ...ودراستا تكرار أخريان
+        [few] ...و{ $count } دراسات تكرار أخرى
+       *[other] ...و{ $count } دراسة تكرار أخرى
     }
 replication-checker-dialog-question = هل تريد إضافة دراسات التكرار هذه إلى مكتبتك؟
 replication-checker-dialog-progress-title = أُضيفت معلومات دراسات التكرار
@@ -108,39 +140,66 @@ replication-checker-dialog-progress-line = أُضيفت معلومات دراس�
 replication-checker-notif-replication-new =
     { $count ->
         [one] أُضيفت دراسة تكرار جديدة واحدة إلى «{ $folderName }».
-       *[other] أُضيفت إلى «{ $folderName }» دراسات تكرار جديدة عددها { $count }.
+        [two] أُضيفت دراستا تكرار جديدتان إلى «{ $folderName }».
+        [few] أُضيفت { $count } دراسات تكرار جديدة إلى «{ $folderName }».
+       *[other] أُضيفت { $count } دراسة تكرار جديدة إلى «{ $folderName }».
     }
 replication-checker-notif-replication-exists =
     { $count ->
         [one] توجد في مكتبتك بالفعل دراسة تكرار واحدة، وقد حُدّثت وسومها وملاحظاتها وعلاقاتها في «{ $folderName }».
-       *[other] توجد في مكتبتك بالفعل دراسات تكرار عددها { $count }، وقد حُدّثت وسومها وملاحظاتها وعلاقاتها في «{ $folderName }».
+        [two] توجد في مكتبتك بالفعل دراستا تكرار، وقد حُدّثت وسومهما وملاحظاتهما وعلاقاتهما في «{ $folderName }».
+        [few] توجد في مكتبتك بالفعل { $count } دراسات تكرار، وقد حُدّثت وسومها وملاحظاتها وعلاقاتها في «{ $folderName }».
+       *[other] توجد في مكتبتك بالفعل { $count } دراسة تكرار، وقد حُدّثت وسومها وملاحظاتها وعلاقاتها في «{ $folderName }».
     }
 replication-checker-notif-replication-mixed =
-    { $newCount ->
-        [one] أُضيفت دراسة تكرار جديدة واحدة إلى «{ $folderName }»، وحُدّث فيها ما عدده { $existingCount } من دراسات التكرار الموجودة.
-       *[other] أُضيفت إلى «{ $folderName }» دراسات تكرار جديدة عددها { $newCount }، وحُدّث فيها ما عدده { $existingCount } من دراسات التكرار الموجودة.
-    }
+    أُضيفت { $newCount ->
+        [one] دراسة تكرار جديدة واحدة
+        [two] دراستا تكرار جديدتان
+        [few] { $newCount } دراسات تكرار جديدة
+       *[other] { $newCount } دراسة تكرار جديدة
+    } إلى «{ $folderName }»، وحُدّثت فيها { $existingCount ->
+        [one] دراسة تكرار موجودة
+        [two] دراستا تكرار موجودتان
+        [few] { $existingCount } دراسات تكرار موجودة
+       *[other] { $existingCount } دراسة تكرار موجودة
+    }.
 replication-checker-dialog-is-replication-title = عُثر على الدراسة الأصلية
 replication-checker-dialog-is-replication-message =
     { $count ->
         [one] لم يُعثر على دراسات تكرار، لكن يبدو أن هذا البحث نفسه دراسة تكرار. عُثر على مقالة أصلية واحدة. هل تريد إضافتها إلى مكتبتك؟
-       *[other] لم يُعثر على دراسات تكرار، لكن يبدو أن هذا البحث نفسه دراسة تكرار. عُثر على مقالات أصلية عددها { $count }. يُرجى تحديد ما تريد إضافته منها إلى مكتبتك.
+        [two] لم يُعثر على دراسات تكرار، لكن يبدو أن هذا البحث نفسه دراسة تكرار. عُثر على مقالتين أصليتين. يُرجى تحديد ما تريد إضافته منهما إلى مكتبتك.
+        [few] لم يُعثر على دراسات تكرار، لكن يبدو أن هذا البحث نفسه دراسة تكرار. عُثر على { $count } مقالات أصلية. يُرجى تحديد ما تريد إضافته منها إلى مكتبتك.
+       *[other] لم يُعثر على دراسات تكرار، لكن يبدو أن هذا البحث نفسه دراسة تكرار. عُثر على { $count } مقالة أصلية. يُرجى تحديد ما تريد إضافته منها إلى مكتبتك.
     }
 
 ## Read-Only Library Handling
 replication-checker-readonly-dialog-title = تم اكتشاف مكتبة للقراءة فقط
 replication-checker-readonly-dialog-message =
-    { $replicationCount ->
-        [one] هذه المكتبة للقراءة فقط. عثرنا فيها على دراسة تكرار واحدة (عدد العناصر المعنية: { $itemCount }).
-       *[other] هذه المكتبة للقراءة فقط. عثرنا فيها على دراسات تكرار عددها { $replicationCount } (عدد العناصر المعنية: { $itemCount }).
-    }
+    هذه المكتبة للقراءة فقط. عثرنا فيها على { $replicationCount ->
+        [one] دراسة تكرار واحدة
+        [two] دراستَي تكرار
+        [few] { $replicationCount } دراسات تكرار
+       *[other] { $replicationCount } دراسة تكرار
+    } تخص { $itemCount ->
+        [one] عنصراً واحداً
+        [two] عنصرين
+        [few] { $itemCount } عناصر
+        [many] { $itemCount } عنصراً
+       *[other] { $itemCount } عنصر
+    }.
 
     هل تريد نسخ المقالات الأصلية ودراسات تكرارها إلى مجموعة دراسات التكرار في مكتبتك الشخصية؟
 
 ## Shared Group Library Handling
 replication-checker-group-dialog-title = هل تريد الإضافة إلى مكتبة المجموعة المشتركة؟
 replication-checker-group-dialog-message =
-    عثر FLoRA على دراسات تكرار أو استنساخ لما عدده { $itemCount } من العناصر في مكتبة المجموعة «{ $libraryName }».
+    عثر FLoRA على دراسات تكرار أو استنساخ تخص { $itemCount ->
+        [one] عنصراً واحداً
+        [two] عنصرين
+        [few] { $itemCount } عناصر
+        [many] { $itemCount } عنصراً
+       *[other] { $itemCount } عنصر
+    } في مكتبة المجموعة «{ $libraryName }».
 
     ستؤدي إضافتها إلى إنشاء عناصر وملاحظات ووسوم يراها جميع أعضاء هذه المجموعة. ويمكنك بدلاً من ذلك نسخ المقالات الأصلية ودراسات تكرارها واستنساخها إلى مكتبتك الشخصية.
 replication-checker-group-dialog-add-btn = إضافة إلى مكتبة المجموعة
@@ -151,17 +210,23 @@ replication-checker-results-title-library = اكتمل فحص المكتبة
 replication-checker-results-title-selected = اكتمل فحص العناصر المحددة
 replication-checker-results-title-collection = اكتمل فحص المجموعة
 replication-checker-results-total = عدد العناصر التي فُحصت: { $count }
-replication-checker-results-dois = عدد ما له معرّف DOI من العناصر: { $count }
+replication-checker-results-dois = العناصر التي لها معرّف DOI: { $count }
 replication-checker-results-found =
     { $count ->
         [one] عنصر واحد له دراسات تكرار، وقد حُفظت هذه الدراسات في «{ $folderName }».
-       *[other] عدد العناصر التي لها دراسات تكرار: { $count }، وقد حُفظت هذه الدراسات في «{ $folderName }».
+        [two] عنصران لهما دراسات تكرار، وقد حُفظت هذه الدراسات في «{ $folderName }».
+        [few] { $count } عناصر لها دراسات تكرار، وقد حُفظت هذه الدراسات في «{ $folderName }».
+        [many] { $count } عنصراً لها دراسات تكرار، وقد حُفظت هذه الدراسات في «{ $folderName }».
+       *[other] { $count } عنصر لها دراسات تكرار، وقد حُفظت هذه الدراسات في «{ $folderName }».
     }
 replication-checker-results-none = لم يُعثر على دراسات تكرار.
 replication-checker-results-reproductions-found =
     { $count ->
         [one] عنصر واحد له دراسات استنساخ، وقد حُفظت هذه الدراسات في «{ $folderName }».
-       *[other] عدد العناصر التي لها دراسات استنساخ: { $count }، وقد حُفظت هذه الدراسات في «{ $folderName }».
+        [two] عنصران لهما دراسات استنساخ، وقد حُفظت هذه الدراسات في «{ $folderName }».
+        [few] { $count } عناصر لها دراسات استنساخ، وقد حُفظت هذه الدراسات في «{ $folderName }».
+        [many] { $count } عنصراً لها دراسات استنساخ، وقد حُفظت هذه الدراسات في «{ $folderName }».
+       *[other] { $count } عنصر لها دراسات استنساخ، وقد حُفظت هذه الدراسات في «{ $folderName }».
     }
 replication-checker-results-reproductions-none = لم يُعثر على دراسات استنساخ.
 replication-checker-results-footer = التفاصيل في الملاحظات. ولإعادة فحص عناصر بعينها، حدّدها وشغّل الفحص مجدداً.
@@ -210,7 +275,18 @@ replication-checker-prompt-first-run =
 
 reproduction-checker-readonly-dialog-title = تم اكتشاف مكتبة للقراءة فقط
 reproduction-checker-readonly-dialog-message =
-    هذه المكتبة للقراءة فقط. عدد العناصر التي لها دراسات استنساخ: { $itemCount }، وعدد دراسات الاستنساخ: { $reproductionCount }.
+    هذه المكتبة للقراءة فقط. عثرنا فيها على { $reproductionCount ->
+        [one] دراسة استنساخ واحدة
+        [two] دراستَي استنساخ
+        [few] { $reproductionCount } دراسات استنساخ
+       *[other] { $reproductionCount } دراسة استنساخ
+    } تخص { $itemCount ->
+        [one] عنصراً واحداً
+        [two] عنصرين
+        [few] { $itemCount } عناصر
+        [many] { $itemCount } عنصراً
+       *[other] { $itemCount } عنصر
+    }.
 
     هل تريد نسخ المقالات الأصلية ودراسات استنساخها إلى مجموعة دراسات الاستنساخ في مكتبتك الشخصية؟
 
@@ -247,7 +323,12 @@ onboarding-features-banned-title = قائمة المحظورات
 onboarding-features-banned-body = اطّلع في «الإعدادات» على كل ما حظرته، واستعِده متى شئت.
 onboarding-features-verdict-title = اقرأ التقارير
 onboarding-features-verdict-body = تبيّن الوسوم ما خلص إليه مؤلفو دراسة التكرار. فقد تفشل دراسة التكرار بالصدفة، أو بسبب ضعف القوة الإحصائية أو عيوب فيها، أو لتغيّر الظروف، لذا اقرأ التقرير قبل الحكم على الدراسة الأصلية.
-onboarding-features-languages-title = اللغات المدعومة: { $languageCount }
+onboarding-features-languages-title =
+    { $languageCount ->
+        [two] لغتان
+        [few] { $languageCount } لغات
+       *[other] { $languageCount } لغة
+    }
 onboarding-features-languages-body = تعمل بلغة واجهة زوتيرو.
 onboarding-welcome-title = هل أُجريت دراسات تكرار لأيٍّ من الأبحاث في مكتبتك؟
 onboarding-welcome-lead = يقارن Replication Checker مكتبتك مع FLoRA، مكتبة FORRT لمحاولات الاستنساخ والتكرار، ويُظهر الأبحاث التي أُجريت لها دراسات تكرار أو استنساخ.
@@ -319,14 +400,18 @@ reproduction-checker-ban-title = حظر دراسات الاستنساخ
 reproduction-checker-ban-confirm =
     { $count ->
         [one] هل تريد بالتأكيد حظر دراسة استنساخ واحدة؟
-       *[other] هل تريد بالتأكيد حظر { $count } من دراسات الاستنساخ؟
+        [two] هل تريد بالتأكيد حظر دراستَي استنساخ؟
+        [few] هل تريد بالتأكيد حظر { $count } دراسات استنساخ؟
+       *[other] هل تريد بالتأكيد حظر { $count } دراسة استنساخ؟
     }
 
     ستُنقل هذه العناصر إلى سلة المحذوفات، ولن تُضاف مجدداً في عمليات الفحص القادمة.
 reproduction-checker-ban-success =
     { $count ->
         [one] حُظرت دراسة استنساخ واحدة.
-       *[other] حُظر { $count } من دراسات الاستنساخ.
+        [two] حُظرت دراستا استنساخ.
+        [few] حُظرت { $count } دراسات استنساخ.
+       *[other] حُظرت { $count } دراسة استنساخ.
     }
 
 ## Reproduction Feature - Dialog
@@ -342,7 +427,9 @@ reproduction-checker-dialog-intro =
 reproduction-checker-dialog-count =
     { $count ->
         [one] عُثر على دراسة استنساخ واحدة:
-       *[other] دراسات الاستنساخ التي عُثر عليها ({ $count }):
+        [two] عُثر على دراستَي استنساخ:
+        [few] عُثر على { $count } دراسات استنساخ:
+       *[other] عُثر على { $count } دراسة استنساخ:
     }
 reproduction-checker-dialog-item =
     { $index }. { $title }
@@ -351,7 +438,9 @@ reproduction-checker-dialog-item =
 reproduction-checker-dialog-more =
     { $count ->
         [one] ...ودراسة استنساخ أخرى
-       *[other] ...ودراسات استنساخ أخرى عددها { $count }
+        [two] ...ودراستا استنساخ أخريان
+        [few] ...و{ $count } دراسات استنساخ أخرى
+       *[other] ...و{ $count } دراسة استنساخ أخرى
     }
 reproduction-checker-dialog-question = هل تريد إضافة دراسات الاستنساخ هذه إلى مكتبتك؟
 reproduction-checker-dialog-progress-title = أُضيفت معلومات دراسات الاستنساخ
@@ -360,8 +449,12 @@ reproduction-checker-dialog-progress-line = أُضيفت معلومات دراس
 ## Reproduction Feature - Progress
 reproduction-checker-progress-reproductions-found =
     { $count ->
+        [zero] لم يُعثر على عناصر لها دراسات استنساخ
         [one] عُثر على عنصر واحد له دراسات استنساخ
-       *[other] عدد العناصر التي لها دراسات استنساخ: { $count }
+        [two] عُثر على عنصرين لهما دراسات استنساخ
+        [few] عُثر على { $count } عناصر لها دراسات استنساخ
+        [many] عُثر على { $count } عنصراً لها دراسات استنساخ
+       *[other] عُثر على { $count } عنصر لها دراسات استنساخ
     }
 
 ## Preference Pane
@@ -415,12 +508,17 @@ pref-stats-library = المكتبة:
 pref-stats-no-doi-note =
     { $count ->
         [one] عنصر واحد رصدته الإضافة ليس له معرّف DOI صالح — لذلك لا يُحتسب أعلاه ولا يُرسَل إلى Atlas
-       *[other] { $count } من العناصر التي رصدتها الإضافة ليس لها معرّف DOI صالح — لذلك لا تُحتسب أعلاه ولا تُرسَل إلى Atlas
+        [two] عنصران رصدتهما الإضافة ليس لهما معرّف DOI صالح — لذلك لا يُحتسبان أعلاه ولا يُرسَلان إلى Atlas
+        [few] { $count } عناصر رصدتها الإضافة ليس لها معرّف DOI صالح — لذلك لا تُحتسب أعلاه ولا تُرسَل إلى Atlas
+        [many] { $count } عنصراً رصدتها الإضافة ليس لها معرّف DOI صالح — لذلك لا تُحتسب أعلاه ولا تُرسَل إلى Atlas
+       *[other] { $count } عنصر رصدتها الإضافة ليس لها معرّف DOI صالح — لذلك لا تُحتسب أعلاه ولا تُرسَل إلى Atlas
     }
 pref-stats-atlas-clipboard =
     { $count ->
         [one] نُسخ معرّف DOI واحد — الصقه في حقل البحث عن DOI في Atlas
-       *[other] نُسخت معرّفات DOI عددها { $count } — الصقها في حقل البحث عن DOI في Atlas
+        [two] نُسخ معرّفا DOI — الصقهما في حقل البحث عن DOI في Atlas
+        [few] نُسخت { $count } معرّفات DOI — الصقها في حقل البحث عن DOI في Atlas
+       *[other] نُسخ { $count } معرّف DOI — الصقها في حقل البحث عن DOI في Atlas
     }
 
 pref-blacklist-title = دراسات التكرار المحظورة

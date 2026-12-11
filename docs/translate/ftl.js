@@ -85,6 +85,18 @@ export function variables(value) {
 
 const SHORT_KEY = /(-btn|-button|-menu|-label|-title)$/;
 
+/** Length of the longest text a value can show: each select block counts as its longest variant. */
+function shownLength(value) {
+  return value
+    .replace(/\{\s*\$[\w-]+\s*->([\s\S]*?)\n\s*\}/g, (_, body) =>
+      [...body.matchAll(/^\s*\*?\[[\w-]+\]\s?(.*)$/gm)].reduce(
+        (longest, m) => (m[1].length > longest.length ? m[1] : longest),
+        "",
+      ),
+    )
+    .trim().length;
+}
+
 /** Problems a reviewer should see next to a translation. */
 export function issues(key, english, translation) {
   if (!translation.trim()) return ["Empty translation."];
@@ -106,7 +118,10 @@ export function issues(key, english, translation) {
   const open = (translation.match(/\{/g) || []).length;
   const close = (translation.match(/\}/g) || []).length;
   if (open !== close) out.push("Unbalanced { and }.");
-  if (SHORT_KEY.test(key) && translation.length > english.length * 1.4 + 6)
+  if (
+    SHORT_KEY.test(key) &&
+    shownLength(translation) > shownLength(english) * 1.4 + 6
+  )
     out.push(
       "Much longer than the English: this is a button, menu or title, so it may not fit.",
     );

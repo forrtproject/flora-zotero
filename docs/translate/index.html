@@ -23,7 +23,12 @@
         </li>
         <li>
           In blocks starting <code>{ $count -&gt;</code>, translate only the
-          text after <code>[one]</code> / <code>*[other]</code>.
+          text after <code>[one]</code> / <code>*[other]</code>. If your
+          language has more plural forms, you can add lines such as
+          <code>[two]</code>, <code>[few]</code> or <code>[many]</code> (<a
+            href="https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html"
+            >CLDR plural rules</a
+          >); keep <code>*[other]</code> last.
         </li>
         <li>Buttons and menu items must stay short. Long ones are flagged.</li>
         <li>
