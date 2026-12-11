@@ -172,7 +172,7 @@ replication-checker-tag-is-replication = 是重复研究
 replication-checker-tag-added-by-checker = 由 Replication Checker 添加
 replication-checker-tag-success = 重复研究：成功
 replication-checker-tag-failure = 重复研究：失败
-replication-checker-tag-mixed = 重复研究：混合结果
+replication-checker-tag-mixed = 重复研究：结果不一
 replication-checker-tag-multiple-originals = 重复研究：多篇原始文献
 replication-checker-tag-readonly-origin = 原始文献在只读文献库中
 replication-checker-tag-has-been-replicated = 已被重复
@@ -289,11 +289,11 @@ reproduction-checker-tag-readonly-origin = 原始文献在只读文献库中
 
 ## Reproduction Feature - Outcome Tags
 reproduction-checker-tag-outcome-cs-robust = 复现研究：计算成功，结果稳健
-reproduction-checker-tag-outcome-cs-challenges = 复现研究：计算成功，稳健性存在挑战
-reproduction-checker-tag-outcome-cs-not-checked = 复现研究：计算成功，稳健性未检查
+reproduction-checker-tag-outcome-cs-challenges = 复现研究：计算成功，稳健性存疑
+reproduction-checker-tag-outcome-cs-not-checked = 复现研究：计算成功，稳健性未检验
 reproduction-checker-tag-outcome-ci-robust = 复现研究：存在计算问题，结果稳健
-reproduction-checker-tag-outcome-ci-challenges = 复现研究：存在计算问题，稳健性存在挑战
-reproduction-checker-tag-outcome-ci-not-checked = 复现研究：存在计算问题，稳健性未检查
+reproduction-checker-tag-outcome-ci-challenges = 复现研究：存在计算问题，稳健性存疑
+reproduction-checker-tag-outcome-ci-not-checked = 复现研究：存在计算问题，稳健性未检验
 reproduction-checker-tag-multiple-originals = 复现研究：多篇原始文献
 
 ## Reproduction Feature - Note Template

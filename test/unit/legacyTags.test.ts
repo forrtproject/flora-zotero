@@ -291,6 +291,7 @@ describe("Legacy translated tags and note headings", function () {
           1: {
             是重复实验: [10],
             "重复实验：多篇原始文献": [11],
+            "重复研究：混合结果": [13],
             已被复现: [12],
           },
           2: { 是重复实验: [20] },
@@ -300,6 +301,7 @@ describe("Legacy translated tags and note headings", function () {
       assert.sameDeepMembers(renames, [
         [1, "是重复实验", "是复现研究"],
         [1, "重复实验：多篇原始文献", "复现研究：多篇原始文献"],
+        [1, "重复研究：混合结果", "重复研究：结果不一"],
       ]);
       assert.equal(Z.Prefs.get("replication-checker.tagMigration.zh"), 1);
     });
