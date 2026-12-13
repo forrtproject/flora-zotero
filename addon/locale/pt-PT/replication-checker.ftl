@@ -31,8 +31,8 @@ replication-checker-alert-no-dois-selected = Não foram encontrados DOIs nos ite
 replication-checker-alert-no-collection = Selecione uma coleção antes de executar esta verificação.
 replication-checker-alert-no-originals-available = Não há estudos originais disponíveis para esta replicação.
 replication-checker-alert-no-doi = O item selecionado não tem DOI.
-replication-checker-add-original-success = "{ $title }" adicionado com sucesso a "{ $folderName }".
-replication-checker-add-original-exists = "{ $title }" já está na sua biblioteca — etiquetas, notas e relações atualizadas em "{ $folderName }".
+replication-checker-add-original-success = «{ $title }» adicionado com sucesso a «{ $folderName }».
+replication-checker-add-original-exists = «{ $title }» já está na sua biblioteca — etiquetas, notas e relações atualizadas em «{ $folderName }».
 replication-checker-add-original-add-all-btn = Adicionar todos os originais
 replication-checker-add-original-confirm =
     { $count ->
@@ -42,27 +42,27 @@ replication-checker-add-original-confirm =
 replication-checker-add-original-select-btn = Selecionar quais originais adicionar
 replication-checker-add-original-batch-success =
     { $newCount ->
-        [one] Adicionado 1 novo e atualizado { $existingCount } estudo original existente em "{ $folderName }".
-       *[other] Adicionados { $newCount } novos e atualizados { $existingCount } estudos originais existentes em "{ $folderName }".
+        [one] Adicionado 1 novo e atualizado { $existingCount } estudo original existente em «{ $folderName }».
+       *[other] Adicionados { $newCount } novos e atualizados { $existingCount } estudos originais existentes em «{ $folderName }».
     }
 replication-checker-add-original-batch-new-only =
     { $count ->
-        [one] Foi adicionado com sucesso 1 estudo original a "{ $folderName }".
-       *[other] Foram adicionados com sucesso { $count } estudos originais a "{ $folderName }".
+        [one] Foi adicionado com sucesso 1 estudo original a «{ $folderName }».
+       *[other] Foram adicionados com sucesso { $count } estudos originais a «{ $folderName }».
     }
 replication-checker-add-original-batch-exists-only =
     { $count ->
-        [one] 1 estudo original já na sua biblioteca — etiquetas, notas e relações atualizadas em "{ $folderName }".
-       *[other] { $count } estudos originais já na sua biblioteca — etiquetas, notas e relações atualizadas em "{ $folderName }".
+        [one] 1 estudo original já na sua biblioteca — etiquetas, notas e relações atualizadas em «{ $folderName }».
+       *[other] { $count } estudos originais já na sua biblioteca — etiquetas, notas e relações atualizadas em «{ $folderName }».
     }
-replication-checker-error-title = Replication Checker - Erro
-replication-checker-error-api = Não foi possível obter dados da API - verifique a sua ligação à Internet ou tente novamente mais tarde.
+replication-checker-error-title = Replication Checker — Erro
+replication-checker-error-api = Não foi possível obter dados da API — verifique a sua ligação à Internet ou tente novamente mais tarde.
 replication-checker-error-body =
     Falha ao verificar { $target } quanto a replicações:
 
     { $details }
 
-    Não foi possível obter dados da API - verifique a sua ligação à Internet ou tente novamente mais tarde.
+    Não foi possível obter dados da API — verifique a sua ligação à Internet ou tente novamente mais tarde.
 replication-checker-target-library = a biblioteca atual
 replication-checker-target-selected = os itens selecionados
 replication-checker-target-collection = a coleção selecionada
@@ -88,7 +88,7 @@ replication-checker-alert-no-replications-selected = Não foram selecionados ite
 replication-checker-dialog-title = Estudos de replicação encontrados
 replication-checker-dialog-intro =
     Estudos de replicação encontrados para:
-    "{ $title }"
+    «{ $title }»
 replication-checker-dialog-count =
     { $count ->
         [one] Encontrada 1 replicação:
@@ -105,21 +105,21 @@ replication-checker-dialog-more =
     }
 replication-checker-dialog-question = Pretende adicionar a informação sobre replicação?
 replication-checker-dialog-progress-title = Informação de replicação adicionada
-replication-checker-dialog-progress-line = Informação de replicação adicionada a "{ $title }"
+replication-checker-dialog-progress-line = Informação de replicação adicionada a «{ $title }»
 replication-checker-notif-replication-new =
     { $count ->
-        [one] 1 nova replicação adicionada com sucesso a "{ $folderName }".
-       *[other] { $count } novas replicações adicionadas com sucesso a "{ $folderName }".
+        [one] 1 nova replicação adicionada com sucesso a «{ $folderName }».
+       *[other] { $count } novas replicações adicionadas com sucesso a «{ $folderName }».
     }
 replication-checker-notif-replication-exists =
     { $count ->
-        [one] 1 replicação já na sua biblioteca — etiquetas, notas e relações atualizadas em "{ $folderName }".
-       *[other] { $count } replicações já na sua biblioteca — etiquetas, notas e relações atualizadas em "{ $folderName }".
+        [one] 1 replicação já na sua biblioteca — etiquetas, notas e relações atualizadas em «{ $folderName }».
+       *[other] { $count } replicações já na sua biblioteca — etiquetas, notas e relações atualizadas em «{ $folderName }».
     }
 replication-checker-notif-replication-mixed =
     { $newCount ->
-        [one] Adicionada 1 nova e atualizada { $existingCount } replicação existente em "{ $folderName }".
-       *[other] Adicionadas { $newCount } novas e atualizadas { $existingCount } replicações existentes em "{ $folderName }".
+        [one] Adicionada 1 nova e atualizada { $existingCount } replicação existente em «{ $folderName }».
+       *[other] Adicionadas { $newCount } novas e atualizadas { $existingCount } replicações existentes em «{ $folderName }».
     }
 replication-checker-dialog-is-replication-title = Estudo original encontrado
 replication-checker-dialog-is-replication-message =
@@ -141,7 +141,7 @@ replication-checker-readonly-dialog-message =
 ## Shared Group Library Handling
 replication-checker-group-dialog-title = Adicionar à biblioteca de grupo partilhada?
 replication-checker-group-dialog-message =
-    O FLoRA encontrou replicações ou reproduções para { $itemCount } item(ns) na biblioteca de grupo "{ $libraryName }".
+    O FLoRA encontrou replicações ou reproduções para { $itemCount } item(ns) na biblioteca de grupo «{ $libraryName }».
 
     Adicioná-las cria itens, notas e etiquetas que todos os membros deste grupo verão. Em alternativa, pode copiar os artigos originais e as respetivas replicações e reproduções para a sua biblioteca pessoal.
 replication-checker-group-dialog-add-btn = Adicionar à biblioteca de grupo
@@ -155,14 +155,14 @@ replication-checker-results-total = Total de itens verificados: { $count }
 replication-checker-results-dois = Itens com DOI: { $count }
 replication-checker-results-found =
     { $count ->
-        [one] 1 item com replicações, armazenado em "{ $folderName }".
-       *[other] { $count } itens com replicações, armazenados em "{ $folderName }".
+        [one] 1 item com replicações, armazenado em «{ $folderName }».
+       *[other] { $count } itens com replicações, armazenados em «{ $folderName }».
     }
 replication-checker-results-none = Nenhuma replicação encontrada.
 replication-checker-results-reproductions-found =
     { $count ->
-        [one] 1 item com reproduções, armazenado em "{ $folderName }".
-       *[other] { $count } itens com reproduções, armazenados em "{ $folderName }".
+        [one] 1 item com reproduções, armazenado em «{ $folderName }».
+       *[other] { $count } itens com reproduções, armazenados em «{ $folderName }».
     }
 replication-checker-results-reproductions-none = Não foram encontradas reproduções.
 replication-checker-results-footer = Consulte as notas para mais detalhes ou selecione itens para nova verificação.
@@ -206,8 +206,8 @@ replication-checker-prompt-first-run =
 
    Pretende analisar agora a sua biblioteca para procurar replicações?
 
-    • Clique em "OK" para iniciar a análise (pode demorar alguns minutos)
-    • Clique em "Cancel" para ignorar por agora - poderá sempre analisar mais tarde a partir do menu Ferramentas.
+    • Clique em «OK» para iniciar a análise (pode demorar alguns minutos)
+    • Clique em «Cancelar» para ignorar por agora — poderá sempre analisar mais tarde a partir do menu Ferramentas.
 
 reproduction-checker-readonly-dialog-title = Biblioteca só de leitura detetada
 reproduction-checker-readonly-dialog-message =
@@ -343,7 +343,7 @@ replication-checker-dialog-question-studies = Pretende adicionar estas informaç
 reproduction-checker-dialog-title = Estudos de reprodução encontrados
 reproduction-checker-dialog-intro =
     Estudos de reprodução encontrados para:
-    "{ $title }"
+    «{ $title }»
 reproduction-checker-dialog-count =
     { $count ->
         [one] Encontrada 1 reprodução:
@@ -360,7 +360,7 @@ reproduction-checker-dialog-more =
     }
 reproduction-checker-dialog-question = Pretende adicionar informação sobre reprodução?
 reproduction-checker-dialog-progress-title = Informação de reprodução adicionada
-reproduction-checker-dialog-progress-line = Informação de reprodução adicionada a "{ $title }"
+reproduction-checker-dialog-progress-line = Informação de reprodução adicionada a «{ $title }»
 
 ## Reproduction Feature - Progress
 reproduction-checker-progress-reproductions-found =
