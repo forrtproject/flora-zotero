@@ -51,7 +51,7 @@ async function loadFTLStrings(
   rootURI: string,
   locale: string,
   filename: string,
-): Promise<Record<string, string>> {
+): Promise<{ strings: Record<string, string>; lang: string }> {
   const strings: Record<string, string> = {};
 
   // Try locale-specific file first, then base language code (e.g. fr-FR -> fr), then fall back to en-US
@@ -80,7 +80,7 @@ async function loadFTLStrings(
           Zotero.debug(
             `[ReplicationChecker] Parsed ${Object.keys(strings).length} strings from ${loc} locale`,
           );
-          return strings;
+          return { strings, lang: loc };
         }
       }
     } catch (e) {
@@ -90,7 +90,7 @@ async function loadFTLStrings(
     }
   }
 
-  return strings;
+  return { strings, lang: "en-US" };
 }
 
 /**
@@ -227,10 +227,15 @@ export async function onStartup() {
 
     try {
       // Parse FTL file directly - this is more reliable than the Firefox Localization API
-      const ftlStrings = await loadFTLStrings(rootURI, locale, localeFilename);
+      const { strings: ftlStrings, lang } = await loadFTLStrings(
+        rootURI,
+        locale,
+        localeFilename,
+      );
 
       if (Object.keys(ftlStrings).length > 0) {
-        (addon.data as any).locale = { strings: ftlStrings };
+        // `lang` is the locale whose file was loaded; it picks plural forms.
+        (addon.data as any).locale = { strings: ftlStrings, lang };
         Zotero.debug(
           `[ReplicationChecker] Loaded ${Object.keys(ftlStrings).length} strings for locale: ${locale}`,
         );

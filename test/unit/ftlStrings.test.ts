@@ -1,6 +1,7 @@
 import { assert } from "chai";
 import { readdirSync, readFileSync } from "fs";
 import { join } from "path";
+import { parse } from "../../docs/translate/ftl.js";
 
 const FTL_PATH = join(
   __dirname,
@@ -77,9 +78,10 @@ describe("FTL locale strings", function () {
     assert.isAbove(locales.length, 1);
     for (const locale of locales) {
       const ftl = readFileSync(join(localeDir, locale, "replication-checker.ftl"), "utf-8");
-      const line = ftl.match(/^onboarding-features-languages-title = (.*)$/m)?.[1] ?? "";
-      assert.include(line, "{ $languageCount }", locale);
-      assert.notMatch(line.replace("{ $languageCount }", ""), /\d/, locale);
+      // A select block (e.g. Arabic's [two]/[few]/*[other]) is fine.
+      const value = parse(ftl).get("onboarding-features-languages-title")?.value ?? "";
+      assert.include(value, "{ $languageCount }", locale);
+      assert.notMatch(value.replaceAll("{ $languageCount }", ""), /\d/, locale);
     }
   });
 });

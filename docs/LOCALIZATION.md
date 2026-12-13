@@ -126,6 +126,34 @@ The replication note's heading "Replications Found" → "Replikationen gefunden"
 
 This means researchers can share their libraries with colleagues using different languages, and each person will see tags and notes in their preferred language.
 
+### Plural Forms
+
+Counts use Fluent select blocks. English only needs `[one]` and `*[other]`, but
+a translation may add every plural category its language has (`[zero]`,
+`[two]`, `[few]`, `[many]`; see the
+[CLDR plural rules](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html)).
+The plugin picks the variant with `Intl.PluralRules` for the loaded locale, and
+an exact number such as `[0]` wins over a category. A message may contain
+several select blocks one after another (Arabic uses this for "added N new and
+updated M existing"), but not one inside another. Keep `*[other]` as the last,
+default variant.
+
+```fluent
+onboarding-features-languages-title =
+    { $languageCount ->
+        [two] لغتان
+        [few] { $languageCount } لغات
+       *[other] { $languageCount } لغة
+    }
+```
+
+### Right-to-Left Languages
+
+Inserted values (`{ $title }`, `{ $folderName }`, numbers) are wrapped in
+Unicode isolation marks, as Fluent itself does, so an English title inside
+Arabic text keeps its own direction and punctuation. Don't add direction marks
+to the locale file yourself.
+
 ### Performance
 
 Localization has minimal overhead:
