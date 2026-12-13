@@ -31,6 +31,7 @@ export function escapeHtml(text: any): string {
  */
 export const LEGACY_LOCALIZED_NOTE_TITLES: Record<string, Record<string, string>> = {
   ko: { "replication-checker-note-title": "복제 연구 발견" },
+  zh: { "reproduction-checker-note-title": "找到重复实验" },
 };
 
 /**
