@@ -414,8 +414,8 @@ pref-stats-view-flora = Ver base de datos FLoRA →
 pref-stats-library = Biblioteca:
 pref-stats-no-doi-note =
     { $count ->
-        [one] 1 elemento rastreado no tiene un DOI utilizable: no se cuenta arriba y no se envía al Atlas
-       *[other] { $count } elementos rastreados no tienen un DOI utilizable: no se cuentan arriba y no se envían al Atlas
+        [one] 1 elemento rastreado no tiene DOI utilizable, por lo que no se incluye en los recuentos de arriba ni se envía al Atlas
+       *[other] { $count } elementos rastreados no tienen DOI utilizable, por lo que no se incluyen en los recuentos de arriba ni se envían al Atlas
     }
 pref-stats-atlas-clipboard =
     { $count ->
