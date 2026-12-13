@@ -85,6 +85,18 @@ export function variables(value) {
 
 const SHORT_KEY = /(-btn|-button|-menu|-label|-title)$/;
 
+/** Length of the longest text a value can show: each select block counts as its longest variant. */
+function shownLength(value) {
+  return value
+    .replace(/\{\s*\$[\w-]+\s*->([\s\S]*?)\n\s*\}/g, (_, body) =>
+      [...body.matchAll(/^\s*\*?\[[\w-]+\]\s?(.*)$/gm)].reduce(
+        (longest, m) => (m[1].length > longest.length ? m[1] : longest),
+        "",
+      ),
+    )
+    .trim().length;
+}
+
 /** Problems a reviewer should see next to a translation. */
 export function issues(key, english, translation) {
   if (!translation.trim()) return ["Empty translation."];
@@ -106,7 +118,10 @@ export function issues(key, english, translation) {
   const open = (translation.match(/\{/g) || []).length;
   const close = (translation.match(/\}/g) || []).length;
   if (open !== close) out.push("Unbalanced { and }.");
-  if (SHORT_KEY.test(key) && translation.length > english.length * 1.4 + 6)
+  if (
+    SHORT_KEY.test(key) &&
+    shownLength(translation) > shownLength(english) * 1.4 + 6
+  )
     out.push(
       "Much longer than the English: this is a button, menu or title, so it may not fit.",
     );
@@ -137,4 +152,26 @@ export function reviewHash(english, translation) {
     h = Math.imul(h, 0x01000193) >>> 0;
   }
   return h.toString(16).padStart(8, "0");
+}
+
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * Zotero interface words in an English message, each with Zotero's official
+ * translation and whether the translation uses it.
+ * @param {{terms: Array<{id: string, en: string, match: string, caseSensitive?: boolean, official: Record<string, string>, forms?: Record<string, string>}>}} glossary
+ *   docs/translate/zotero-terms.json
+ * @returns {Array<{id: string, en: string, official: string, used: boolean}>}
+ */
+export function zoteroTerms(glossary, lang, english, translation) {
+  const out = [];
+  for (const t of glossary.terms) {
+    const official = t.official[lang];
+    if (!official) continue;
+    if (!new RegExp(t.match, t.caseSensitive ? "u" : "iu").test(english))
+      continue;
+    const forms = new RegExp(t.forms?.[lang] ?? escapeRe(official), "iu");
+    out.push({ id: t.id, en: t.en, official, used: forms.test(translation) });
+  }
+  return out;
 }

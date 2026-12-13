@@ -1,6 +1,7 @@
 import { assert } from "chai";
-import { readFileSync } from "fs";
+import { readdirSync, readFileSync } from "fs";
 import { join } from "path";
+import { parse } from "../../docs/translate/ftl.js";
 
 const FTL_PATH = join(
   __dirname,
@@ -65,6 +66,22 @@ describe("FTL locale strings", function () {
       assert.fail(
         `${missingKeys.length} hardcoded string keys missing from FTL file: ${missingKeys.slice(0, 5).join(", ")}...`,
       );
+    }
+  });
+
+  it("every locale shows the build-time language count, not a fixed number", function () {
+    // The onboarding passes __localeCount__ (folders in addon/locale) as $languageCount.
+    const localeDir = join(__dirname, "../../addon/locale");
+    const locales = readdirSync(localeDir, { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => d.name);
+    assert.isAbove(locales.length, 1);
+    for (const locale of locales) {
+      const ftl = readFileSync(join(localeDir, locale, "replication-checker.ftl"), "utf-8");
+      // A select block (e.g. Arabic's [two]/[few]/*[other]) is fine.
+      const value = parse(ftl).get("onboarding-features-languages-title")?.value ?? "";
+      assert.include(value, "{ $languageCount }", locale);
+      assert.notMatch(value.replaceAll("{ $languageCount }", ""), /\d/, locale);
     }
   });
 });

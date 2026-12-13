@@ -2,7 +2,14 @@
 // the reviewer's work in localStorage, and sends it to the Worker in
 // site/translation-review-worker, which opens a pull request.
 /* global document, window, location, history, navigator, localStorage, fetch, Blob, URL, URLSearchParams, setTimeout, alert */
-import { apply, issues, markerKeys, parse, reviewHash } from "./ftl.js";
+import {
+  apply,
+  issues,
+  markerKeys,
+  parse,
+  reviewHash,
+  zoteroTerms,
+} from "./ftl.js";
 
 // The Worker in site/translation-review-worker and its Turnstile widget (see the
 // Worker's README). With RELAY empty the page offers Download only.
@@ -30,6 +37,7 @@ const SRC = LOCAL
   : "https://raw.githubusercontent.com/forrtproject/flora-zotero/main";
 const ftlUrl = (code) => `${SRC}/addon/locale/${code}/replication-checker.ftl`;
 const REVIEWED_URL = `${SRC}/docs/translate/reviewed.json`;
+const TERMS_URL = `${SRC}/docs/translate/zotero-terms.json`;
 const REPO = "forrtproject/flora-zotero";
 // shortcut: unauthenticated GitHub API, 60 requests an hour per visitor and
 // only the 100 newest open PRs; the page works without it, just without the
@@ -52,6 +60,8 @@ let ref = new Map();
 let tr = new Map();
 let trText = "";
 let reviewed = {};
+/** docs/translate/zotero-terms.json: Zotero's own words and their official translations. */
+let glossary = { terms: [] };
 /** key -> { message, source, approved, note? }: unsent work, also what /review takes. */
 let work = {};
 /** key -> { number, url } of an open review PR that already covers it. */
@@ -91,7 +101,17 @@ const reviewedOnMain = (key) =>
 const current = (key) => work[key]?.message ?? onMain(key) ?? "";
 const isReviewed = (key) =>
   work[key] ? work[key].approved : reviewedOnMain(key);
-const problemsOf = (key) => issues(key, en.get(key).value, current(key));
+const termsOf = (key) =>
+  zoteroTerms(glossary, lang, en.get(key).value, current(key));
+const problemsOf = (key) => [
+  ...issues(key, en.get(key).value, current(key)),
+  ...termsOf(key)
+    .filter((t) => !t.used)
+    .map(
+      (t) =>
+        `Zotero calls "${t.en}" “${t.official}” in ${LANGUAGES[lang]}. Please use Zotero's word, so the plugin matches Zotero.`,
+    ),
+];
 
 function matches(key) {
   if ($("todo-only").checked && (isReviewed(key) || inOpenReview(key)))
@@ -162,6 +182,7 @@ function card(key) {
   cols.append(left, right);
 
   const problems = el("ul", "problems");
+  const terms = el("p", "terms");
   const ok = el("input");
   ok.type = "checkbox";
   const okLabel = el("label", "ok");
@@ -177,7 +198,7 @@ function card(key) {
   note.rows = 2;
   note.value = work[key]?.note ?? "";
   note.hidden = !note.value;
-  c.append(head, cols, problems, actions, note);
+  c.append(head, cols, terms, problems, actions, note);
 
   const refresh = () => {
     const open = inOpenReview(key) && !isReviewed(key);
@@ -201,6 +222,16 @@ function card(key) {
     ok.checked = isReviewed(key);
     undo.hidden = !work[key];
     problems.replaceChildren(...problemsOf(key).map((p) => el("li", null, p)));
+    const fixed = termsOf(key).filter((t) => t.used);
+    terms.hidden = !fixed.length;
+    terms.replaceChildren(
+      "Zotero's own words, as Zotero translates them (no need to check): ",
+      ...fixed.flatMap((t, i) => [
+        i ? ", " : "",
+        `${t.en} → `,
+        Object.assign(el("span", null, t.official), { lang }),
+      ]),
+    );
   };
   area.addEventListener("input", () => {
     size();
@@ -276,10 +307,11 @@ async function load(code) {
   lang = code;
   $("list").replaceChildren(el("p", "empty", "Loading…"));
   try {
-    const [enText, text, rev] = await Promise.all([
+    const [enText, text, rev, terms] = await Promise.all([
       get(ftlUrl("en-US")),
       get(ftlUrl(lang)),
       get(REVIEWED_URL),
+      get(TERMS_URL),
       loadRef(refCode),
       loadPending(),
     ]);
@@ -287,6 +319,7 @@ async function load(code) {
     tr = parse(text);
     trText = text;
     reviewed = JSON.parse(rev)[lang] ?? {};
+    glossary = JSON.parse(terms);
   } catch (err) {
     $("list").replaceChildren(
       el(

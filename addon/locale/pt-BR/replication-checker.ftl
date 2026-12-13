@@ -31,8 +31,8 @@ replication-checker-alert-no-dois-selected = Nenhum DOI encontrado nos itens sel
 replication-checker-alert-no-collection = Selecione uma coleção antes de executar esta verificação.
 replication-checker-alert-no-originals-available = Nenhum estudo original disponível para esta replicação.
 replication-checker-alert-no-doi = O item selecionado não possui DOI.
-replication-checker-add-original-success = "{ $title }" adicionado com sucesso a "{ $folderName }".
-replication-checker-add-original-exists = "{ $title }" já está em sua biblioteca — etiquetas, notas e relações atualizadas em "{ $folderName }".
+replication-checker-add-original-success = “{ $title }” adicionado com sucesso a “{ $folderName }”.
+replication-checker-add-original-exists = “{ $title }” já está em sua biblioteca — etiquetas, notas e relações atualizadas em “{ $folderName }”.
 replication-checker-add-original-add-all-btn = Adicionar todos os originais
 replication-checker-add-original-confirm =
     { $count ->
@@ -42,27 +42,27 @@ replication-checker-add-original-confirm =
 replication-checker-add-original-select-btn = Selecionar quais originais adicionar
 replication-checker-add-original-batch-success =
     { $newCount ->
-        [one] 1 novo e { $existingCount } estudo original existente atualizados em "{ $folderName }".
-       *[other] { $newCount } novos e { $existingCount } estudos originais existentes atualizados em "{ $folderName }".
+        [one] 1 novo e { $existingCount } estudo original existente atualizados em “{ $folderName }”.
+       *[other] { $newCount } novos e { $existingCount } estudos originais existentes atualizados em “{ $folderName }”.
     }
 replication-checker-add-original-batch-new-only =
     { $count ->
-        [one] 1 estudo original adicionado com sucesso a "{ $folderName }".
-       *[other] { $count } estudos originais adicionados com sucesso a "{ $folderName }".
+        [one] 1 estudo original adicionado com sucesso a “{ $folderName }”.
+       *[other] { $count } estudos originais adicionados com sucesso a “{ $folderName }”.
     }
 replication-checker-add-original-batch-exists-only =
     { $count ->
-        [one] 1 estudo original já em sua biblioteca — etiquetas, notas e relações atualizadas em "{ $folderName }".
-       *[other] { $count } estudos originais já em sua biblioteca — etiquetas, notas e relações atualizadas em "{ $folderName }".
+        [one] 1 estudo original já em sua biblioteca — etiquetas, notas e relações atualizadas em “{ $folderName }”.
+       *[other] { $count } estudos originais já em sua biblioteca — etiquetas, notas e relações atualizadas em “{ $folderName }”.
     }
-replication-checker-error-title = Replication Checker - Erro
-replication-checker-error-api = Não foi possível recuperar dados da API - verifique sua conexão com a Internet ou tente novamente mais tarde.
+replication-checker-error-title = Replication Checker — Erro
+replication-checker-error-api = Não foi possível recuperar dados da API — verifique sua conexão com a Internet ou tente novamente mais tarde.
 replication-checker-error-body =
     Falha ao verificar { $target } para replicações:
 
     { $details }
 
-    Não foi possível recuperar dados da API - verifique sua conexão com a Internet ou tente novamente mais tarde.
+    Não foi possível recuperar dados da API — verifique sua conexão com a Internet ou tente novamente mais tarde.
 replication-checker-target-library = a biblioteca atual
 replication-checker-target-selected = os itens selecionados
 replication-checker-target-collection = a coleção selecionada
@@ -87,7 +87,7 @@ replication-checker-alert-no-replications-selected = Nenhum item de replicação
 replication-checker-dialog-title = Estudos de Replicação Encontrados
 replication-checker-dialog-intro =
     Estudos de replicação encontrados para:
-    "{ $title }"
+    “{ $title }”
 replication-checker-dialog-count =
     { $count ->
         [one] 1 replicação encontrada:
@@ -104,21 +104,21 @@ replication-checker-dialog-more =
     }
 replication-checker-dialog-question = Deseja adicionar informações de replicação?
 replication-checker-dialog-progress-title = Informações de Replicação Adicionadas
-replication-checker-dialog-progress-line = Informações de replicação adicionadas a "{ $title }"
+replication-checker-dialog-progress-line = Informações de replicação adicionadas a “{ $title }”
 replication-checker-notif-replication-new =
     { $count ->
-        [one] 1 nova replicação adicionada com sucesso a "{ $folderName }".
-       *[other] { $count } novas replicações adicionadas com sucesso a "{ $folderName }".
+        [one] 1 nova replicação adicionada com sucesso a “{ $folderName }”.
+       *[other] { $count } novas replicações adicionadas com sucesso a “{ $folderName }”.
     }
 replication-checker-notif-replication-exists =
     { $count ->
-        [one] 1 replicação já em sua biblioteca — etiquetas, notas e relações atualizadas em "{ $folderName }".
-       *[other] { $count } replicações já em sua biblioteca — etiquetas, notas e relações atualizadas em "{ $folderName }".
+        [one] 1 replicação já em sua biblioteca — etiquetas, notas e relações atualizadas em “{ $folderName }”.
+       *[other] { $count } replicações já em sua biblioteca — etiquetas, notas e relações atualizadas em “{ $folderName }”.
     }
 replication-checker-notif-replication-mixed =
     { $newCount ->
-        [one] 1 nova e { $existingCount } replicação existente atualizadas em "{ $folderName }".
-       *[other] { $newCount } novas e { $existingCount } replicações existentes atualizadas em "{ $folderName }".
+        [one] 1 nova e { $existingCount } replicação existente atualizadas em “{ $folderName }”.
+       *[other] { $newCount } novas e { $existingCount } replicações existentes atualizadas em “{ $folderName }”.
     }
 replication-checker-dialog-is-replication-title = Estudo Original Encontrado
 replication-checker-dialog-is-replication-message =
@@ -135,15 +135,15 @@ replication-checker-readonly-dialog-message =
        *[other] Esta biblioteca tem acesso somente leitura. Encontramos { $itemCount } item(ns) com { $replicationCount } replicações.
     }
 
-    Deseja copiar os artigos originais e suas replicações para a "pasta de replicações" da sua biblioteca pessoal?
+    Deseja copiar os artigos originais e suas replicações para a “pasta de replicações” da sua biblioteca pessoal?
 
 ## Shared Group Library Handling
-replication-checker-group-dialog-title = Adicionar à biblioteca de grupo compartilhada?
+replication-checker-group-dialog-title = Adicionar à biblioteca do grupo compartilhada?
 replication-checker-group-dialog-message =
-    O FLoRA encontrou replicações ou reproduções para { $itemCount } item(ns) na biblioteca de grupo "{ $libraryName }".
+    O FLoRA encontrou replicações ou reproduções para { $itemCount } item(ns) na biblioteca do grupo “{ $libraryName }”.
 
     Adicioná-las cria itens, notas e etiquetas que todos os membros deste grupo verão. Em vez disso, você pode copiar os artigos originais e suas replicações e reproduções para sua biblioteca pessoal.
-replication-checker-group-dialog-add-btn = Adicionar à biblioteca de grupo
+replication-checker-group-dialog-add-btn = Adicionar à biblioteca do grupo
 replication-checker-group-dialog-copy-btn = Copiar para minha biblioteca
 
 ## Results Messages
@@ -154,14 +154,14 @@ replication-checker-results-total = Total de itens verificados: { $count }
 replication-checker-results-dois = Itens com DOIs: { $count }
 replication-checker-results-found =
     { $count ->
-        [one] 1 item tem replicações, armazenado em "{ $folderName }".
-       *[other] { $count } itens têm replicações, armazenados em "{ $folderName }".
+        [one] 1 item tem replicações, armazenado em “{ $folderName }”.
+       *[other] { $count } itens têm replicações, armazenados em “{ $folderName }”.
     }
 replication-checker-results-none = Nenhuma replicação encontrada.
 replication-checker-results-reproductions-found =
     { $count ->
-        [one] 1 item tem reproduções, armazenado em "{ $folderName }".
-       *[other] { $count } itens têm reproduções, armazenados em "{ $folderName }".
+        [one] 1 item tem reproduções, armazenado em “{ $folderName }”.
+       *[other] { $count } itens têm reproduções, armazenados em “{ $folderName }”.
     }
 replication-checker-results-reproductions-none = Nenhuma reprodução encontrada.
 replication-checker-results-footer = Veja as notas para detalhes ou selecione itens para reverificar.
@@ -205,8 +205,8 @@ replication-checker-prompt-first-run =
 
     Deseja analisar sua biblioteca em busca de replicações agora?
 
-    • Clique em "OK" para iniciar a análise (isso pode levar alguns minutos)
-    • Clique em "Cancelar" para pular - você sempre pode analisar mais tarde pelo menu Ferramentas
+    • Clique em “OK” para iniciar a análise (isso pode levar alguns minutos)
+    • Clique em “Cancelar” para pular — você sempre pode analisar mais tarde pelo menu Ferramentas
 
 reproduction-checker-readonly-dialog-title = Biblioteca somente leitura detectada
 reproduction-checker-readonly-dialog-message =
@@ -236,18 +236,18 @@ onboarding-features-title = Feito para o trabalho de pesquisa
 onboarding-features-lead = Mais algumas coisas que vale saber antes de começar.
 onboarding-features-privacy-title = Privado por padrão
 onboarding-features-privacy-body = Seus DOIs não são enviados. Apenas os 3 primeiros caracteres de um código embaralhado saem do computador, e a correspondência é local.
-onboarding-features-groups-title = Bibliotecas de grupo compartilhadas
+onboarding-features-groups-title = Bibliotecas do grupo compartilhadas
 onboarding-features-new = Novo
 onboarding-features-groups-body = Você decide nas Configurações: perguntar, sempre adicionar ou só etiquetas e notas.
 onboarding-features-autocheck-title = Verificações programadas
-onboarding-features-autocheck-body = Diárias, semanais ou mensais, na biblioteca pessoal, nas de grupo ou em ambas.
+onboarding-features-autocheck-body = Diárias, semanais ou mensais, na biblioteca pessoal, em bibliotecas do grupo ou em ambas.
 onboarding-features-readonly-title = Bibliotecas somente leitura
 onboarding-features-readonly-body = O plugin pergunta e depois copia originais e estudos para sua biblioteca pessoal.
 onboarding-features-banned-title = Lista de bloqueios
 onboarding-features-banned-body = Veja nas Configurações tudo o que bloqueou e restaure quando quiser.
 onboarding-features-verdict-title = Leia os relatórios
 onboarding-features-verdict-body = As etiquetas mostram o que os autores da replicação concluíram. Uma replicação pode falhar por acaso, por baixo poder ou por falhas próprias, ou porque as condições mudaram; por isso, consulte o relatório antes de julgar o original.
-onboarding-features-languages-title = 6 idiomas
+onboarding-features-languages-title = { $languageCount } idiomas
 onboarding-features-languages-body = Segue o idioma do Zotero.
 onboarding-welcome-title = Algo da sua biblioteca já foi replicado?
 onboarding-welcome-lead = O Replication Checker compara sua biblioteca com o FLoRA, a FORRT Library of Reproduction and Replication Attempts, e mostra quais artigos foram replicados ou reproduzidos.
@@ -333,12 +333,12 @@ reproduction-checker-ban-success =
 replication-checker-dialog-title-studies = Estudos relacionados encontrados
 replication-checker-dialog-intro-studies =
     Estudos encontrados para:
-    «{ $title }»
+    “{ $title }”
 replication-checker-dialog-question-studies = Deseja adicionar estas informações à sua biblioteca?
 reproduction-checker-dialog-title = Estudos de Reprodução Encontrados
 reproduction-checker-dialog-intro =
     Estudos de reprodução encontrados para:
-    "{ $title }"
+    “{ $title }”
 reproduction-checker-dialog-count =
     { $count ->
         [one] 1 reprodução encontrada:
@@ -355,7 +355,7 @@ reproduction-checker-dialog-more =
     }
 reproduction-checker-dialog-question = Deseja adicionar informações de reprodução?
 reproduction-checker-dialog-progress-title = Informações de Reprodução Adicionadas
-reproduction-checker-dialog-progress-line = Informações de reprodução adicionadas a "{ $title }"
+reproduction-checker-dialog-progress-line = Informações de reprodução adicionadas a “{ $title }”
 
 ## Reproduction Feature - Progress
 reproduction-checker-progress-reproductions-found =
@@ -391,14 +391,14 @@ pref-collections-error-duplicate = Outra coleção FLoRA já usa este nome.
 pref-collections-error-save = Não foi possível renomear a coleção. Tente novamente.
 pref-autocheck-libraries-title = Bibliotecas incluídas nas verificações programadas
 pref-autocheck-libraries-personal = Somente a biblioteca pessoal (recomendado)
-pref-autocheck-libraries-groups = Somente bibliotecas de grupo
+pref-autocheck-libraries-groups = Somente bibliotecas do grupo
 pref-autocheck-libraries-all = Todas as bibliotecas
-pref-autocheck-libraries-hint = Bibliotecas de grupo somente leitura são ignoradas, pois nada pode ser adicionado a elas.
-pref-group-add-title = Adicionar itens a bibliotecas de grupo
+pref-autocheck-libraries-hint = Bibliotecas do grupo somente leitura são ignoradas, pois nada pode ser adicionado a elas.
+pref-group-add-title = Adicionar itens a bibliotecas do grupo
 pref-group-add-ask = Perguntar sempre (recomendado)
 pref-group-add-always = Sempre adicionar itens
 pref-group-add-tags = Adicionar só etiquetas e notas, sem novos itens
-pref-group-add-hint = Vale para bibliotecas de grupo que você pode editar. Em bibliotecas somente leitura, o plugin sempre pergunta antes de copiar para sua biblioteca pessoal.
+pref-group-add-hint = Vale para bibliotecas do grupo que você pode editar. Em bibliotecas somente leitura, o plugin sempre pergunta antes de copiar para sua biblioteca pessoal.
 
 ## Stats Pane
 pref-stats-title = Suas Estatísticas do FLoRA
@@ -414,8 +414,8 @@ pref-stats-view-flora = Ver Base de Dados FLoRA →
 pref-stats-library = Biblioteca:
 pref-stats-no-doi-note =
     { $count ->
-        [one] 1 item rastreado não possui um DOI utilizável — ele não é contado acima e não é enviado ao Atlas
-       *[other] { $count } itens rastreados não possuem um DOI utilizável — eles não são contados acima e não são enviados ao Atlas
+        [one] 1 item rastreado não tem DOI utilizável — não entra nas contagens acima nem é enviado ao Atlas
+       *[other] { $count } itens rastreados não têm DOI utilizável — não entram nas contagens acima nem são enviados ao Atlas
     }
 pref-stats-atlas-clipboard =
     { $count ->

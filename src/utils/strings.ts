@@ -34,9 +34,9 @@ export const strings = {
   "replication-checker-add-original-confirm": "Found { $count } original articles for this replication. Please select which originals you would like to add to your library.",
   "replication-checker-add-original-select-btn": "Select which originals to add",
   "replication-checker-add-original-batch-success": "Successfully added { $count } original articles to your library.",
-  "replication-checker-error-title": "Replication Checker - Error",
-  "replication-checker-error-api": "Could not retrieve data from API - check your internet connection or retry again later.",
-  "replication-checker-error-body": "Failed to check { $target } for replications:\n\n{ $details }\n\nCould not retrieve data from API - check your internet connection or retry again later.",
+  "replication-checker-error-title": "Replication Checker – Error",
+  "replication-checker-error-api": "Could not retrieve data from API – check your internet connection or retry again later.",
+  "replication-checker-error-body": "Failed to check { $target } for replications:\n\n{ $details }\n\nCould not retrieve data from API – check your internet connection or retry again later.",
   "replication-checker-target-library": "the current library",
   "replication-checker-target-selected": "the selected items",
   "replication-checker-target-collection": "the selected collection",
@@ -85,7 +85,7 @@ export const strings = {
   "replication-checker-results-none": "No replications found.",
   "replication-checker-results-footer": "View notes for details or select items to re-check.",
   "replication-checker-notif-replication-new": "Successfully added { $count } new replication(s) to \"{ $folderName }\".",
-  "replication-checker-notif-replication-exists": "{ $count } replication(s) already in your library — tags, notes, and relationships updated in \"{ $folderName }\".",
+  "replication-checker-notif-replication-exists": "{ $count } replication(s) already in your library – tags, notes, and relationships updated in \"{ $folderName }\".",
   "replication-checker-notif-replication-mixed": "Added { $newCount } new and updated { $existingCount } existing replication(s) in \"{ $folderName }\".",
 
   // Tags
@@ -119,7 +119,7 @@ export const strings = {
 
   // First Run Prompt
   "replication-checker-prompt-title": "Welcome to Zotero Replication Checker!",
-  "replication-checker-prompt-first-run": "Thank you for installing the Zotero Replication Checker!\n\nThis plugin helps you discover replication studies for your research by checking your library items against FLoRA, FORRT's Library of Reproduction and Replication Attempts.\n\nWould you like to scan your library for replications now?\n\n• Click \"OK\" to start scanning (this may take a few minutes)\n• Click \"Cancel\" to skip - you can always scan later from Tools menu",
+  "replication-checker-prompt-first-run": "Thank you for installing the Zotero Replication Checker!\n\nThis plugin helps you discover replication studies for your research by checking your library items against FLoRA, FORRT's Library of Reproduction and Replication Attempts.\n\nWould you like to scan your library for replications now?\n\n• Click \"OK\" to start scanning (this may take a few minutes)\n• Click \"Cancel\" to skip – you can always scan later from Tools menu",
 
   // Reproduction Tags
   "reproduction-checker-tag": "Has Been Reproduced",
@@ -197,7 +197,7 @@ export const strings = {
   "onboarding-features-banned-body": "See everything you banned in Settings, and restore it at any time.",
   "onboarding-features-verdict-title": "Read the reports",
   "onboarding-features-verdict-body": "Labels show what replication authors concluded. A replication can fail by chance, through low power or its own flaws, or because conditions changed, so check the report before judging the original.",
-  "onboarding-features-languages-title": "6 languages",
+  "onboarding-features-languages-title": "{ $languageCount } languages",
   "onboarding-features-languages-body": "Follows your Zotero language.",
   "onboarding-welcome-title": "Has anything in your library been replicated?",
   "onboarding-welcome-lead": "Replication Checker compares your library with FLoRA, the FORRT Library of Reproduction and Replication Attempts, and shows which papers have been replicated or reproduced.",
@@ -265,8 +265,8 @@ export const strings = {
   "pref-stats-open-atlas": "Open in FLoRA Atlas ↗",
   "pref-stats-view-flora": "View FLoRA Database →",
   "pref-stats-library": "Library:",
-  "pref-stats-no-doi-note": "{ $count -> [one] 1 tracked item has no usable DOI — it is not counted above and is not sent to the Atlas *[other] { $count } tracked items have no usable DOI — they are not counted above and are not sent to the Atlas }",
-  "pref-stats-atlas-clipboard": "{ $count -> [one] 1 DOI copied — paste it into the Atlas DOI search field *[other] { $count } DOIs copied — paste them into the Atlas DOI search field }",
+  "pref-stats-no-doi-note": "{ $count -> [one] 1 tracked item has no usable DOI – it is not counted above and is not sent to the Atlas *[other] { $count } tracked items have no usable DOI – they are not counted above and are not sent to the Atlas }",
+  "pref-stats-atlas-clipboard": "{ $count -> [one] 1 DOI copied – paste it into the Atlas DOI search field *[other] { $count } DOIs copied – paste them into the Atlas DOI search field }",
 
   // Preference Pane
   "pref-autocheck-title": "Auto-Check Library for Replications",
@@ -292,34 +292,66 @@ export const strings = {
 } as const;
 
 /**
- * Pick the correct branch text from a Fluent selector body.
- * Finds all *?[tag] markers by position and returns the text for `category`
- * (falling back to "other" then the first branch).
+ * Pick the correct branch text from a Fluent selector body, as Fluent does:
+ * an exact numeric key (`[0]`, `[2]`) first, then the CLDR plural category
+ * (`[zero]`, `[one]`, `[two]`, `[few]`, `[many]`), then the default `*[...]`
+ * variant, then `[other]`, then the first branch.
  */
-function pickFtlBranch(body: string, category: string): string {
-  const tagRe = /\*?\[(\w+)\]/g;
-  const positions: Array<{ tag: string; contentStart: number; markerStart: number }> = [];
+function pickFtlBranch(body: string, value: number, category: string): string {
+  const tagRe = /(\*?)\[(\w+)\]/g;
+  const positions: Array<{ tag: string; isDefault: boolean; contentStart: number; markerStart: number }> = [];
   let m: RegExpExecArray | null;
   while ((m = tagRe.exec(body)) !== null) {
-    positions.push({ tag: m[1], contentStart: m.index + m[0].length, markerStart: m.index });
+    positions.push({ tag: m[2], isDefault: m[1] === "*", contentStart: m.index + m[0].length, markerStart: m.index });
   }
   if (positions.length === 0) return body.trim();
   const branches: Record<string, string> = {};
+  let defaultBranch: string | undefined;
   for (let idx = 0; idx < positions.length; idx++) {
     const start = positions[idx].contentStart;
     const end = idx + 1 < positions.length ? positions[idx + 1].markerStart : body.length;
-    branches[positions[idx].tag] = body.slice(start, end).trim();
+    const text = body.slice(start, end).trim();
+    branches[positions[idx].tag] = text;
+    if (positions[idx].isDefault) defaultBranch = text;
   }
-  return branches[category] ?? branches["other"] ?? Object.values(branches)[0] ?? "";
+  return (
+    branches[String(value)] ??
+    branches[category] ??
+    defaultBranch ??
+    branches["other"] ??
+    Object.values(branches)[0] ??
+    ""
+  );
+}
+
+const pluralRulesCache = new Map<string, Intl.PluralRules>();
+
+/** CLDR plural category of `n` in `locale` ("one", "two", "few", …). */
+export function pluralCategory(n: number, locale: string): string {
+  let rules = pluralRulesCache.get(locale);
+  if (!rules) {
+    try {
+      rules = new Intl.PluralRules(locale);
+    } catch {
+      rules = new Intl.PluralRules("en");
+    }
+    pluralRulesCache.set(locale, rules);
+  }
+  return rules.select(n);
 }
 
 /**
  * Resolve Fluent plural selector blocks within a string.
- * Handles { $var -> [one] ... *[other] ... } — including selectors whose
- * branch bodies contain nested { $param } variable references.
+ * Handles { $var -> [one] ... *[other] ... } with every CLDR plural category
+ * of `locale` (Arabic uses zero, one, two, few, many and other), including
+ * selectors whose branch bodies contain nested { $param } variable references.
  * Uses brace-depth counting so nested braces never truncate the outer selector.
  */
-function resolveFluentSelectors(value: string, params: Record<string, string | number>): string {
+function resolveFluentSelectors(
+  value: string,
+  params: Record<string, string | number>,
+  locale: string,
+): string {
   let result = "";
   let i = 0;
   while (i < value.length) {
@@ -347,27 +379,38 @@ function resolveFluentSelectors(value: string, params: Record<string, string | n
     const body = value.slice(bodyStart, bodyEnd);
     const varName = selectorMatch[1];
     const numVal = Number(params[varName] ?? 0);
-    const category = numVal === 1 ? "one" : "other";
-    result += pickFtlBranch(body, category);
+    result += pickFtlBranch(body, numVal, pluralCategory(numVal, locale));
     i = j;
   }
   return result;
 }
 
+// Unicode FIRST STRONG ISOLATE / POP DIRECTIONAL ISOLATE. Fluent wraps every
+// placeable in these, so that an inserted value keeps its own direction: an
+// English title ending in "?" inside Arabic text would otherwise be shown with
+// the "?" on the wrong side.
+const FSI = "\u2068";
+const PDI = "\u2069";
+
 /**
- * Apply { $key } variable substitution to a string.
+ * Apply { $key } variable substitution to a string. Values are wrapped in
+ * bidi isolation marks, except inside HTML tags (e.g. an href), where the
+ * marks would change the attribute value.
  */
 function applyParams(value: string, params: Record<string, string | number>): string {
-  let result = value;
-  for (const [paramKey, paramValue] of Object.entries(params)) {
-    result = result.replace(new RegExp(`\\{\\s*\\$${paramKey}\\s*\\}`, 'g'), String(paramValue));
-  }
-  return result;
+  return value.replace(/\{\s*\$([\w-]+)\s*\}/g, (match, name: string, offset: number) => {
+    if (!Object.prototype.hasOwnProperty.call(params, name)) return match;
+    const text = String(params[name]);
+    const before = value.slice(0, offset);
+    const insideTag = before.lastIndexOf("<") > before.lastIndexOf(">");
+    return insideTag ? text : `${FSI}${text}${PDI}`;
+  });
 }
 
 /**
  * Get a localized string with optional parameter substitution.
- * Supports Fluent plural selectors ({ $count -> [one] ... *[other] ... }).
+ * Supports Fluent plural selectors ({ $count -> [one] ... *[other] ... }),
+ * with the plural categories of the loaded locale.
  */
 export function getString(key: string, params?: Record<string, string | number>): string {
   try {
@@ -381,7 +424,9 @@ export function getString(key: string, params?: Record<string, string | number>)
       const localizedValue = addon.data.locale.strings[key];
       if (localizedValue) {
         if (params) {
-          const resolved = resolveFluentSelectors(localizedValue, params);
+          // The locale whose file was loaded decides the plural categories.
+          const locale = addon.data.locale.lang || (Zotero as any).locale || "en-US";
+          const resolved = resolveFluentSelectors(localizedValue, params, locale);
           return applyParams(resolved, params);
         }
         return localizedValue;
@@ -397,7 +442,7 @@ export function getString(key: string, params?: Record<string, string | number>)
     }
 
     if (params) {
-      const resolved = resolveFluentSelectors(value, params);
+      const resolved = resolveFluentSelectors(value, params, "en-US");
       return applyParams(resolved, params);
     }
 
