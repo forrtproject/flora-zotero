@@ -175,3 +175,30 @@ export function zoteroTerms(glossary, lang, english, translation) {
   }
   return out;
 }
+
+/**
+ * True when both texts are nothing but Zotero's own words (plus punctuation and
+ * placeholders), e.g. "Library:" → "Bibliothek:". Such a message is taken from
+ * Zotero, so it needs no validator. Plural blocks never count.
+ */
+export function zoteroOnly(glossary, lang, english, translation) {
+  if (english.includes("->") || translation.includes("->")) return false;
+  const terms = glossary.terms.filter(
+    (t) =>
+      t.official[lang] &&
+      new RegExp(t.match, t.caseSensitive ? "u" : "iu").test(english),
+  );
+  if (!terms.length) return false;
+  if (zoteroTerms(glossary, lang, english, translation).some((t) => !t.used))
+    return false;
+  const letters = (s) => s.replace(/\{[^}]*\}/g, "").replace(/[^\p{L}]/gu, "");
+  let en = english;
+  let tr = translation;
+  for (const t of terms) {
+    en = en.replace(new RegExp(t.match, t.caseSensitive ? "gu" : "giu"), "");
+    tr = tr.replace(new RegExp(escapeRe(t.official[lang]), "giu"), "");
+  }
+  for (const t of terms)
+    if (t.forms?.[lang]) tr = tr.replace(new RegExp(t.forms[lang], "giu"), "");
+  return !letters(en) && !letters(tr);
+}

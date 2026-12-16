@@ -8,6 +8,7 @@ import {
   markerKeys,
   parse,
   reviewHash,
+  zoteroOnly,
   zoteroTerms,
 } from "./ftl.js";
 
@@ -99,8 +100,11 @@ const reviewedOnMain = (key) =>
   onMain(key) != null &&
   reviewed[key] === reviewHash(en.get(key).value, onMain(key));
 const current = (key) => work[key]?.message ?? onMain(key) ?? "";
+// Nothing but Zotero's own words: taken from Zotero, so no validator needed.
+const fromZotero = (key) =>
+  zoteroOnly(glossary, lang, en.get(key).value, current(key));
 const isReviewed = (key) =>
-  work[key] ? work[key].approved : reviewedOnMain(key);
+  (work[key] ? work[key].approved : reviewedOnMain(key)) || fromZotero(key);
 const termsOf = (key) =>
   zoteroTerms(glossary, lang, en.get(key).value, current(key));
 const problemsOf = (key) => [
@@ -213,13 +217,16 @@ function card(key) {
       status.textContent =
         onMain(key) == null && !work[key]
           ? "Not translated yet"
-          : isReviewed(key)
-            ? "Reviewed"
-            : work[key] && work[key].message.trim() !== (onMain(key) ?? "")
-              ? "Edited, not approved"
-              : "Needs review";
+          : fromZotero(key)
+            ? "Zotero's words, no review needed"
+            : isReviewed(key)
+              ? "Reviewed"
+              : work[key] && work[key].message.trim() !== (onMain(key) ?? "")
+                ? "Edited, not approved"
+                : "Needs review";
     status.dataset.state = open ? "pending" : isReviewed(key) ? "ok" : "todo";
     ok.checked = isReviewed(key);
+    ok.disabled = fromZotero(key);
     undo.hidden = !work[key];
     problems.replaceChildren(...problemsOf(key).map((p) => el("li", null, p)));
     const fixed = termsOf(key).filter((t) => t.used);
