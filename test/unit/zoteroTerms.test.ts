@@ -1,7 +1,7 @@
 import { assert } from "chai";
 import { readFileSync } from "fs";
 import { join } from "path";
-import { parse, zoteroTerms } from "../../docs/translate/ftl.js";
+import { parse, zoteroOnly, zoteroTerms } from "../../docs/translate/ftl.js";
 
 const glossary = JSON.parse(
   readFileSync(
@@ -52,5 +52,22 @@ describe("Zotero terms in translations", function () {
       "FORRT Library of Reproduction and Replication Attempts",
     ).map((t: { id: string }) => t.id);
     assert.notInclude(ids, "library");
+  });
+
+  it("auto-reviews only messages made entirely of Zotero's words", function () {
+    assert.isTrue(zoteroOnly(glossary, "de", "Library:", "Bibliothek:"));
+    assert.isTrue(zoteroOnly(glossary, "fr", "Library:", "Bibliothèque :"));
+    assert.isTrue(zoteroOnly(glossary, "de", "Notes", "Notizen"));
+    // Other words around the term still need a validator.
+    assert.isFalse(
+      zoteroOnly(
+        glossary,
+        "de",
+        "Check Current Library for Replications",
+        "Aktuelle Bibliothek auf Replikationen prüfen",
+      ),
+    );
+    assert.isFalse(zoteroOnly(glossary, "de", "Library:", "Ordner:"));
+    assert.isFalse(zoteroOnly(glossary, "de", "Replications", "Replikationen"));
   });
 });

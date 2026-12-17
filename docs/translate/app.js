@@ -8,13 +8,15 @@ import {
   markerKeys,
   parse,
   reviewHash,
+  zoteroOnly,
   zoteroTerms,
 } from "./ftl.js";
 
-// Filled in once the Worker and its Turnstile widget exist (see the Worker's
-// README). Until then the page offers Download only.
-const RELAY = "";
-const TURNSTILE_SITEKEY = "";
+// The Worker in site/translation-review-worker and its Turnstile widget (see the
+// Worker's README). With RELAY empty the page offers Download only.
+const RELAY =
+  "https://flora-zotero-translation-review.translation-feedback-worker.workers.dev";
+const TURNSTILE_SITEKEY = "0x4AAAAAAGpSWzvBXzKYt0vN";
 
 const LANGUAGES = {
   ar: "العربية (Arabic)",
@@ -28,6 +30,9 @@ const LANGUAGES = {
 };
 const RTL = new Set(["ar"]);
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // same check as the Worker
+// The Worker also checks the iD's check digit.
+const ORCID =
+  /^(https?:\/\/)?(www\.)?(orcid\.org\/)?\d{4}-\d{4}-\d{4}-\d{3}[\dXx]$/i;
 // Served from the repo root locally, read the working tree; on the site read
 // main, so reviewers always see the latest files.
 const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
@@ -74,7 +79,7 @@ async function loadPending() {
     for (const p of pulls) {
       // Only branches the Worker pushes to this repo, not forks.
       if (p.head?.repo?.full_name !== REPO) continue;
-      if (!p.head.ref.startsWith(`translation-review/${lang}-`)) continue;
+      if (!p.head.ref.startsWith(`translation-reviews/${lang}-`)) continue;
       for (const k of markerKeys(p.body, lang))
         pending.set(k, { number: p.number, url: p.html_url });
     }
@@ -98,8 +103,11 @@ const reviewedOnMain = (key) =>
   onMain(key) != null &&
   reviewed[key] === reviewHash(en.get(key).value, onMain(key));
 const current = (key) => work[key]?.message ?? onMain(key) ?? "";
+// Nothing but Zotero's own words: taken from Zotero, so no validator needed.
+const fromZotero = (key) =>
+  zoteroOnly(glossary, lang, en.get(key).value, current(key));
 const isReviewed = (key) =>
-  work[key] ? work[key].approved : reviewedOnMain(key);
+  (work[key] ? work[key].approved : reviewedOnMain(key)) || fromZotero(key);
 const termsOf = (key) =>
   zoteroTerms(glossary, lang, en.get(key).value, current(key));
 const problemsOf = (key) => [
@@ -212,13 +220,16 @@ function card(key) {
       status.textContent =
         onMain(key) == null && !work[key]
           ? "Not translated yet"
-          : isReviewed(key)
-            ? "Reviewed"
-            : work[key] && work[key].message.trim() !== (onMain(key) ?? "")
-              ? "Edited, not approved"
-              : "Needs review";
+          : fromZotero(key)
+            ? "Zotero's words, no review needed"
+            : isReviewed(key)
+              ? "Reviewed"
+              : work[key] && work[key].message.trim() !== (onMain(key) ?? "")
+                ? "Edited, not approved"
+                : "Needs review";
     status.dataset.state = open ? "pending" : isReviewed(key) ? "ok" : "todo";
     ok.checked = isReviewed(key);
+    ok.disabled = fromZotero(key);
     undo.hidden = !work[key];
     problems.replaceChildren(...problemsOf(key).map((p) => el("li", null, p)));
     const fixed = termsOf(key).filter((t) => t.used);
@@ -386,6 +397,7 @@ async function openSend() {
     `${edited} edited, ${approved} approved. The team checks and merges the pull request.`;
   $("send-name").value ||= localStorage.getItem("flora-translate:name") ?? "";
   $("send-email").value ||= localStorage.getItem("flora-translate:email") ?? "";
+  $("send-orcid").value ||= localStorage.getItem("flora-translate:orcid") ?? "";
   $("send-form").hidden = false;
   $("send-done").hidden = true;
   showError("");
@@ -411,6 +423,9 @@ async function submit(event) {
   const email = $("send-email").value.trim();
   if (!EMAIL.test(email))
     return showError("Please enter a valid email address so we can reach you.");
+  const orcid = $("send-orcid").value.trim();
+  if (!ORCID.test(orcid))
+    return showError("Please enter your ORCID iD, like 0000-0002-1825-0097.");
   if (!token)
     return showError(
       "Please wait for the check that you are not a bot to finish.",
@@ -425,6 +440,7 @@ async function submit(event) {
         language: lang,
         name,
         email,
+        orcid,
         message: $("send-message").value,
         website: $("send-website").value,
         turnstileToken: token,
@@ -438,6 +454,7 @@ async function submit(event) {
       );
     localStorage.setItem("flora-translate:name", name);
     localStorage.setItem("flora-translate:email", email);
+    localStorage.setItem("flora-translate:orcid", orcid);
     work = {};
     save();
     $("send-link").href = data.url;

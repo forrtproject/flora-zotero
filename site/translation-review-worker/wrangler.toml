@@ -3,7 +3,7 @@ main = "src/index.ts"
 compatibility_date = "2026-11-01"
 
 [vars]
-ALLOWED_ORIGINS = "https://forrtproject.github.io"
+ALLOWED_ORIGINS = "https://forrt.org,https://staging.forrt.org"
 GITHUB_REPO = "forrtproject/flora-zotero"
 
 # 5 reviews a minute per IP. namespace_id is any number unique in the account.

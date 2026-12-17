@@ -23,6 +23,21 @@ export interface Env {
 // No backticks: the email is shown in inline code in the PR.
 const EMAIL = /^[^\s@`]+@[^\s@`]+\.[^\s@`]+$/;
 
+/** The bare ORCID iD (0000-0002-1825-0097), or null if it is not a valid one. */
+export function orcid(input: string): string | null {
+  const id = input
+    .trim()
+    .replace(/^(https?:\/\/)?(www\.)?orcid\.org\//i, "")
+    .toUpperCase();
+  if (!/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(id)) return null;
+  // ISO 7064 mod 11-2 check digit, as ORCID defines it: catches typos.
+  const digits = id.replace(/-/g, "");
+  let total = 0;
+  for (const d of digits.slice(0, 15)) total = (total + Number(d)) * 2;
+  const check = (12 - (total % 11)) % 11;
+  return digits[15] === (check === 10 ? "X" : String(check)) ? id : null;
+}
+
 export const LANGUAGES: Record<string, string> = {
   ar: "Arabic",
   de: "German",
@@ -51,6 +66,7 @@ export interface Review {
   language: string;
   name: string;
   email: string;
+  orcid: string;
   message: string;
   turnstileToken: string;
   entries: Record<string, ReviewEntry>;
@@ -61,8 +77,16 @@ export function validate(
 ): { ok: true; value: Review } | { ok: false; error: string } {
   if (!input || typeof input !== "object")
     return { ok: false, error: "Invalid request." };
-  const { language, name, email, message, website, turnstileToken, entries } =
-    input as Record<string, unknown>;
+  const {
+    language,
+    name,
+    email,
+    orcid: orcidInput,
+    message,
+    website,
+    turnstileToken,
+    entries,
+  } = input as Record<string, unknown>;
   if (typeof website === "string" && website.trim())
     return { ok: false, error: "Invalid request." };
   if (typeof language !== "string" || !Object.hasOwn(LANGUAGES, language))
@@ -75,6 +99,15 @@ export function validate(
     !EMAIL.test(email.trim())
   )
     return { ok: false, error: "Enter a valid email address." };
+  const id =
+    typeof orcidInput === "string" && orcidInput.length <= 100
+      ? orcid(orcidInput)
+      : null;
+  if (!id)
+    return {
+      ok: false,
+      error: "Enter a valid ORCID iD, like 0000-0002-1825-0097.",
+    };
   if (message != null && (typeof message !== "string" || message.length > 4000))
     return { ok: false, error: "Keep the message under 4,000 characters." };
   if (typeof turnstileToken !== "string" || !turnstileToken)
@@ -118,6 +151,7 @@ export function validate(
       language,
       name: name.trim(),
       email: email.trim(),
+      orcid: id,
       message: typeof message === "string" ? message.trim() : "",
       turnstileToken,
       entries: clean,
@@ -230,7 +264,7 @@ export function prBody(
   ];
   const parts = [
     reviewMarker(review.language, touched),
-    `**${LANGUAGES[review.language]} review by ${plainName(review.name)}** (\`${review.email}\`): ${change.edited.length} edited, ${change.approved.length} approved${notes}.`,
+    `**${LANGUAGES[review.language]} review by ${plainName(review.name)}** (\`${review.email}\`, ORCID [${review.orcid}](https://orcid.org/${review.orcid})): ${change.edited.length} edited, ${change.approved.length} approved${notes}.`,
     `<sub>Sent from the [translation review page](${pageUrl}?lang=${review.language}). Check the placeholders before merging.</sub>`,
   ];
   if (review.message)
@@ -322,7 +356,9 @@ async function appJwt(appId: string, privateKeyPem: string): Promise<string> {
   );
   const iat = Math.floor(Date.now() / 1000) - 60;
   const head = base64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
-  const claims = base64url(JSON.stringify({ iat, exp: iat + 540, iss: appId }));
+  const claims = base64url(
+    JSON.stringify({ iat, exp: iat + 540, iss: appId.trim() }),
+  );
   const sig = await crypto.subtle.sign(
     "RSASSA-PKCS1-v1_5",
     key,
@@ -347,7 +383,10 @@ async function installationToken(env: Env): Promise<string> {
     `https://api.github.com/repos/${env.GITHUB_REPO}/installation`,
     { headers: auth },
   );
-  if (!inst.ok) throw new Error(`installation lookup ${inst.status}`);
+  if (!inst.ok)
+    throw new Error(
+      `installation lookup ${inst.status}: ${(await inst.text()).slice(0, 300)}`,
+    );
   const { id } = (await inst.json()) as { id: number };
   const res = await fetch(
     `https://api.github.com/app/installations/${id}/access_tokens`,
@@ -372,16 +411,24 @@ async function turnstileOk(
   ip: string | null,
 ): Promise<boolean> {
   const form = new FormData();
-  form.append("secret", env.TURNSTILE_SECRET);
+  form.append("secret", env.TURNSTILE_SECRET.trim());
   form.append("response", token);
   if (ip) form.append("remoteip", ip);
   const res = await fetch(
     "https://challenges.cloudflare.com/turnstile/v0/siteverify",
     { method: "POST", body: form },
   );
-  return (
-    res.ok && ((await res.json()) as { success: boolean }).success === true
-  );
+  // siteverify answers 400 with a JSON body when the secret itself is rejected.
+  const data = (await res.json().catch(() => ({}))) as {
+    success?: boolean;
+    hostname?: string;
+    "error-codes"?: string[];
+  };
+  if (data.success !== true)
+    console.warn(
+      `turnstile failed ${res.status}: ${data["error-codes"]?.join(",") || "no code"} host=${data.hostname ?? "?"}`,
+    );
+  return data.success === true;
 }
 
 // ── Opening the pull request ────────────────────────────────────────────────
@@ -397,7 +444,9 @@ async function openPullRequest(
   const gh = async <T>(path: string, init?: RequestInit): Promise<T> => {
     const res = await fetch(`${api}${path}`, { headers, ...init });
     if (!res.ok)
-      throw new Error(`${init?.method ?? "GET"} ${path} ${res.status}`);
+      throw new Error(
+        `${init?.method ?? "GET"} ${path} ${res.status}: ${(await res.text()).slice(0, 300)}`,
+      );
     return (await res.json()) as T;
   };
   const raw = async (path: string, ref: string) => {
@@ -450,7 +499,7 @@ async function openPullRequest(
     }),
   });
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-  const branch = `translation-review/${review.language}-${stamp}`;
+  const branch = `translation-reviews/${review.language}-${stamp}`;
   await gh(`/git/refs`, {
     method: "POST",
     body: JSON.stringify({ ref: `refs/heads/${branch}`, sha: commit.sha }),
