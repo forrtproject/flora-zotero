@@ -14,9 +14,10 @@ Adapted from forrt-ore's `site/translation-feedback-worker`. That one posts
 reviews as issue comments for a maintainer to import by hand; this one opens
 the pull request itself.
 
-The reviewer's name and email are in the first line of the PR description, so
-you can see who sent each review and reply to them. The page tells reviewers
-that both are shown publicly on GitHub.
+The reviewer's name, email and ORCID iD (linked to their ORCID profile) are in
+the first line of the PR description, so you can see who sent each review,
+credit them and reply to them. The page tells reviewers that all three are
+shown publicly on GitHub.
 
 | Endpoint       | What it does                                                     |
 | -------------- | ---------------------------------------------------------------- |

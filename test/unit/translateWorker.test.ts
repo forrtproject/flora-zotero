@@ -21,6 +21,7 @@ const review = (entries: Review["entries"]): Review => ({
   language: "de",
   name: "Ada",
   email: "ada@example.org",
+  orcid: "0000-0002-1825-0097",
   message: "",
   turnstileToken: "t",
   entries,
@@ -33,6 +34,7 @@ describe("translation review worker", function () {
       language: "de",
       name: "Ada",
       email: " ada@example.org ",
+      orcid: "https://orcid.org/0000-0002-1825-0097",
       turnstileToken: "t",
       entries: { [KEY]: entry },
     };
@@ -43,6 +45,11 @@ describe("translation review worker", function () {
     assert.isFalse(validate({ ...base, email: "not-an-email" }).ok);
     assert.isFalse(validate({ ...base, email: "a`b@example.org" }).ok);
     assert.isFalse(validate({ ...base, email: undefined }).ok);
+    assert.equal(ok.ok && ok.value.orcid, "0000-0002-1825-0097");
+    assert.isTrue(validate({ ...base, orcid: "0000-0002-1694-233x" }).ok);
+    assert.isFalse(validate({ ...base, orcid: "0000-0002-1825-0098" }).ok);
+    assert.isFalse(validate({ ...base, orcid: "0000-0002-1825" }).ok);
+    assert.isFalse(validate({ ...base, orcid: undefined }).ok);
     assert.isFalse(validate({ ...base, website: "spam" }).ok);
     assert.isFalse(validate({ ...base, language: "xx" }).ok);
     assert.isFalse(validate({ ...base, entries: { "bad key!": entry } }).ok);
@@ -103,7 +110,11 @@ describe("translation review worker", function () {
     const body = prBody(r, buildChange(r, EN, DE, REVIEWED), "https://x/");
     assert.notMatch(body, /@(ada|team|someone)/);
     assert.notMatch(body, /#12/);
-    assert.include(body, "(`ada@example.org`)"); // in code, so no mention
+    assert.include(body, "(`ada@example.org`, "); // in code, so no mention
+    assert.include(
+      body,
+      "ORCID [0000-0002-1825-0097](https://orcid.org/0000-0002-1825-0097)",
+    );
   });
 
   it("lists edited and approved messages in the PR's hidden marker", function () {

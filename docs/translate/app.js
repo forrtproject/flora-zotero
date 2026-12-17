@@ -30,6 +30,9 @@ const LANGUAGES = {
 };
 const RTL = new Set(["ar"]);
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // same check as the Worker
+// The Worker also checks the iD's check digit.
+const ORCID =
+  /^(https?:\/\/)?(www\.)?(orcid\.org\/)?\d{4}-\d{4}-\d{4}-\d{3}[\dXx]$/i;
 // Served from the repo root locally, read the working tree; on the site read
 // main, so reviewers always see the latest files.
 const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
@@ -394,6 +397,7 @@ async function openSend() {
     `${edited} edited, ${approved} approved. The team checks and merges the pull request.`;
   $("send-name").value ||= localStorage.getItem("flora-translate:name") ?? "";
   $("send-email").value ||= localStorage.getItem("flora-translate:email") ?? "";
+  $("send-orcid").value ||= localStorage.getItem("flora-translate:orcid") ?? "";
   $("send-form").hidden = false;
   $("send-done").hidden = true;
   showError("");
@@ -419,6 +423,9 @@ async function submit(event) {
   const email = $("send-email").value.trim();
   if (!EMAIL.test(email))
     return showError("Please enter a valid email address so we can reach you.");
+  const orcid = $("send-orcid").value.trim();
+  if (!ORCID.test(orcid))
+    return showError("Please enter your ORCID iD, like 0000-0002-1825-0097.");
   if (!token)
     return showError(
       "Please wait for the check that you are not a bot to finish.",
@@ -433,6 +440,7 @@ async function submit(event) {
         language: lang,
         name,
         email,
+        orcid,
         message: $("send-message").value,
         website: $("send-website").value,
         turnstileToken: token,
@@ -446,6 +454,7 @@ async function submit(event) {
       );
     localStorage.setItem("flora-translate:name", name);
     localStorage.setItem("flora-translate:email", email);
+    localStorage.setItem("flora-translate:orcid", orcid);
     work = {};
     save();
     $("send-link").href = data.url;

@@ -52,8 +52,8 @@
         ></label>
         <label>Search <input id="search" type="search" /></label>
         <label class="todo-only"
-          ><input id="todo-only" type="checkbox" checked /> Only show what needs review
-          <span id="todo-count"></span
+          ><input id="todo-only" type="checkbox" checked /> Only show what needs
+          review <span id="todo-count"></span
         ></label>
       </form>
       <p id="progress" class="progress" aria-live="polite"></p>
@@ -84,9 +84,22 @@
             maxlength="254"
             autocomplete="email"
         /></label>
+        <label
+          >Your ORCID iD
+          <input
+            id="send-orcid"
+            required
+            maxlength="100"
+            placeholder="0000-0002-1825-0097"
+            spellcheck="false"
+        /></label>
         <p class="note">
-          Your name and email are shown in the pull request on GitHub, which is
-          public, so the FORRT team can credit you and ask about your review.
+          Your name, email and ORCID iD are shown in the pull request on GitHub,
+          which is public, so the FORRT team can credit you and ask about your
+          review. No ORCID iD yet?
+          <a href="https://orcid.org/register" target="_blank" rel="noopener"
+            >Get one free</a
+          >.
         </p>
         <label
           >Anything the team should know? (optional)
